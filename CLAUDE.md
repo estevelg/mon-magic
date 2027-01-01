@@ -1,11 +1,12 @@
-# CLAUDE.md — Context del projecte "El Món Màgic dels Números"
+# CLAUDE.md — Context del projecte "El Món Màgic"
 
 > Aquest fitxer el llegeix Claude Code automàticament en obrir el projecte.
 > Conté tot el context perquè puguis continuar el treball on el vam deixar.
 
 ## Què és això
 
-Un joc educatiu de matemàtiques en **català**. Va néixer per a les dues filles de
+Un joc educatiu de matemàtiques en **català**. Es deia
+"El Món Màgic dels Números" fins al 2027-01-01. Va néixer per a les dues filles de
 l'usuari (una acabant Infantil-3 i l'altra acabant 1r de Primària) i des del
 2026-07-13 cada perfil tria el seu **curs** — d'Infantil 3 (P3) fins a 6è de
 Primària — amb l'itinerari de continguts corresponent (vegeu el punt 2). Des del

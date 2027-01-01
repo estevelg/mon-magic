@@ -1,4 +1,4 @@
-# 🦊 El Món Màgic dels Números
+# 🦊 El Món Màgic
 
 Joc educatiu **de matemàtiques, llengua catalana i música** per a nens i nenes
 **d'Infantil 3 (P3) fins a 6è de Primària**: cada perfil tria el seu curs i, a

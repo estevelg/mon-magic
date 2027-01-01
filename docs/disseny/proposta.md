@@ -157,4 +157,4 @@ En confirmar amb «Ja està» en els exercicis d'ordenar, caldrà adaptar la pro
 4. **Esborrar i reiniciar només a la zona de pares?** Ho recomano. Ara són a les pantalles de les nenes.
 5. **«Un 80 % en 10 preguntes» per dir «ja ho domina»**, et sembla bé?
 6. **Vols el límit de temps?** És l'única funció que limita el joc.
-7. **El nom:** l'esbós diu «El Món Màgic», perquè ja hi ha lletres i música. O mantenim «dels Números»?
+7. ~~El nom~~ **Decidit:** «El Món Màgic», perquè ja hi ha lletres i música.
