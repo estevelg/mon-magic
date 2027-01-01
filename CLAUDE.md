@@ -336,6 +336,13 @@ El joc ja té implementat:
       petites a partir de 900 px. Cap barca ha de quedar sota un rètol ni tallada per la barra.
       `cenyeix()` dona al títol l'amplada real del text perquè el dibuix hi quedi centrat.
     - A «ordenar» ara es confirma amb «Ja està!» i una peça posada es pot treure.
+    - **Dibuixos dels exercicis**: text a 4,5:1 i traços que s'han de llegir a 3:1 (les figures de
+      color, amb contorn de tinta). On la resposta és A o B, el dibuix porta la mateixa marca que el
+      botó (`.etiq`). Els textos per llegir van amb `.per-llegir`. Una resposta que és un sol
+      dibuix surt gran (`.emo`); les curtes i les que porten «→» no es parteixen (`.curta`).
+    - A Infantil, a Números i Música, la veu també diu les respostes quan són paraules
+      (`perLlegir`); a Lletres no, perquè llegir-les és l'exercici. Si la ronda porta so, només
+      quan es toca el botó 🔊.
 19. **Quadern, «Tornem-hi» i «Tria un tema»** (2027-01-01), als tres botons de sota el mapa:
     - Un **tema** és una línia de `QUE_ES_TREBALLA` (`temesDe(curs, àrea)`), i cada tema amaga
       una **troballa** (`TROBALLES`, dibuixos a `OBJ`) que es guanya amb 10 preguntes,

@@ -148,6 +148,7 @@ svg{display:block}
 .joc{flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:clamp(16px,2.8vh,34px);padding:10px var(--marge) 20px;width:100%;max-width:760px;margin:0 auto}
 .enunciat{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;max-width:100%}
 .enunciat h1{font-family:var(--f-lectura);font-weight:700;font-size:var(--t-pregunta);line-height:1.300;min-width:0}
+#question{text-wrap:balance}
 [data-lletra=lligada] .enunciat h1{font-weight:400;line-height:1.800}
 .enunciat .rodo{background:var(--a-clar)}
 [data-mon=paisatge] .enunciat .rodo,[data-mon=paisatge] .repetir{width:68px;height:68px;font-size:1.3rem}
@@ -251,7 +252,7 @@ button:disabled{cursor:default}
 .options-grid .op-b{min-height:calc(var(--toc) + 12px)}
 .fitxa.triada{background:var(--a);color:#fff}
 .fitxa.buida{visibility:hidden}
-.options-grid.lliure>.boto{min-width:180px;position:sticky;bottom:12px;z-index:3}
+.options-grid.lliure>.boto{min-width:180px}.options-grid.lliure>.boto:enabled{position:sticky;bottom:12px;z-index:3}
 .safata .lloc{padding:0 6px}
 /* En lligada, els enunciats i les respostes; els dibuixos amb text també */
 [data-lletra=lligada] #visualArea.lectura{line-height:1.8}
@@ -328,7 +329,7 @@ button:disabled{cursor:default}
    justify-content:center;
  }
 .digit-box{
-   color:white;
+   color:var(--tinta);
    font-size:1.7rem;
    font-weight:bold;
    border-radius:10px;
@@ -351,7 +352,7 @@ button:disabled{cursor:default}
    width:52px; height:52px; border-radius:50%;
    background:radial-gradient(circle at 35% 30%, #ffe9a8, #f3c94f);
    border:3px solid #d9a934;
-   color:#7a5c00;
+   color:#5c4500;
    font-weight:bold; font-size:0.95rem;
    display:inline-flex; align-items:center; justify-content:center;
    flex-shrink:0;
@@ -359,14 +360,14 @@ button:disabled{cursor:default}
 .coin2{
    background:radial-gradient(circle at 35% 30%, #fdf6e0, #e6e0cc);
    border-color:#b9b19a;
-   color:#6b6248;
+   color:#575039;
  }
 .bill{
    width:80px; height:46px; border-radius:8px;
    font-size:1.5rem; white-space:nowrap;
    background:linear-gradient(120deg, #dfeee2, #bcd9c4);
    border:3px solid #8fbf9f;
-   color:#3e7d5a;
+   color:#1f5b3b;
    font-weight:bold;
    display:inline-flex; align-items:center; justify-content:center;
    flex-shrink:0;
@@ -377,10 +378,10 @@ button:disabled{cursor:default}
    border-radius:14px;
    padding:8px 14px;
    display:inline-block;
-   font-weight:bold;
+   font-weight:bold; text-wrap:balance;
  }
 .num-gran{
-   font-size:3rem;
+   font-size:3rem; font-weight:700;
    color:var(--tinta);
    padding:10px 26px;
    border-radius:18px;
@@ -410,6 +411,29 @@ button:disabled{cursor:default}
    max-width:180px;
    max-height:120px;
  }
+/* Contorn de tinta: el groc o el verd clar, sols sobre el paper, gairebé no es veuen */
+.shape-circle,.shape-square,.shape-triangle,.shape-rectangle,.shape-star,.rect-fig,.tri-fig{
+   filter:drop-shadow(2px 0 0 var(--tinta)) drop-shadow(-2px 0 0 var(--tinta)) drop-shadow(0 2px 0 var(--tinta)) drop-shadow(0 -2px 0 var(--tinta));
+ }
+/* A i B: la mateixa marca al dibuix que al botó de resposta */
+.etiq{display:grid;place-items:center;width:44px;height:44px;margin:8px auto 0;border:3px solid var(--a);border-radius:14px;background:var(--a-clar);font:700 1.5rem/1 var(--f-text)}
+.visual-row:has(.group+.etiq){align-items:flex-end}
+.etiq.costat-dibuix{display:inline-grid;margin:0 8px 0 0;vertical-align:middle}
+/* Gràfic de pictogrames: l'eix separa què es compta del que s'ha comptat */
+.graf{display:flex;align-items:center;gap:12px;font-size:1.7rem;line-height:1.3}
+.graf>:first-child{border-right:4px solid var(--tinta);padding:5px 12px 5px 0}
+.graf>:nth-child(2){letter-spacing:2px;text-align:left}
+.graf>:last-child{font-weight:700}
+/* El text que cal llegir és l'exercici: no pot ser més petit que les respostes */
+.per-llegir{background:#fff;border:3px solid var(--linia);border-radius:18px;padding:16px 20px;font-size:1.3rem;line-height:1.55;text-align:left;max-width:520px}
+[data-lletra=lligada] .lectura .per-llegir{font-size:1.45rem;line-height:1.9}
+.junts{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+/* Respostes que són només un dibuix: el dibuix ha d'omplir el botó */
+.emo{font-size:calc(var(--t-opcio)*1.6);line-height:1.1}
+.op-b{text-wrap:balance}
+.curta{white-space:nowrap}
+/* La lligada només té un gruix: la negreta que s'inventa el navegador l'empastifa */
+[data-lletra=lligada] .lectura{font-synthesis:none}
 .tri-fig{
    width:0; height:0;
    border-left:70px solid transparent;
@@ -1224,9 +1248,9 @@ button:disabled{cursor:default}
       label:'Compara nombres 🔍',
       question: askMore ? `Quin número és MÉS GRAN?` : `Quin número és MÉS PETIT?`,
       visualHTML:`<div class="visual-row">
-          <div style="text-align:center;">${placeValueHTML(a)}<div style="margin-top:6px;font-weight:bold;">A</div></div>
+          <div style="text-align:center;">${placeValueHTML(a)}<div class="etiq">A</div></div>
           <span class="op-symbol">vs</span>
-          <div style="text-align:center;">${placeValueHTML(b)}<div style="margin-top:6px;font-weight:bold;">B</div></div>
+          <div style="text-align:center;">${placeValueHTML(b)}<div class="etiq">B</div></div>
         </div>`,
       options:['A','B'],
       answer
@@ -1252,7 +1276,7 @@ button:disabled{cursor:default}
         type:'sequencia',
         label:'Seqüències lògiques 🔢',
         question:'Quin número segueix?',
-        visualHTML:`<div class="visual-row">${seq.map(n=>`<span style="background:white;border:3px solid #7F9793;border-radius:14px;padding:8px 14px;">${n}</span>`).join('<span class="op-symbol">→</span>')}<span class="op-symbol">→</span><span style="background:#fff3cd;border:3px dashed #e8c25a;border-radius:14px;padding:8px 14px;">?</span></div>`,
+        visualHTML:`<div class="visual-row">${seq.map(n=>`<span style="background:white;border:3px solid #7F9793;border-radius:14px;padding:8px 14px;">${n}</span>`).join('<span class="op-symbol">→</span>')}<span class="junts"><span class="op-symbol">→</span><span style="background:#fff3cd;border:3px dashed #a87a12;border-radius:14px;padding:8px 14px;">?</span></span></div>`,
         options,
         answer
       };
@@ -1270,7 +1294,7 @@ button:disabled{cursor:default}
       type:'sequencia',
       label:'Seqüències lògiques 🔢',
       question:'Quin dibuix segueix al patró?',
-      visualHTML:`<div class="visual-row">${seq.join(' ')} <span class="op-symbol">→</span> <span style="background:#fff3cd;border:3px dashed #e8c25a;border-radius:14px;padding:6px 12px;">?</span></div>`,
+      visualHTML:`<div class="visual-row">${seq.join(' ')} <span class="junts"><span class="op-symbol">→</span> <span style="background:#fff3cd;border:3px dashed #a87a12;border-radius:14px;padding:6px 12px;">?</span></span></div>`,
       options,
       answer
     };
@@ -1320,19 +1344,19 @@ button:disabled{cursor:default}
     let s='';
     for(let i=1;i<=12;i++){
       const angle = (i*30-90) * Math.PI/180;
-      const x = 50 + 38*Math.cos(angle);
-      const y = 50 + 38*Math.sin(angle);
+      const x = 50 + 36.5*Math.cos(angle);
+      const y = 50 + 36.5*Math.sin(angle);
       s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#15303A" font-weight="bold">${i}</text>`;
     }
     return s;
   }
 
   function buildClockSVG(hourAngle, minuteAngle){
-    return `<svg viewBox="0 0 100 100" width="160" height="160">
+    return `<svg viewBox="0 0 100 100" width="200" height="200">
       <circle cx="50" cy="50" r="46" fill="white" stroke="#4fc3f7" stroke-width="4"/>
       ${clockNumbersSVG()}
-      <line x1="50" y1="50" x2="50" y2="28" stroke="#15303A" stroke-width="4" stroke-linecap="round" transform="rotate(${hourAngle} 50 50)"/>
-      <line x1="50" y1="50" x2="50" y2="18" stroke="#ff8fab" stroke-width="3" stroke-linecap="round" transform="rotate(${minuteAngle} 50 50)"/>
+      <line x1="50" y1="50" x2="50" y2="31" stroke="#15303A" stroke-width="5" stroke-linecap="round" transform="rotate(${hourAngle} 50 50)"/>
+      <line x1="50" y1="50" x2="50" y2="20" stroke="#A92850" stroke-width="3" stroke-linecap="round" transform="rotate(${minuteAngle} 50 50)"/>
       <circle cx="50" cy="50" r="3" fill="#15303A"/>
     </svg>`;
   }
@@ -1444,8 +1468,8 @@ button:disabled{cursor:default}
       label:'On n\'hi ha més? 👀',
       question: askMore ? `On hi ha MÉS ${emojiName(emoji)}?` : `On hi ha MENYS ${emojiName(emoji)}?`,
       visualHTML:`<div class="visual-row">
-          <div style="text-align:center;"><div class="group">${emoji.repeat(a)}</div><div style="margin-top:6px;font-weight:bold;font-size:1.2rem;">A</div></div>
-          <div style="text-align:center;"><div class="group">${emoji.repeat(b)}</div><div style="margin-top:6px;font-weight:bold;font-size:1.2rem;">B</div></div>
+          <div style="text-align:center;"><div class="group">${emoji.repeat(a)}</div><div class="etiq">A</div></div>
+          <div style="text-align:center;"><div class="group">${emoji.repeat(b)}</div><div class="etiq">B</div></div>
         </div>`,
       options:['A','B'],
       answer
@@ -1501,7 +1525,7 @@ button:disabled{cursor:default}
       type:'sequencia',
       label:'Segueix el patró 🔁',
       question:'Quin dibuix ve ara?',
-      visualHTML:`<div class="visual-row">${shown.join(' ')} <span class="op-symbol">→</span> <span style="background:#fff3cd;border:3px dashed #e8c25a;border-radius:14px;padding:6px 12px;">?</span></div>`,
+      visualHTML:`<div class="visual-row">${shown.join(' ')} <span class="junts"><span class="op-symbol">→</span> <span style="background:#fff3cd;border:3px dashed #a87a12;border-radius:14px;padding:6px 12px;">?</span></span></div>`,
       options: shuffle(options),
       answer
     };
@@ -1519,9 +1543,9 @@ button:disabled{cursor:default}
       label:'Gran i petit 🔍',
       question: askBig ? 'Quin és més GRAN?' : 'Quin és més PETIT?',
       visualHTML:`<div class="visual-row" style="align-items:flex-end;">
-          <div style="text-align:center;"><span style="font-size:${sizeA};">${emoji}</span><div style="font-weight:bold;font-size:1.2rem;">A</div></div>
+          <div style="text-align:center;"><span style="font-size:${sizeA};">${emoji}</span><div class="etiq">A</div></div>
           <div style="width:30px;"></div>
-          <div style="text-align:center;"><span style="font-size:${sizeB};">${emoji}</span><div style="font-weight:bold;font-size:1.2rem;">B</div></div>
+          <div style="text-align:center;"><span style="font-size:${sizeB};">${emoji}</span><div class="etiq">B</div></div>
         </div>`,
       options:['A','B'],
       answer
@@ -1812,8 +1836,8 @@ button:disabled{cursor:default}
       return { type:'llargada', label:'Llarg i curt 🚂',
         question: buscaLlarg ? 'Quin tren és més LLARG?' : 'Quin tren és més CURT?',
         visualHTML:`<div class="visual-row" style="flex-direction:column;align-items:flex-start;gap:6px;font-size:1.8rem;">
-            <div><b>A</b> 🚂${'🚃'.repeat(a)}</div>
-            <div><b>B</b> 🚂${'🚃'.repeat(b)}</div>
+            <div><span class="etiq costat-dibuix">A</span>🚂${'🚃'.repeat(a)}</div>
+            <div><span class="etiq costat-dibuix">B</span>🚂${'🚃'.repeat(b)}</div>
           </div>`,
         options:['A','B'], answer };
     };
@@ -1841,8 +1865,8 @@ button:disabled{cursor:default}
       return { type:'compara', label:'On n\'hi ha més? 👀',
         question: askMore ? `On hi ha MÉS ${emojiName(emoji)}?` : `On hi ha MENYS ${emojiName(emoji)}?`,
         visualHTML:`<div class="visual-row">
-            <div style="text-align:center;"><div class="group">${emoji.repeat(a)}</div><div style="margin-top:6px;font-weight:bold;font-size:1.2rem;">A</div></div>
-            <div style="text-align:center;"><div class="group">${emoji.repeat(b)}</div><div style="margin-top:6px;font-weight:bold;font-size:1.2rem;">B</div></div>
+            <div style="text-align:center;"><div class="group">${emoji.repeat(a)}</div><div class="etiq">A</div></div>
+            <div style="text-align:center;"><div class="group">${emoji.repeat(b)}</div><div class="etiq">B</div></div>
           </div>`,
         options:['A','B'], answer };
     };
@@ -1947,10 +1971,10 @@ button:disabled{cursor:default}
       const answer = askMore ? (a>b?'A':'B') : (a<b?'A':'B');
       return { type:'compara', label:'Compara nombres 🔍',
         question: askMore ? `Quin número és MÉS GRAN?` : `Quin número és MÉS PETIT?`,
-        visualHTML:`<div class="visual-row">
-            <div style="text-align:center;">${placeValueHTML(a)}<div style="margin-top:6px;font-weight:bold;">A</div></div>
+        visualHTML:`<div class="visual-row"${Math.max(a,b)>9999 ? ' style="flex-direction:column"' : ''}>
+            <div style="text-align:center;">${placeValueHTML(a)}<div class="etiq">A</div></div>
             <span class="op-symbol">vs</span>
-            <div style="text-align:center;">${placeValueHTML(b)}<div style="margin-top:6px;font-weight:bold;">B</div></div>
+            <div style="text-align:center;">${placeValueHTML(b)}<div class="etiq">B</div></div>
           </div>`,
         options:['A','B'], answer };
     };
@@ -1987,7 +2011,7 @@ button:disabled{cursor:default}
       const marge = Math.abs(step)*2 + 2;
       return { type:'sequencia', label:'Seqüències lògiques 🔢',
         question:'Quin número segueix?',
-        visualHTML:`<div class="visual-row">${seq.map(n=>`<span class="num-card">${n}</span>`).join('<span class="op-symbol">→</span>')}<span class="op-symbol">→</span><span class="num-card" style="background:#fff3cd;border-color:#e8c25a;border-style:dashed;">?</span></div>`,
+        visualHTML:`<div class="visual-row">${seq.map(n=>`<span class="num-card">${n}</span>`).join('<span class="op-symbol">→</span>')}<span class="junts"><span class="op-symbol">→</span><span class="num-card" style="background:#fff3cd;border-color:#a87a12;border-style:dashed;">?</span></span></div>`,
         options: uniqueOptions(answer, Math.max(0,answer-marge), answer+marge, nOpts),
         answer };
     };
@@ -2235,9 +2259,9 @@ button:disabled{cursor:default}
         return { type:'decimals', label:'Decimals 🔟',
           question: askMore ? 'Quin número és MÉS GRAN?' : 'Quin número és MÉS PETIT?',
           visualHTML:`<div class="visual-row">
-              <div style="text-align:center;"><span class="num-card">${fmtE(a)}</span><div style="margin-top:6px;font-weight:bold;">A</div></div>
+              <div style="text-align:center;"><span class="num-card">${fmtE(a)}</span><div class="etiq">A</div></div>
               <span class="op-symbol">vs</span>
-              <div style="text-align:center;"><span class="num-card">${fmtE(b)}</span><div style="margin-top:6px;font-weight:bold;">B</div></div>
+              <div style="text-align:center;"><span class="num-card">${fmtE(b)}</span><div class="etiq">B</div></div>
             </div>`,
           options:['A','B'], answer };
       }
@@ -2372,7 +2396,7 @@ button:disabled{cursor:default}
     const x = 50 + 45*Math.cos(rad), y = 60 - 45*Math.sin(rad);
     return `<svg viewBox="0 0 100 70" width="150" height="105">
       <line x1="50" y1="60" x2="95" y2="60" stroke="#15303A" stroke-width="4" stroke-linecap="round"/>
-      <line x1="50" y1="60" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#ff8fab" stroke-width="4" stroke-linecap="round"/>
+      <line x1="50" y1="60" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#A92850" stroke-width="4" stroke-linecap="round"/>
     </svg>`;
   }
   function genAngleF(){
@@ -2510,7 +2534,7 @@ button:disabled{cursor:default}
       const dinsFora = Math.random()<0.5;
       if(dinsFora){
         const aDins = Math.random()<0.5;
-        const caixa = `<div style="display:inline-block;border:5px dashed #b39ddb;border-radius:20px;padding:16px 30px;font-size:2.6rem;min-width:90px;min-height:70px;">${aDins?emoji:'&nbsp;'}</div>`;
+        const caixa = `<div style="display:inline-block;border:5px solid #7A5FB0;border-top:0;border-radius:0 0 18px 18px;padding:16px 30px;font-size:2.6rem;min-width:90px;min-height:70px;">${aDins?emoji:'&nbsp;'}</div>`;
         const fora = aDins ? '' : `<span style="font-size:2.6rem;margin-left:14px;">${emoji}</span>`;
         return { type:'posicio', label:'On és? 📦',
           question:`El dibuix, és a dins o a fora de la caixa?`,
@@ -2522,8 +2546,8 @@ button:disabled{cursor:default}
       const fila = (ple)=>`<div style="font-size:2.4rem;min-height:52px;">${ple?emoji:'&nbsp;'}</div>`;
       return { type:'posicio', label:'On és? ⬆️',
         question:'El dibuix, és a dalt o a baix de la prestatgeria?',
-        visualHTML:`<div class="visual-row"><div style="border:5px solid #b39ddb;border-radius:16px;padding:8px 26px;">
-            ${fila(aDalt)}<div style="height:4px;background:#b39ddb;border-radius:4px;"></div>${fila(!aDalt)}
+        visualHTML:`<div class="visual-row"><div style="border:5px solid #7A5FB0;border-radius:16px;padding:8px 26px;">
+            ${fila(aDalt)}<div style="height:5px;margin:0 -26px;background:#7A5FB0;border-radius:4px;"></div>${fila(!aDalt)}
           </div></div>`,
         options: shuffle(['a dalt','a baix']),
         answer: aDalt ? 'a dalt' : 'a baix' };
@@ -2624,7 +2648,7 @@ button:disabled{cursor:default}
         question:`Volem ${total} en total i ja en tenim ${a}. Quants en falten?`,
         visualHTML:`<div class="visual-row">
             <div class="group">${emoji.repeat(a)}</div>
-            <span class="op-symbol">+ ?</span>
+            <span class="op-symbol">+ ? =</span>
             <span class="num-card">${total}</span>
           </div>`,
         options: uniqueOptions(answer, Math.max(1,answer-2), answer+3, 3),
@@ -2698,11 +2722,7 @@ button:disabled{cursor:default}
       // que no hi hagi empat al màxim, si no la pregunta no tindria una sola resposta
       while(valors.filter(v=>v===Math.max(...valors)).length>1) valors[rand(0,2)] = rand(1,9);
       const files = emojis.map((e,i)=>
-        `<div style="display:flex;align-items:center;gap:10px;margin:4px 0;">
-           <span style="font-size:1.7rem;">${e}</span>
-           <span style="font-size:1.7rem;letter-spacing:2px;">${e.repeat(valors[i])}</span>
-           <span style="font-weight:bold;color:#15303A;">${valors[i]}</span>
-         </div>`).join('');
+        `<div class="graf"><span>${e}</span><span>${e.repeat(valors[i])}</span><span>${valors[i]}</span></div>`).join('');
       const visualHTML = `<div class="visual-row"><div style="display:block;">${files}</div></div>`;
       const iMax = valors.indexOf(Math.max(...valors));
       if(mode==='mes'){
@@ -3200,11 +3220,11 @@ button:disabled{cursor:default}
       const total = max+1; // sempre sobren blocs: cal mirar fins on arriba
       const [nom, color] = pick([['la cinta','#ff8fab'],['el llapis','#ff9e6d'],['el cuc','#81d4a2'],['la corda','#b39ddb']]);
       const costat = 26;
-      const blocs = Array.from({length:total},(_,i)=>`<rect x="${4+i*costat}" y="42" width="${costat-2}" height="24" rx="4" fill="#4fc3f7"/>`).join('');
+      const blocs = Array.from({length:total},(_,i)=>`<rect x="${4+i*costat}" y="42" width="${costat-2}" height="24" rx="4" fill="#4fc3f7" stroke="#15303A" stroke-width="1.5"/>`).join('');
       return { type:'mesura', label:'Mesurem amb blocs 📏',
         question:`Quants blocs fa de llarg ${nom}?`,
         visualHTML:`<div class="visual-row"><svg viewBox="0 0 ${total*costat+8} 72" width="${total*costat+8}" height="72" style="max-width:100%;">
-            <rect x="4" y="10" width="${n*costat-2}" height="20" rx="10" fill="${color}"/>${blocs}
+            <rect x="4" y="10" width="${n*costat-2}" height="20" rx="10" fill="${color}" stroke="#15303A" stroke-width="1.5"/>${blocs}
           </svg></div>`,
         options: uniqueOptions(n, 1, max+1, 3),
         answer:n };
@@ -3262,7 +3282,7 @@ button:disabled{cursor:default}
     let s = '';
     for(let f=0;f<mida;f++) for(let c=0;c<mida;c++){
       const groga = (grogues||[]).some(g=>mateixaCasella(g,[c,f]));
-      s += `<rect x="${2+c*q}" y="${2+(mida-1-f)*q}" width="${q}" height="${q}" fill="${groga?'#ffd54f':'white'}" stroke="#b9cdf0" stroke-width="2"${groga?` data-groga="${c},${f}"`:''}/>`;
+      s += `<rect x="${2+c*q}" y="${2+(mida-1-f)*q}" width="${q}" height="${q}" fill="${groga?'#ffd54f':'white'}" stroke="#7F9793" stroke-width="2"${groga?` data-groga="${c},${f}"`:''}/>`;
     }
     const text = ([c,f], mides)=>`<text x="${2+c*q+q/2}" y="${2+(mida-1-f)*q+q/2+mides*0.36}" font-size="${mides}" font-weight="bold" fill="#15303A" text-anchor="middle"`;
     s += `${text(inici, 26)} data-robot="${inici}">🤖</text>`;
@@ -3438,7 +3458,7 @@ button:disabled{cursor:default}
         const vA = rand(0,total);
         let vB;
         do{ vB = rand(0,total); } while(vB===vA);
-        const bossa = (nom,v)=>`<div style="text-align:center;">${boles(v,total-v)}<div style="margin-top:6px;font-weight:bold;font-size:1.2rem;">${nom}</div></div>`;
+        const bossa = (nom,v)=>`<div style="text-align:center;">${boles(v,total-v)}<div class="etiq">${nom}</div></div>`;
         return { type:'probabilitat', label:'Quina bossa tries? 🎒',
           question:'Volem treure una bola VERMELLA sense mirar. Amb quina bossa és més fàcil?',
           visualHTML:`<div class="visual-row">${bossa('A',vA)}${bossa('B',vB)}</div>`,
@@ -3524,8 +3544,8 @@ button:disabled{cursor:default}
       const angle = clau==='per' ? 90 : pick([35,45,55,125,135]);
       const linia = (dy, rot, color)=>`<line x1="15" y1="${60+dy}" x2="105" y2="${60+dy}" stroke="${color}" stroke-width="4" stroke-linecap="round" transform="rotate(${rot} 60 60)"/>`;
       const dibuix = clau==='par'
-        ? linia(-14, gir, '#15303A')+linia(14, gir, '#ff8fab')
-        : linia(0, gir, '#15303A')+linia(0, gir+angle, '#ff8fab');
+        ? linia(-14, gir, '#15303A')+linia(14, gir, '#A92850')
+        : linia(0, gir, '#15303A')+linia(0, gir+angle, '#A92850');
       return { type:'geometria', label:'Rectes 📐',
         question:'Com són aquestes dues rectes?',
         visualHTML:`<div class="visual-row"><svg viewBox="0 0 120 120" width="140" height="140" data-rectes="${clau}">${dibuix}</svg></div>`,
@@ -3535,17 +3555,17 @@ button:disabled{cursor:default}
 
   // 5è-6è: coordenades al primer quadrant
   function quadrantSVG(punts, mida){
-    const q = 30, o = 24, alt = mida*q;
+    const q = 32, o = 34, alt = mida*q; // els números, prou lluny perquè cap dibuix de l'eix els tapi
     let s = '';
     for(let i=0;i<=mida;i++){
       const eix = i===0;
-      s += `<line x1="${o+i*q}" y1="10" x2="${o+i*q}" y2="${10+alt}" stroke="${eix?'#15303A':'#d7e3ff'}" stroke-width="${eix?3:2}"/>
-            <line x1="${o}" y1="${10+alt-i*q}" x2="${o+alt}" y2="${10+alt-i*q}" stroke="${eix?'#15303A':'#d7e3ff'}" stroke-width="${eix?3:2}"/>
-            <text x="${o+i*q}" y="${10+alt+17}" font-size="13" font-weight="bold" fill="#15303A" text-anchor="middle">${i}</text>
-            ${i ? `<text x="${o-9}" y="${14+alt-i*q}" font-size="13" font-weight="bold" fill="#15303A" text-anchor="middle">${i}</text>` : ''}`;
+      s += `<line x1="${o+i*q}" y1="10" x2="${o+i*q}" y2="${10+alt}" stroke="${eix?'#15303A':'#7F9793'}" stroke-width="${eix?3:1}"/>
+            <line x1="${o}" y1="${10+alt-i*q}" x2="${o+alt}" y2="${10+alt-i*q}" stroke="${eix?'#15303A':'#7F9793'}" stroke-width="${eix?3:1}"/>
+            <text x="${o+i*q}" y="${10+alt+27}" font-size="15" font-weight="bold" fill="#15303A" text-anchor="middle">${i}</text>
+            ${i ? `<text x="${o-21}" y="${15+alt-i*q}" font-size="15" font-weight="bold" fill="#15303A" text-anchor="middle">${i}</text>` : ''}`;
     }
     punts.forEach(p=>{ s += `<text x="${o+p.x*q}" y="${10+alt-p.y*q+7}" font-size="20" text-anchor="middle" data-punt="${p.x},${p.y}">${p.e}</text>`; });
-    return `<svg viewBox="0 0 ${o+alt+16} ${alt+34}" width="${o+alt+16}" height="${alt+34}" style="background:white;border-radius:12px;max-width:100%;">${s}</svg>`;
+    return `<svg viewBox="0 -6 ${o+alt+18} ${alt+50}" width="${o+alt+18}" height="${alt+50}" style="background:white;border-radius:12px;max-width:100%;">${s}</svg>`;
   }
   function genCoordenadesF(){
     return function(){
@@ -4862,7 +4882,7 @@ button:disabled{cursor:default}
       const c = pick(pool.length ? pool : COMPRENSIO);
       return { type:'comprensio', label:'Llegim i entenem 📖',
         question: c.pregunta,
-        visualHTML:`<div class="visual-row"><div style="background:white;border:3px solid #7F9793;border-radius:18px;padding:14px 16px;font-size:1.05rem;line-height:1.5;text-align:left;max-width:460px;">${c.text}</div></div>`,
+        visualHTML:`<div class="visual-row"><div class="per-llegir">${c.text}</div></div>`,
         options: shuffle([c.resposta, ...c.dolentes]),
         answer: c.resposta };
     };
@@ -5004,7 +5024,7 @@ button:disabled{cursor:default}
 
   // Text curt dins d'un requadre, com el de la comprensió lectora
   function textHTML(text){
-    return `<div class="visual-row"><div style="background:white;border:3px solid #7F9793;border-radius:18px;padding:14px 16px;font-size:1.15rem;line-height:1.5;text-align:left;max-width:460px;">${text}</div></div>`;
+    return `<div class="visual-row"><div class="per-llegir">${text}</div></div>`;
   }
 
   // 1r-2n: llegir una o dues frases i entendre-les
@@ -5378,12 +5398,16 @@ button:disabled{cursor:default}
     };
   }
 
+  // La clau de sol s'enrosca a la segona línia (y=56), la del sol
+  const CLAU_SOL = '<path d="M29 62 C23 61 22 52 29 50 C38 48 42 57 38 63 C34 70 22 69 19 60 C16 50 24 43 30 36 C36 29 37 20 34 13 C31 8 26 14 26 24 C26 36 32 58 33 76 C33 85 24 86 22 80" fill="none" stroke="#15303A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="79" r="3.4" fill="#15303A"/>';
+
   function pentagramaSVG(idx){
     const y = 80 - idx*6;
     let s = '';
     for(let i=0;i<5;i++){
       s += `<line x1="10" y1="${20+i*12}" x2="150" y2="${20+i*12}" stroke="#15303A" stroke-width="2"/>`;
     }
+    s += CLAU_SOL;
     if(idx===0){ s += '<line x1="65" y1="80" x2="95" y2="80" stroke="#15303A" stroke-width="2"/>'; }
     s += `<ellipse cx="80" cy="${y}" rx="8" ry="6" fill="#15303A" transform="rotate(-15 80 ${y})"/>`;
     return `<svg viewBox="0 0 160 100" width="220" height="138" style="background:white;border-radius:12px;">${s}</svg>`;
@@ -5773,9 +5797,9 @@ button:disabled{cursor:default}
     {nom:'de negra',  temps:1}, {nom:'de blanca', temps:2}, {nom:'de rodona', temps:4},
   ];
   function silenciSVG(s){
-    const linies = [0,1,2,3,4].map(i=>`<line x1="5" y1="${20+i*12}" x2="95" y2="${20+i*12}" stroke="#9aa8c7" stroke-width="1.5"/>`).join('');
+    const linies = [0,1,2,3,4].map(i=>`<line x1="5" y1="${20+i*12}" x2="95" y2="${20+i*12}" stroke="#15303A" stroke-width="1.5"/>`).join('');
     const dibuix = {
-      1:'<path d="M46 22 L56 36 Q46 43 55 55 Q42 50 47 64" fill="none" stroke="#15303A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>',
+      1:'<path d="M46 23 L57 38 C51 44 51 48 59 58 C50 54 45 58 52 67 C41 61 40 51 50 51 L41 40 C48 34 49 30 46 23 Z" fill="#15303A" stroke="#15303A" stroke-width="1.5" stroke-linejoin="round"/>',
       2:'<rect x="38" y="37.5" width="24" height="6.5" fill="#15303A"/>', // assegut a la tercera línia
       4:'<rect x="38" y="32" width="24" height="6.5" fill="#15303A"/>',   // penjat de la quarta línia
     }[s.temps];
@@ -5858,7 +5882,7 @@ button:disabled{cursor:default}
       }
       return { type:'compas', label:'Omplim el compàs 🧩',
         question:`En un compàs de ${temps}/4 hi caben ${temps} temps. Quina figura falta?`,
-        visualHTML:`<div class="visual-row"><span class="num-card">${temps}/4</span>${shuffle(posades).map(figuraSVG).join('')}<span class="num-card" style="background:#fff3cd;border-color:#e8c25a;border-style:dashed;">?</span></div>`,
+        visualHTML:`<div class="visual-row"><span class="num-card">${temps}/4</span>${shuffle(posades).map(figuraSVG).join('')}<span class="num-card" style="background:#fff3cd;border-color:#a87a12;border-style:dashed;">?</span></div>`,
         options: shuffle(FIGURES.map(f=>f.nom)),
         answer: perTemps(falta).nom };
     };
@@ -6623,7 +6647,7 @@ button:disabled{cursor:default}
 
   // Textos que s'han de veure tal com són, sense passar-los a majúscules ni a lligada:
   // reconèixer lletres, majúscules i minúscules, i la simetria de les lletres
-  function esLiteral(r){ return r.type==='lletres' || r.type==='simetria' || /maj[uú]sc/i.test(r.label); }
+  function esLiteral(r){ return (r.type==='lletres' && !/^Comencen/.test(r.label)) || r.type==='simetria' || /maj[uú]sc/i.test(r.label); }
 
   let lastType = null;
   // Bossa barrejada de generadors: es baralla la llista del curs i es va
@@ -6672,10 +6696,20 @@ button:disabled{cursor:default}
   // Tots acaben cridant handleAnswer(valor, botóOCap), així la puntuació, els sons,
   // l'historial i el nivell funcionen exactament igual que amb els botons de sempre.
 
+  const UN_DIBUIX = /^\p{Extended_Pictographic}\uFE0F?(\u200D\p{Extended_Pictographic}\uFE0F?)*$/u; // un de sol: els grups per comptar han de ser tots de la mateixa mida
+
+  // Les operacions no es parteixen entre dues línies («1 + 6» sempre junt)
+  function senseTalls(text){
+    return text.replace(/ ([+−–×÷:=-]) (?=[\d(?_])/g, '\u00a0$1\u00a0').replace(/ (?=__)|(?<=\d) (?=(?:[ckm]?m|k?g|m?l)\b|€)/g, '\u00a0');
+  }
+
   function botoResposta(text, classe){
     const btn = document.createElement('button');
     btn.className = classe + (esLiteral(state.current) ? '' : ' lectura');
     btn.textContent = text;
+    if(UN_DIBUIX.test(text)) btn.className += ' emo';
+    // «7 cm» o «3 → 9 → 7» no s'han de partir: si no hi caben, encaixa() canvia les columnes
+    else if(/→/.test(text) || String(text).length<=8) btn.className += ' curta';
     return btn;
   }
   function marcaBona(btn){
@@ -6683,7 +6717,6 @@ button:disabled{cursor:default}
     btn.insertAdjacentHTML('beforeend', `<span class="marca">${DIBUIX.ico('fet')}</span>`);
   }
 
-  // Si alguna resposta no hi cap, es passa a menys columnes i, al final, a lletra més petita
   // Un títol de dues línies ocupa tota l'amplada encara que el text sigui més estret, i el
   // dibuix de sota queda descentrat: se li dona l'amplada real del text.
   function cenyeix(el){
@@ -6695,10 +6728,19 @@ button:disabled{cursor:default}
     if(w) el.style.width = Math.ceil(w)+1+'px';
   }
 
+  // Si alguna resposta no hi cap, es passa a menys columnes i, al final, a lletra més petita.
+  // Es mesura el text i no el botó: així tampoc no toca mai la vora.
+  function hiCap(b){
+    if(b.scrollWidth > b.clientWidth+1) return false;
+    if(!document.createRange) return true;
+    const r = document.createRange(), e = getComputedStyle(b);
+    r.selectNodeContents(b);
+    return r.getBoundingClientRect().width <= b.clientWidth - parseFloat(e.paddingLeft) - parseFloat(e.paddingRight) + 2;
+  }
   function encaixa(grid, classes){
     for(const c of classes){
       grid.className = 'options-grid ' + c;
-      if(!Array.from(grid.querySelectorAll('button')).some(b=>b.scrollWidth > b.clientWidth+1)) return;
+      if(Array.from(grid.querySelectorAll('button')).every(hiCap)) return;
     }
   }
 
@@ -6834,7 +6876,7 @@ button:disabled{cursor:default}
     document.getElementById('gameLabel').textContent = r.label;
     pintaCastell(false);
     const pregunta = document.getElementById('question');
-    pregunta.textContent = r.question;
+    pregunta.textContent = senseTalls(r.question);
     pregunta.className = /maj[uú]sc/i.test(r.label) ? '' : 'lectura';
     const visual = document.getElementById('visualArea');
     visual.innerHTML = r.visualHTML || '';
@@ -6872,13 +6914,22 @@ button:disabled{cursor:default}
     // llegeix sola (el botó 🔊 serveix per repetir-la). A Primària, veu manual.
     const llegeixPregunta = etapaActiva()==='infantil';
     if(llegeixPregunta){
-      speak(r.question);
+      speak(r.reproduir ? r.question : perLlegir(r));
     }
     // El so de l'exercici sona sol en aparèixer (després de la veu, si n'hi ha)
     if(r.reproduir){
       const ronda = r;
       setTimeout(()=>{ if(state.current===ronda) ronda.reproduir(); }, llegeixPregunta ? 2400 : 400);
     }
+  }
+
+  // A infantil, si les respostes són paraules («a dins», «Blau»), la veu també les diu: qui no
+  // llegeix no pot triar-les. A Lletres no, que llegir-les és l'exercici.
+  function perLlegir(r){
+    const noms = (r.options||[]).map(o=>String(o).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim());
+    const paraules = etapaActiva()==='infantil' && state.area!=='lletres' && noms.length>0
+      && noms.every(o=>/^\p{L}[\p{L}' ]+$/u.test(o));
+    return paraules ? `${r.question} ${noms.join(', ')}.` : r.question;
   }
 
   // El progrés de la ronda: cada pregunta contestada, encertada o no, hi suma un casteller
@@ -7737,7 +7788,7 @@ button:disabled{cursor:default}
     if(b) triaArea(b.dataset.juga);
   });
   document.getElementById('exitBtn').addEventListener('click', showAreaScreen);
-  document.getElementById('speakBtn').addEventListener('click', ()=>{ if(state.current) speak(state.current.question); });
+  document.getElementById('speakBtn').addEventListener('click', ()=>{ if(state.current) speak(perLlegir(state.current)); });
   document.getElementById('quadernBtn').addEventListener('click', obreQuadern);
   document.getElementById('temaBtn').addEventListener('click', obreTemes);
   document.getElementById('repasBtn').addEventListener('click', obreTornemHi);
