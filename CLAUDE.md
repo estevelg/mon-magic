@@ -65,11 +65,11 @@ El joc ja té implementat:
      teclat numèric, amb els mateixos rangs per nivell que `genAddition`.
      El 2027-01-01 s'hi van afegir (també sense tocar els originals) igualtats
      certes o falses, pesar amb blocs i el robot.
-   - **2n**: sumes/restes fins a 200 (sense portar al nivell 1, portant després),
-     dobles/meitats ≤50, parells i senars, comparar/ordenar
-     ≤999, seqüències de 2/5/10 en 10, rellotge en punt i la mitja en notació
+   - **2n**: sumes/restes fins a 199 (sense portar al nivell 1, portant després),
+     dobles/meitats ≤40, parells i senars, comparar/ordenar
+     ≤199, seqüències de 2/5/10 en 10, rellotge en punt i la mitja en notació
      catalana de quarts ("Dos quarts de deu" per a les 9:30, mai "les nou i
-     mitja"), diners amb bitllets i moneda de 50 cèntims. Les hores en punt es
+     mitja"), diners amb monedes i bitllets d'euro (els cèntims, a 3r). Les hores en punt es
      construeixen amb `enPunt(h)`, que posa l'article en singular a la una
      ("La 1 en punt"); les mitges, amb `dosQuartsDe(h)`, que apostrofa davant
      de vocal ("Dos quarts d'una", "Dos quarts d'onze"). Des del 2026-07-26:
@@ -86,10 +86,10 @@ El joc ja té implementat:
      bucles.
    - **4t**: nombres ≤9.999, multiplicació per una xifra amb factors de 2 xifres,
      divisió amb residu, fraccions (comparar i equivalents),
-     angles (recte/agut/obtús), àrea del rectangle, mesures (kg/g, l/ml, h/min).
+     angles (recte/agut/obtús), superfície comptant quadrats, mesures (kg/g, l/ml, h/min).
      Des del 2026-07-26: cossos geomètrics (cub, esfera, cilindre, con,
      piràmide), arrodonir a la desena i a la centena, divisions amb teclat i
-     toca els múltiples.
+     toca els nombres d'una taula.
      +2027-01-01: valor de les xifres, el canvi amb cèntims, la moda, rectes
      paral·leles i perpendiculars, atzar i el robot amb bucles.
    - **5è**: decimals amb dècims (des del 2027-01-01; abans, a 4t) i centèsims (comparar/sumar/restar), fraccions (suma amb
@@ -103,7 +103,7 @@ El joc ja té implementat:
      fraccions amb denominadors diferents senzills, percentatges amb descomptes,
      proporcionalitat, mitjana, temperatures (enters en context), múltiples i
      divisors, àrees. Des del 2026-07-26: volum del cub i de l'ortoedre,
-     potències i arrels quadrades exactes, moda i mediana, i escales de plànol.
+     quadrats i cubs, moda i mediana, i escales de plànol.
      +2027-01-01: coordenades, equivalències fracció/decimal/percentatge, rang,
      radi i diàmetre, i el robot amb condicions.
 3. **Dificultat adaptativa** (3 nivells dins de cada curs): puja/baixa sola segons
@@ -170,16 +170,16 @@ El joc ja té implementat:
       ca-que-qui/ga-gue-gui. +2026-07-26: ordenar la frase tocant, quin signe de
       puntuació falta, comptar paraules, toca els mots d'un camp i el gènere.
       +2027-01-01: comprensió inicial, i majúscules també als noms propis.
-    - **3r**: sinònims i contraris, b/v i g/j, categoria gramatical
+    - **3r**: sinònims i contraris, dígrafs (rr, ss, ix, tg, tj...), categoria gramatical
       (nom/verb/adjectiu), ordre alfabètic, ordenar frases. +2026-07-26:
-      comprensió lectora, l'apòstrof (el/la/l'), famílies de paraules, ordenar
+      comprensió lectora, l'apòstrof (d', m', t', s'), famílies de paraules, ordenar
       la frase tocant i la puntuació.
       +2027-01-01: connectors bàsics (perquè, però, després...).
-    - **4t**: temps verbals (passat/present/futur), s/ss/c/ç/z,
+    - **4t**: temps verbals (passat/present/futur), dígrafs,
       aguda/plana/esdrúixola, sinònims/contraris. +2026-07-26: comprensió
       lectora, definicions, conjugar un verb i famílies de paraules.
       +2027-01-01: connectors bàsics i tipus de text.
-    - **5è**: g/j, x/ix i l·l, accent gràfic, frases fetes, ordenar frases
+    - **5è**: b/v, g/j, x/ix, s/ss/c/ç/z i l·l, l'apòstrof (el/la/l'), accent gràfic, frases fetes, ordenar frases
       llargues. +2026-07-26: comprensió lectora amb textos llargs, definicions,
       famílies de paraules i toca els mots ben escrits.
       +2027-01-01: connectors lògics, tipus de text, pronoms el/la/els/les,
@@ -222,12 +222,10 @@ El joc ja té implementat:
     - **I4-I5**: + agut/greu, la melodia puja o baixa, més notes per comptar,
       instruments bàsics (emoji). +2026-07-26: iguals o diferents, l'animal,
       el més agut, ritmes amb síl·labes rítmiques i ordenar sons de greu a agut.
-    - **1r-2n**: comparar sons per qualsevol qualitat, figures negra/blanca
-      (+rodona a 2n) amb les durades, famílies d'instruments (corda, vent,
+    - **1r-2n**: comparar sons per qualsevol qualitat, famílies d'instruments (corda, vent,
       percussió; el piano queda fora del joc de famílies expressament).
-      +2026-07-26: dues melodies iguals o diferents, ritmes, ordenar sons i
-      tocar totes les figures que valen els mateixos temps.
-      +2027-01-01: a 2n, silencis escrits i si la música accelera o frena.
+      +2026-07-26: dues melodies iguals o diferents, ritmes, ordenar sons.
+      +2027-01-01: a 2n, si la música accelera o frena.
     - **3r-4t**: pentagrama en clau de sol (SVG propi; 3r: do-sol, 4t: do-si),
       corxera, compassos 2/4-3/4-4/4, suma de temps de figures, la sardana i la
       cobla. +2026-07-26: quina nota falta a la sèrie, quina nota sona després
@@ -283,14 +281,15 @@ El joc ja té implementat:
     Des del 2027-01-01 també **torna a calcular la resposta** a partir del que es
     veu (robot, balança, coordenades, compàs, canvi, igualtats, fraccions...) i
     comprova la concordança del català i el desglossament per als pares.
-16. **Revisió amb el currículum oficial** (2027-01-01): `docs/curriculum.md` recull
-    la normativa vigent, el contrast per curs i àrea, els desajustos pendents de
-    decisió i **què no s'ha pogut verificar** (els annexos dels decrets catalans; el
-    RD 157/2022, el RD 95/2022 i les orientacions del Departament sí que s'han llegit). S'hi van corregir errors de reptes existents: concordances,
-    distractors que també eren correctes, arrodoniments amb empat, angles obtusos
-    retallats, frases amb més d'un ordre vàlid i síl·labes mal comptades.
-    El **robot** (`genRobotF`) té quatre modes: `segueix`, `tria`, `bucle` i
-    `condicio`.
+16. **Revisió amb el currículum oficial** (2027-01-01): `docs/curriculum.md` recull la
+    normativa, el contrast per curs i àrea i els desajustos. La font de veritat són els
+    sabers del **Decret 175/2022** (Primària) i del **Decret 21/2023** (Infantil), i les
+    orientacions del Departament; s'han llegit, i els enllaços hi són. L'usuari ha demanat
+    que **cap contingut no es posi a ull**: abans d'afegir un repte o de canviar un rang, cal
+    trobar-lo al text del seu cicle i apuntar-ho en aquell document. El currículum va
+    **per cicles** (Infantil 3-6, 1r-2n, 3r-4t, 5è-6è); el repartiment dins del cicle és
+    nostre i s'ha de dir així.
+    El **robot** (`genRobotF`) té quatre modes: `segueix`, `tria`, `bucle` i `condicio`.
 
 17. **Error de progrés corregit** (2027-01-01): `persistProfile()` no desa res si
     encara no s'ha triat cap àrea (`state.area` és `null`), i `startGame()` carrega

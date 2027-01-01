@@ -20,12 +20,19 @@ es van poder obrir bona part dels textos oficials i s'ha corregit amb el que diu
 - RD 157/2022, els sabers de matemàtiques dels tres cicles.
 - RD 95/2022, els sabers del segon cicle d'Infantil relacionats amb nombres, espai,
   temps, llengua i música.
-- Orientacions del Departament: matemàtiques (senceres); llengües (ortografia, lèxic
-  i cohesió) i música (bloc 1), per cerca de termes, no de cap a cap.
+- Orientacions del Departament: matemàtiques (senceres, tret del sentit socioemocional);
+  llengües (ortografia, lèxic, cohesió i reflexió sobre la llengua) i música (bloc 1).
 - Decret 480/2024, la part que afecta Primària.
 
-**No llegit:** els annexos del Decret 175/2022 i del Decret 21/2023, que són el
-currículum català pròpiament dit. Els serveix `portaldogc.gencat.cat`, encara bloquejat.
+- **Decret 175/2022**, annexos per àrees de Primària, als PDF de la XTEC:
+  [Matemàtiques](https://xtec.gencat.cat/web/.content/curriculum/primaria/curriculum-175-2022/Matematiques.pdf),
+  [Llengua](https://xtec.gencat.cat/web/.content/curriculum/primaria/curriculum-175-2022/Aranes-Castella-Catala.pdf) i
+  [Educació Artística](https://xtec.gencat.cat/web/.content/curriculum/primaria/curriculum-175-2022/Educacio-Artistica.pdf):
+  tots els sabers de mates i llengua, i els de música.
+- **Decret 21/2023** ([DOGC 8851](https://portaldogc.gencat.cat/utilsEADOP/PDF/8851/1955221.pdf)):
+  els sabers del segon cicle que tenen a veure amb el joc.
+
+**No llegit:** la versió consolidada del Decret 175/2022 (29-10-2025).
 
 La norma fixa els aprenentatges **per cicle** (Infantil segon cicle, 1r-2n, 3r-4t,
 5è-6è), no per curs (a). Tot el que aquí s'assigna a un curs concret és (r).
@@ -57,9 +64,7 @@ Tot i el nom «per cursos», a la pràctica agrupen 1r-2n, 3r-4t i 5è-6è (a).
 
 ## Contrast per curs i àrea
 
-«Nou» vol dir afegit l'1-1-2027. Els sabers de Números de Primària i
-els d'Infantil són (a); els de Lletres i Música de Primària, (b), tret del que es diu a
-la secció de desajustos; que siguin en un curs i no en l'altre del mateix cicle és sempre (r).
+«Nou» vol dir afegit l'1-1-2027. Els sabers són (a); que siguin en un curs i no en l'altre del mateix cicle és sempre (r).
 
 ### Infantil (segon cicle)
 
@@ -81,10 +86,10 @@ la secció de desajustos; que siguin en un curs i no en l'altre del mateix cicle
 |---|---|---|---|---|
 | 1r | Números | Igualtat com a equivalència, mesura, instruccions i algorismes senzills | Conjunt original (intacte), desenes i unitats | `genIgualtatF('certa')`, `genBalancaBlocsF`, `genRobotF` |
 | 1r | Lletres | Comprensió de textos breus, convencions bàsiques d'escriptura | Lectura de mots, gènere, nombre, frases | `genComprensioInicialF`, `genMajusculesF` |
-| 1r | Música | Qualitats del so, representar-lo | Figures, ritmes, instruments | `genSilenciOidaF` |
+| 1r | Música | Qualitats del so, representar-lo | Ritmes, instruments | `genSilenciOidaF` |
 | 2n | Números | Composició de nombres, figures i cossos, probable i impossible, igualtats | Sumes i restes, taules, rellotge, diners, gràfics | `genValorXifraF`, `genPoligonF`, `genCosGeometricF` (ja existia a 4t), `genAtzarF`, `genIgualtatF('falta')`, `genRobotF` |
 | 2n | Lletres | Comprensió de textos breus, majúscules i punt | Ordenar frases, ortografia, puntuació | `genComprensioInicialF`, `genMajusculesF` (amb noms propis) |
-| 2n | Música | Representar el so, velocitat | Figures, famílies, melodies | `genSilenciEscritF`, `genCanviMusicaF('tempo')` |
+| 2n | Música | Representar el so, velocitat | Ritmes, famílies, melodies | `genSilenciOidaF`, `genCanviMusicaF('tempo')` |
 
 ### Cicle mitjà
 
@@ -118,23 +123,31 @@ la secció de desajustos; que siguin en un curs i no en l'altre del mateix cicle
   amb euros i cèntims s'hi queda.
 - 1r: comparar, ordenar, i abans i després arriben a 199 al nivell 3.
 
-**Pendents de decisió.** Tots són (a), i s'han comprovat al RD 157/2022 i a les orientacions del Departament.
+**Resolts l'1-1-2027, quan l'usuari va demanar que tot sortís del text oficial** (a):
 
-**El joc va més avançat que el currículum**
+| Curs | Abans | Ara | Què diu el text |
+|---|---|---|---|
+| 2n | Nombres fins a 999 | Fins a 199 | Decret: a 1r-2n, «nombres naturals fins al 199» |
+| 2n | Moneda de 50 cèntims | Només euros, amb bitllets fins a 50 | Decret: euros a 1r-2n; cèntims a 3r-4t |
+| 2n | Dobles i meitats fins a 50 | Fins a 40 (dobles de nombres fins a 20) | Orientacions: «dobles i meitats fins al 20» |
+| 1r i 2n | Negra, blanca, rodona i silencis escrits | Fora; ritmes amb ta i ti-ti | Orientacions: símbols convencionals, a partir de 3r |
+| 3r | El, la o l' | De o d', em o m', et o t', es o s' | Orientacions: d', m', t', s' a 3r-4t; l' a 5è-6è |
+| 3r i 4t | b/v, ç i z | Dígrafs: rr, ss, ix, ig, tg, tj, qu, gu | Orientacions: dígrafs a 3r-4t; ç i l·l a 5è-6è |
+| 4t | Àrea del rectangle amb la fórmula | Comptar quadrats | Decret: «quadrícules» a 3r-4t; càlcul d'àrees a 5è-6è |
+| 4t | Múltiples | Els nombres d'una taula | Decret: múltiples i divisors a 5è-6è |
+| 4t | Equivalents fins a 9/12 | Només meitats-quarts-vuitens i terços-sisens | Orientacions de 3r-4t |
+| 6è | Arrels quadrades | Fora; quadrats i cubs | Decret: «Quadrats i cubs» |
 
-| Curs | Què fa el joc | Què diu el text oficial |
-|---|---|---|
-| 4t | Àrea del rectangle | A 3r-4t, mesurar superfícies amb quadrícules; calcular-les és de 5è-6è |
-| 3r | El pentagrama i el valor de les figures | A 3r-4t es parla de «diferents grafies»; la «grafia convencional», a 5è-6è |
-| 3r | Apostrofar el i la (l') | A 3r-4t, d', m', t' i s'; la l', a 5è-6è |
-| 6è | Arrels quadrades | No hi surten. Sí que hi ha potències i nombres quadrats i cúbics |
-| 6è | Temperatures sota zero | No hi surten pel nom; les orientacions de 5è-6è parlen de «nombres enters» |
+**No hi surten pel nom, i s'han deixat:**
 
-**El joc es queda curt**
-
-| Curs | Què fa el joc | Què diu el text oficial |
-|---|---|---|
-| 1r | Sense cossos geomètrics | Són de 1r-2n; aquí s'han posat a 2n |
+- La **b/v** i la **h** (5è-6è): el text parla de «totes les normes ortogràfiques treballades».
+- Les **temperatures sota zero** (6è): les orientacions de 5è-6è parlen de «nombres enters».
+- Els **intervals** i l'**escala desafinada** (5è-6è, música). Els acords, la textura i la
+  forma sí que hi són (RD 157/2022, tercer cicle).
+- **Llegir i formar paraules a Infantil**: el decret hi posa «identificació de paraules i
+  lletres significatives i usuals», i avisa que aprendre a llegir i escriure «no és un
+  objectiu que s'hagi d'assolir en aquesta etapa».
+- **Els números exactes d'Infantil** (fins a 5, 10 o 20): el decret no en posa cap.
 
 **Dubtes que han quedat resolts**
 
@@ -156,5 +169,4 @@ la secció de desajustos; que siguin en un curs i no en l'altre del mateix cicle
 
 ## Què falta verificar
 
-Cal permetre l'accés a `portaldogc.gencat.cat` i llegir els annexos del Decret 175/2022
-(versió consolidada del 29-10-2025) i del Decret 21/2023.
+La versió consolidada del Decret 175/2022, per si canvia cap saber de Primària.

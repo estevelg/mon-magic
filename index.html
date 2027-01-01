@@ -675,7 +675,7 @@ button:disabled{cursor:default}
                          '🍐','🍊','🍒','🐱','🐶','🐰','🦋','🐌','🐦','🌳','🚲','📚','🎁','🍄','🥕','🥚',
                          '🐧','🐑','🍦','🔑'];
   const SHAPE_NAMES = {circle:'Cercle', square:'Quadrat', triangle:'Triangle', rectangle:'Rectangle', star:'Estrella'};
-  const TYPE_LABELS = {suma:'Sumes', resta:'Restes', incognita:'Troba el número', dobles:'Dobles i meitats', compara:'Comparar', sequencia:'Seqüències', geometria:'Formes', rellotge:'Rellotge', comptar:'Comptar', colors:'Colors', mida:'Gran i petit', ordenar:'Ordenar nombres', problema:'Problemes', monedes:'Monedes', reconeixer:'Busca el número', multiplicacio:'Multiplicar', divisio:'Dividir', fraccions:'Fraccions', decimals:'Decimals', percentatge:'Percentatges', mesura:'Mesures', parell:'Parells i senars', operacions:'Operacions combinades', mitjana:'Mitjana', proporcio:'Proporcions', temperatura:'Temperatura', angles:'Angles', perimetre:'Perímetre i àrea', multiples:'Múltiples i divisors', diferent:'Quin és diferent', daus:'El dau', llargada:'Llarg i curt', posicio:'On és', igual:'Quin és igual', descomposicio:'Desenes i unitats', grafic:'Gràfics', calendari:'El calendari', simetria:'Simetria', cossos:'Cossos geomètrics', arrodonir:'Arrodonir', probabilitat:'Atzar i probabilitat', volum:'Volum', potencies:'Potències i arrels', estadistica:'Estadística', comprensio:'Comprensió lectora', registre:'Formal i informal', forma:'Forma musical', lletres:'Les lletres', sillabes:'Síl·labes', rimes:'Rimes', lectura:'Lectura', gramatica:'Gramàtica', frases:'Ordenar frases', intrus:'L\'intrús', sinonims:'Sinònims', antonims:'Contraris', ortografia:'Ortografia', alfabet:'Ordre alfabètic', accents:'Accentuació', frasesfetes:'Frases fetes', verbs:'Els verbs', qualitats:'Qualitats del so', oida:'Educació de l\'oïda', instruments:'Instruments', figures:'Figures musicals', pentagrama:'El pentagrama', compas:'El compàs', cancons:'Cançons', tempo:'Tempo i dinàmica', cultura:'Cultura musical', compositors:'Compositors', temps:'El pas del temps', ordinals:'Primer, segon, tercer', igualtat:'Igualtats', robot:'El robot', coordenades:'Coordenades', vocabulari:'Vocabulari', connectors:'Connectors', formacio:'Formació de paraules', silencis:'Els silencis'};
+  const TYPE_LABELS = {suma:'Sumes', resta:'Restes', incognita:'Troba el número', dobles:'Dobles i meitats', compara:'Comparar', sequencia:'Seqüències', geometria:'Formes', rellotge:'Rellotge', comptar:'Comptar', colors:'Colors', mida:'Gran i petit', ordenar:'Ordenar nombres', problema:'Problemes', monedes:'Monedes', reconeixer:'Busca el número', multiplicacio:'Multiplicar', divisio:'Dividir', fraccions:'Fraccions', decimals:'Decimals', percentatge:'Percentatges', mesura:'Mesures', parell:'Parells i senars', operacions:'Operacions combinades', mitjana:'Mitjana', proporcio:'Proporcions', temperatura:'Temperatura', angles:'Angles', perimetre:'Perímetre i àrea', multiples:'Múltiples i divisors', diferent:'Quin és diferent', daus:'El dau', llargada:'Llarg i curt', posicio:'On és', igual:'Quin és igual', descomposicio:'Desenes i unitats', grafic:'Gràfics', calendari:'El calendari', simetria:'Simetria', cossos:'Cossos geomètrics', arrodonir:'Arrodonir', probabilitat:'Atzar i probabilitat', volum:'Volum', potencies:'Potències', estadistica:'Estadística', comprensio:'Comprensió lectora', registre:'Formal i informal', forma:'Forma musical', lletres:'Les lletres', sillabes:'Síl·labes', rimes:'Rimes', lectura:'Lectura', gramatica:'Gramàtica', frases:'Ordenar frases', intrus:'L\'intrús', sinonims:'Sinònims', antonims:'Contraris', ortografia:'Ortografia', alfabet:'Ordre alfabètic', accents:'Accentuació', frasesfetes:'Frases fetes', verbs:'Els verbs', qualitats:'Qualitats del so', oida:'Educació de l\'oïda', instruments:'Instruments', figures:'Figures musicals', pentagrama:'El pentagrama', compas:'El compàs', cancons:'Cançons', tempo:'Tempo i dinàmica', cultura:'Cultura musical', compositors:'Compositors', temps:'El pas del temps', ordinals:'Primer, segon, tercer', igualtat:'Igualtats', robot:'El robot', coordenades:'Coordenades', vocabulari:'Vocabulari', connectors:'Connectors', formacio:'Formació de paraules', silencis:'Els silencis'};
 
   function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
   function pick(arr){ return arr[rand(0,arr.length-1)]; }
@@ -2071,13 +2071,13 @@ button:disabled{cursor:default}
   function genDinersF(){
     return function(){
       // Nivell 1: euros sencers fins a 20; nivell 2: fins a 50 amb bitllets;
-      // nivell 3: també mitja moneda de 50 cèntims.
+      // nivell 3: fins a 99, també amb el bitllet de 50. Els cèntims són de 3r-4t.
       const nivell = state.level;
       const parts = [];
       let total = 0;
-      const objectiu = nivell===1 ? rand(3,20) : rand(8,50);
+      const objectiu = nivell===1 ? rand(3,20) : nivell===2 ? rand(8,50) : rand(30,99);
       let resta = objectiu;
-      const valors = nivell===1 ? [5,2,1] : [20,10,5,2,1];
+      const valors = nivell===1 ? [5,2,1] : nivell===2 ? [20,10,5,2,1] : [50,20,10,5,2,1];
       valors.forEach(v=>{
         while(resta>=v && parts.length<9){
           if(v>2) parts.push(`<div class="bill">${v} €</div>`);
@@ -2085,17 +2085,8 @@ button:disabled{cursor:default}
           resta -= v; total += v;
         }
       });
-      let ambMig = false;
-      if(nivell===3 && Math.random()<0.6){
-        parts.push('<div class="coin coin50">50 c</div>');
-        ambMig = true;
-      }
-      const fmtDiners = (eur, mig)=> mig ? `${eur} € i 50 cèntims` : `${eur} €`;
-      const answer = fmtDiners(total, ambMig);
-      const options = opcionsText(answer, ()=>{
-        const e = Math.max(1, total + rand(-4,4));
-        return fmtDiners(e, nivell===3 ? Math.random()<0.5 : false);
-      }, 4);
+      const answer = `${total} €`;
+      const options = opcionsText(answer, ()=> `${Math.max(1, total + pick([-10,-5,-2,-1,1,2,5,10]))} €`, 4);
       return { type:'monedes', label:'Monedes 💰',
         question:'Quants diners hi ha en total?',
         visualHTML:`<div class="visual-row"><div class="group" style="max-width:360px;">${shuffle(parts).join('')}</div></div>`,
@@ -2142,7 +2133,8 @@ button:disabled{cursor:default}
       }
       if(mode==='equivalent'){
         const [num, den] = pick([[1,2],[1,3],[1,4],[2,3],[3,4]]);
-        const k = pick([2,3]);
+        // a 3r-4t, només meitats-quarts-vuitens i terços-sisens
+        const k = 2;
         const answer = `${num*k}/${den*k}`;
         return { type:'fraccions', label:'Fraccions 🍕',
           question:`Quina fracció és equivalent a ${num}/${den}?`,
@@ -2298,6 +2290,20 @@ button:disabled{cursor:default}
           visualHTML:`<div class="visual-row"><div class="tri-fig"></div></div>`,
           options: uniqueOptions(answer, Math.max(1,answer-10), answer+10, 4),
           answer };
+      }
+      if(mode==='quadricula'){
+        // 3r-4t: la superfície es mesura comptant quadrats; calcular-la és de 5è-6è
+        const cols = rand(3,7), files = rand(2,5);
+        const treu = state.level===3 ? [rand(1,cols-1), rand(1,files-1)] : [0,0]; // un racó menys
+        const quadrats = [];
+        for(let y=0;y<files;y++) for(let x=0;x<cols;x++){
+          if(!(x>=cols-treu[0] && y<treu[1])) quadrats.push(`<rect x="${x*30+2}" y="${y*30+2}" width="30" height="30"/>`);
+        }
+        return { type:'perimetre', label:'Quina superfície? 🟦',
+          question:'Quants quadrats ocupa aquesta figura?',
+          visualHTML:`<div class="visual-row"><svg width="${cols*30+4}" height="${files*30+4}" viewBox="0 0 ${cols*30+4} ${files*30+4}" fill="#BFE3E8" stroke="#084A5E" stroke-width="2" role="img" aria-label="Figura feta de quadrats iguals">${quadrats.join('')}</svg></div>`,
+          options: uniqueOptions(quadrats.length, Math.max(2,quadrats.length-6), quadrats.length+6, 4),
+          answer: quadrats.length };
       }
       const w = rand(3,12), h = rand(2, w);
       if(mode==='area'){
@@ -2685,7 +2691,7 @@ button:disabled{cursor:default}
   }
 
   // Toca tots els múltiples / divisors (format de tria múltiple)
-  function genTocaMultiplesF(bases){
+  function genTocaMultiplesF(bases, comATaula){
     return function(){
       const base = lvl(bases);
       const bons = [];
@@ -2699,9 +2705,10 @@ button:disabled{cursor:default}
         if(n%base!==0 && !dolents.includes(n)) dolents.push(n);
       }
       const items = shuffle([...bons, ...dolents]).map(String);
-      return { type:'multiples', label:'Toca els múltiples ✖️',
+      // a 3r-4t es parla de la taula; «múltiple» és de 5è-6è
+      return { type: comATaula ? 'multiplicacio' : 'multiples', label: comATaula ? 'Busca la taula ✖️' : 'Toca els múltiples ✖️',
         format:'multi', items,
-        question:`Toca tots els múltiples de ${base}`,
+        question: comATaula ? `Toca tots els nombres de la taula del ${base}` : `Toca tots els múltiples de ${base}`,
         visualHTML:'',
         answer: clauMulti(bons.map(String)),
         answerText: bons.slice().sort((a,b)=>a-b).join(', ') };
@@ -2943,22 +2950,14 @@ button:disabled{cursor:default}
   // 6è: potències i arrels quadrades exactes
   function genPotenciesF(){
     return function(){
-      if(Math.random()<0.6){
-        const base = rand(2,12);
-        const exp = Math.random()<0.75 ? 2 : 3;
-        const answer = Math.pow(base, exp);
-        return { type:'potencies', label:'Potències 🔺',
-          question:`Quant fa ${base}${exp===2?'²':'³'}?`,
-          visualHTML:`<div class="visual-row"><span class="num-gran">${base}${exp===2?'²':'³'}</span></div>`,
-          options: uniqueOptions(answer, Math.max(1,answer-12), answer+12, 4),
-          answer };
-      }
-      const arrel = rand(2,12);
-      const answer = arrel;
-      return { type:'potencies', label:'Arrels quadrades √',
-        question:`Quina és l'arrel quadrada de ${arrel*arrel}?`,
-        visualHTML:`<div class="visual-row"><span class="num-gran">√${arrel*arrel}</span></div>`,
-        options: uniqueOptions(answer, Math.max(1,answer-4), answer+4, 4),
+      // quadrats i cubs; les arrels quadrades no són al currículum de Primària
+      const exp = Math.random()<0.65 ? 2 : 3;
+      const base = exp===2 ? rand(2,15) : rand(2,10);
+      const answer = Math.pow(base, exp);
+      return { type:'potencies', label:'Potències 🔺',
+        question:`Quant fa ${base}${exp===2?'²':'³'}?`,
+        visualHTML:`<div class="visual-row"><span class="num-gran">${base}${exp===2?'²':'³'}</span></div>`,
+        options: uniqueOptions(answer, Math.max(1,answer-12), answer+12, 4),
         answer };
     };
   }
@@ -3325,10 +3324,12 @@ button:disabled{cursor:default}
   }
 
   // 2n-4t: el valor de cada xifra (composició i descomposició)
-  function genValorXifraF(xifresPerLvl){
+  function genValorXifraF(xifresPerLvl, sostre){
     return function(){
       const quantes = lvl(xifresPerLvl);
-      const xifres = shuffle([1,2,3,4,5,6,7,8,9]).slice(0, quantes); // totes diferents
+      let xifres = shuffle([1,2,3,4,5,6,7,8,9]).slice(0, quantes); // totes diferents
+      // A 1r i 2n els nombres arriben a 199: amb tres xifres, la primera és un 1
+      if(sostre===199 && quantes===3) xifres = [1, ...shuffle([2,3,4,5,6,7,8,9]).slice(0,2)];
       const n = Number(xifres.join(''));
       const parts = xifres.map((x,i)=> x*Math.pow(10, quantes-1-i));
       if(Math.random()<0.5){
@@ -3345,6 +3346,7 @@ button:disabled{cursor:default}
         visualHTML:`<div class="visual-row"><span class="num-card">${shuffle(parts).join(' + ')}</span></div>`,
         options: opcionsText(n, ()=> quantes===2
           ? pick([Number(xifres.slice().reverse().join('')), n+10, n-1, parts[0]*10+parts[1]])
+          : sostre===199 ? pick([Number(`1${xifres[2]}${xifres[1]}`), ...[n+10, n-10, n+1, n-1].filter(v=>v>100 && v<=199)])
           : shuffle(xifres).join(''), 4).map(Number),
         answer: n };
     };
@@ -3881,7 +3883,7 @@ button:disabled{cursor:default}
       ['comprar','conprar'], ['sempre','senpre'], ['important','inportant'],
       ['bombolla','bonbolla'], ['embut','enbut'], ['guitarrista','gitarrista'],
     ],
-    bv: [ // b/v, j/g, mb/mp (3r)
+    bv: [ // b/v, j/g, mb/mp (5è)
       ['cavall','caball'], ['avió','abió'], ['arbre','arvre'],
       ['girafa','jirafa'], ['germà','jermà'], ['taronja','taronga'],
       ['ampolla','anpolla'], ['canvi','cambi'],
@@ -3890,7 +3892,15 @@ button:disabled{cursor:default}
       ['treballar','trevallar'], ['bicicleta','vicicleta'], ['convidar','combidar'],
       ['ambulància','anbulància'], ['gemec','jemec'], ['viatjar','viadjar'],
     ],
-    sc: [ // s/ss/c/ç/z (4t)
+    digrafs: [ // qu, gu, rr, ss, ix, ig, tg, tj (3r-4t)
+      ['pissarra','pisarra'], ['classe','clase'], ['massa','masa'], ['professora','profesora'], ['assegut','asegut'],
+      ['tassa','tasa'], ['carretera','caretera'], ['guitarra','guitara'], ['gorra','gora'], ['serra','sera'],
+      ['caixa','caxa'], ['peix','pex'], ['bruixa','bruxa'], ['coixí','coxí'], ['maduixa','maduxa'], ['calaix','calax'],
+      ['maig','maitg'], ['lleig','lletx'], ['roig','rotx'], ['raig','ratx'],
+      ['viatge','viatje'], ['metge','metje'], ['formatge','formatje'], ['platja','platga'], ['mitjó','mitgó'],
+      ['esquena','escuena'], ['guineu','gineu'], ['mosquit','moscuit'],
+    ],
+    sc: [ // s/ss/c/ç/z (5è)
       ['pissarra','pisarra'], ['cançó','cansó'], ['plaça','plassa'],
       ['cosina','cossina'], ['zebra','sebra'], ['dansa','dança'],
       ['pastís','pastíz'], ['puça','pusa'],
@@ -4098,6 +4108,17 @@ button:disabled{cursor:default}
     ['On és la meva motxilla', '?'], ['Quina gana que tinc', '!'], ['Demà anirem al mercat', '.'],
     ['Què vols per berenar', '?'], ['Quin fred que fa', '!'], ['La Berta toca la guitarra', '.'],
     ['Qui ha obert la finestra', '?'], ['Ai, m\'he fet mal', '!'], ['Els ocells fan el niu a l\'arbre', '.'],
+  ];
+
+  // de o d', em o m', et o t', es o s': [abans, què hi va, després]
+  const APOSTROF_CURT = [
+    ['Un got', 'd\'', 'aigua'], ['Un niu', 'd\'', 'ocells'], ['Una capsa', 'd\'', 'eines'], ['Un raig', 'd\'', 'oli'],
+    ['Un dia', 'd\'', 'estiu'], ['Una nit', 'd\'', 'hivern'], ['La classe', 'd\'', 'anglès'], ['Una colla', 'd\'', 'amics'],
+    ['Suc', 'de', 'taronja'], ['Un pot', 'de', 'mel'], ['Un ram', 'de', 'flors'], ['Una caixa', 'de', 'llapis'],
+    ['Una tassa', 'de', 'llet'], ['Un partit', 'de', 'futbol'], ['La festa', 'de', 'primavera'], ['Un plat', 'de', 'sopa'],
+    ['Jo', 'm\'', 'aixeco aviat'], ['Jo', 'm\'', 'assec a terra'], ['Jo', 'em', 'rento les mans'], ['Jo', 'em', 'poso el pijama'],
+    ['Tu', 't\'', 'amagues molt bé'], ['Tu', 't\'', 'adorms de seguida'], ['Tu', 'et', 'poses la jaqueta'], ['Tu', 'et', 'banyes al mar'],
+    ['La Berta', 's\'', 'asseu a la cadira'], ['El gos', 's\'', 'amaga sota el llit'], ['El gat', 'es', 'renta la cara'], ['En Pau', 'es', 'posa les sabates'],
   ];
 
   // Famílies de paraules (mots que vénen d'una mateixa arrel)
@@ -4726,6 +4747,18 @@ button:disabled{cursor:default}
   }
 
   // El, la o l'
+  // 3r: d', m', t' i s' (les orientacions deixen l' per a 5è-6è)
+  function genApostrofCurtF(){
+    return function(){
+      const [abans, answer, despres] = pick(APOSTROF_CURT);
+      const parella = [['de','d\''],['em','m\''],['et','t\''],['es','s\'']].find(x=>x.includes(answer));
+      return { type:'gramatica', label:'Amb apòstrof o sense? ✏️',
+        question:'Què hi falta?',
+        visualHTML:`<div class="visual-row"><span class="num-card">${abans} ___ ${despres}</span></div>`,
+        options: shuffle(parella),
+        answer };
+    };
+  }
   function genApostrofF(){
     return function(){
       const m = pick(MOTS);
@@ -5474,7 +5507,7 @@ button:disabled{cursor:default}
     {nom:'ta-a ta-a',         durades:[2,2]},
     {nom:'ta ta-a ta',        durades:[1,2,1]},
   ];
-  function genRitmeF(){
+  function genRitmeF(ambFigures){
     return function(){
       const bo = pick(PATRONS_RITME);
       const dolents = shuffle(PATRONS_RITME.filter(p=>p.nom!==bo.nom)).slice(0,2);
@@ -5486,7 +5519,9 @@ button:disabled{cursor:default}
         return so;
       });
       return { type:'figures', label:'Quin ritme has sentit? 🥁',
-        question:'Escolta el ritme. Quin d\'aquests és? (ta = negra, ta-a = blanca, ti-ti = dues corxeres)',
+        // els noms de les figures arriben a 3r
+        question: ambFigures ? 'Escolta el ritme. Quin d\'aquests és? (ta = negra, ta-a = blanca, ti-ti = dues corxeres)'
+          : 'Escolta el ritme. Quin d\'aquests és? (ta = un so, ta-a = un so llarg, ti-ti = dos sons curts)',
         visualHTML:'',
         options: shuffle([bo.nom, ...dolents.map(p=>p.nom)]),
         answer: bo.nom,
@@ -5879,20 +5914,20 @@ button:disabled{cursor:default}
       genRobotF(['segueix','segueix','segueix'], [3,4,5], 4),
     ],
     p2: [
-      genSumaGranF([50,99,200],[false,true,true]),
-      genRestaGranF([50,99,200],[false,true,true]),
-      genDobleMeitatF([20,30,50]),
-      genComparaNumF([99,500,999]),
-      genOrdenaF([99,500,999],4),
+      genSumaGranF([50,99,199],[false,true,true]),
+      genRestaGranF([50,99,199],[false,true,true]),
+      genDobleMeitatF([20,30,40]),
+      genComparaNumF([50,99,199]),
+      genOrdenaF([50,99,199],4),
       genSeqNumF([[2,10],[2,5,10],[5,10,-2]],[30,60,100],4),
       genParellSenarF([20,50,100]),
       genRellotgeF(['enpunt','mitja','mitja']),
       genDinersF(),
       genProblemaF([20,50,100],4),
       genGraficBarresF(['mes','mes','total']),
-      genOpTeclatF(['suma','resta','suma'], [50,99,200], [false,true,true]),
+      genOpTeclatF(['suma','resta','suma'], [50,99,199], [false,true,true]),
       genCalendariF(),
-      genValorXifraF([2,3,3]),
+      genValorXifraF([2,3,3], 199),
       genPoligonF([[3,4,5],[3,4,5,6],[3,4,5,6,8]]),
       genCosGeometricF(),
       genAtzarF(),
@@ -5927,7 +5962,7 @@ button:disabled{cursor:default}
       genDivF([false,true,true]),
       genFraccioF(['comparar','equivalent','quantitat']),
       genAngleF(),
-      genPerimetreAreaF(['perimetre','area','area']),
+      genPerimetreAreaF(['perimetre','quadricula','quadricula']),
       genRellotgeF(['quarts','min5','min5']),
       genMesuraF([[0,2],[0,2,3],[1,2,3,4]]),
       genComparaNumF([2000,5000,9999]),
@@ -5935,7 +5970,7 @@ button:disabled{cursor:default}
       genCosGeometricF(),
       genArrodonirF(['desena','desena','centena']),
       genOpTeclatF(['multiplicacio','divisio','divisio'], [999,5000,9999]),
-      genTocaMultiplesF([3,4,6]),
+      genTocaMultiplesF([3,4,6], true),
       genValorXifraF([4,4,4]),
       genCanviF([[5],[10,20],[20,50]], true),
       genModaF(),
@@ -6070,12 +6105,12 @@ button:disabled{cursor:default}
       genSinonimsF(4),
       genAntonimsF(4),
       genIntrusF(),
-      genOrtografiaF([['basica'],['bv'],['bv']]),
+      genOrtografiaF([['basica'],['digrafs'],['digrafs']]),
       genOrdreAlfF(4),
       genCategoriaF(),
       genOrdenaFraseF(['curtes','mitjanes','mitjanes']),
       genComprensioF(false),
-      genApostrofF(),
+      genApostrofCurtF(),
       genDerivatsF(),
       genOrdenaFraseTocantF(['mitjanes','mitjanes','llargues']),
       genPuntuacioF(),
@@ -6083,7 +6118,7 @@ button:disabled{cursor:default}
     ],
     p4: [
       genTempsVerbalF(),
-      genOrtografiaF([['bv'],['sc'],['sc']]),
+      genOrtografiaF([['basica','digrafs'],['digrafs'],['digrafs']]),
       genAccentsF(),
       genSinonimsF(4),
       genAntonimsF(4),
@@ -6098,7 +6133,8 @@ button:disabled{cursor:default}
       genTipusTextF(),
     ],
     p5: [
-      genOrtografiaF([['gjx'],['gjx','accents'],['gjx','accents']]),
+      genOrtografiaF([['bv','sc'],['gjx','sc'],['gjx','sc','accents']]),
+      genApostrofF(),
       genAccentsF(),
       genFrasesFetesF(4),
       genCategoriaF(),
@@ -6191,9 +6227,10 @@ button:disabled{cursor:default}
       genLlargCurtSoF(),
       genRapidLentF(),
       genPujaBaixaF(),
-      genFiguraF([['la negra','la blanca'],['la negra','la blanca'],['la negra','la blanca']]),
       genInstrumentF(TOTS_INSTRUMENTS, 4),
+      genFamiliaF(),
       genCancoF(4),
+      genComptarNotesF([4,5,6], 4),
       genRitmeF(),
       genOrdenaSonsF(),
       genMelodiaIgualF(),
@@ -6202,17 +6239,17 @@ button:disabled{cursor:default}
     ],
     p2: [
       genFamiliaF(),
-      genFiguraF([['la negra','la blanca'],['la negra','la blanca','la rodona'],['la negra','la blanca','la rodona']]),
       genAgutGreuF([[4,5],[3,4],[2,3]]),
       genPujaBaixaF(),
       genComptarNotesF([5,6,6], 4),
       genCancoF(4),
       genInstrumentF(TOTS_INSTRUMENTS, 4),
       genMelodiaIgualF(),
-      genTocaFiguresF(),
+      genFortFluixF(),
+      genLlargCurtSoF(),
       genRitmeF(),
       genMesAgutF(),
-      genSilenciEscritF(['de negra','de blanca']),
+      genSilenciOidaF(),
       genCanviMusicaF('tempo'),
     ],
     p3: [
@@ -6226,7 +6263,7 @@ button:disabled{cursor:default}
       genNotaFaltaF([4,4,5]),
       genPentagramaSoF([4,4,5]),
       genTocaFiguresF(),
-      genRitmeF(),
+      genRitmeF(true),
       genSilenciEscritF(['de negra','de blanca','de rodona']),
       genCanviMusicaF('tempo'),
       genQuizMusicaF(VEUS_AGRUPACIONS, 'Veus i agrupacions 🎤', 'instruments'),
@@ -6368,15 +6405,15 @@ button:disabled{cursor:default}
       ],
       musica: [
         [['qualitats'], 'Comparar sons: agut o greu, fort o fluix, llarg o curt, ràpid o lent', 'escoltant i triant', 'Els sons'],
-        [['oida','silencis'], 'Si la melodia puja o baixa, si dues melodies són iguals i si hi ha un silenci', 'escoltant i triant, o ordenant sons de greu a agut', 'Escoltar'],
-        [['figures'], 'La negra i la blanca, i reconèixer ritmes', 'mirant la figura o escoltant', 'Figures i ritmes'],
-        [['instruments','cancons'], 'Instruments i cançons populars', 'mirant el dibuix o llegint un vers', 'Instruments i cançons'],
+        [['oida','silencis'], 'Quantes notes sonen, si la melodia puja o baixa, si dues són iguals i si hi ha un silenci', 'escoltant i triant, o ordenant sons de greu a agut', 'Escoltar'],
+        [['figures'], 'Ritmes amb ta i ti-ti', 'escoltant i triant el ritme que ha sonat', 'Ritmes'],
+        [['instruments','cancons'], 'Instruments de corda, vent i percussió, i cançons populars', 'mirant el dibuix o llegint un vers', 'Instruments i cançons'],
       ],
     },
     p2: {
       mates: [
-        [['suma','resta','dobles','igualtat'], 'Sumes i restes fins a 200, portant a partir del nivell 2, i dobles i meitats fins a 50', 'triant entre 4 opcions o escrivint el resultat amb el teclat', 'Sumes i restes'],
-        [['compara','ordenar','sequencia','parell','descomposicio'], 'Nombres fins a 999: comparar, ordenar, comptar de 2 en 2, de 5 en 5 i de 10 en 10, parells i quant val cada xifra', 'triant entre diverses opcions', 'Els nombres'],
+        [['suma','resta','dobles','igualtat'], 'Sumes i restes fins a 199, portant a partir del nivell 2, i dobles i meitats fins a 40', 'triant entre 4 opcions o escrivint el resultat amb el teclat', 'Sumes i restes'],
+        [['compara','ordenar','sequencia','parell','descomposicio'], 'Nombres fins a 199: comparar, ordenar, comptar de 2 en 2, de 5 en 5 i de 10 en 10, parells i quant val cada xifra', 'triant entre diverses opcions', 'Els nombres'],
         [['problema','monedes'], 'Problemes d\'una operació i comptar diners amb bitllets i monedes', 'llegint i triant el resultat', 'Problemes i diners'],
         [['rellotge','calendari'], 'Les hores en punt i els dos quarts, els dies i els mesos', 'mirant el rellotge i triant', 'Rellotge i calendari'],
         [['geometria','cossos'], 'Polígons i cossos com el cub, l\'esfera o el con', 'mirant el dibuix i triant', 'Formes i cossos'],
@@ -6392,7 +6429,7 @@ button:disabled{cursor:default}
       ],
       musica: [
         [['qualitats','oida','tempo'], 'Comparar sons i melodies, i notar si la música s\'accelera o frena', 'escoltant i triant', 'Sons i melodies'],
-        [['figures','silencis'], 'La negra, la blanca i la rodona, els silencis i quant duren', 'mirant el dibuix, o escoltant un ritme', 'Figures i silencis'],
+        [['figures','silencis'], 'Ritmes amb ta i ti-ti, i si hi ha un silenci', 'escoltant i triant', 'Ritmes i silencis'],
         [['instruments'], 'Instruments de corda, de vent i de percussió', 'mirant el dibuix i triant', 'Instruments'],
         [['cancons'], 'Cançons populars catalanes', 'reconeixent-les per un vers', 'Cançons'],
       ],
@@ -6410,8 +6447,8 @@ button:disabled{cursor:default}
       ],
       lletres: [
         [['comprensio'], 'Entendre un text curt', 'llegint i triant la resposta', 'Llegir'],
-        [['ortografia'], 'La b i la v, ca, que i qui, i els signes de puntuació', 'triant la paraula ben escrita o el signe que falta', 'Ortografia'],
-        [['gramatica'], 'Noms, verbs i adjectius, i l\'apòstrof (el, la o l\')', 'triant entre 3 opcions', 'Noms, verbs i adjectius'],
+        [['ortografia'], 'Ca, que i qui, lletres dobles com rr o ss, ix, tg i tj, i els signes de puntuació', 'triant la paraula ben escrita o el signe que falta', 'Ortografia'],
+        [['gramatica'], 'Noms, verbs i adjectius, i l\'apòstrof (de o d\', em o m\')', 'triant entre 2 o 3 opcions', 'Noms, verbs i adjectius'],
         [['sinonims','antonims','intrus','alfabet'], 'Sinònims, contraris, famílies de paraules i ordre alfabètic', 'triant la paraula que toca', 'Sinònims i contraris'],
         [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'tocant les paraules en ordre o completant la frase', 'Frases i connectors'],
       ],
@@ -6425,18 +6462,18 @@ button:disabled{cursor:default}
     p4: {
       mates: [
         [['suma','resta'], 'Sumes i restes fins a 9.999', 'triant entre 4 opcions', 'Sumes i restes'],
-        [['multiplicacio','divisio','multiples'], 'Multiplicar per una xifra, dividir amb residu i múltiples', 'triant, escrivint el resultat o tocant tots els múltiples', 'Multiplicar i dividir'],
+        [['multiplicacio','divisio'], 'Les taules, multiplicar per una xifra i dividir amb residu', 'triant, escrivint el resultat o tocant els nombres d\'una taula', 'Multiplicar i dividir'],
         [['compara','descomposicio','arrodonir'], 'Comparar nombres fins a 9.999, saber quant val cada xifra i arrodonir', 'triant entre diverses opcions', 'Els nombres'],
         [['fraccions'], 'Comparar fraccions, fraccions equivalents i fracció d\'una quantitat', 'triant entre diverses opcions', 'Fraccions'],
         [['problema','monedes'], 'Problemes de dues operacions i calcular el canvi amb cèntims', 'llegint i triant el resultat', 'Problemes i diners'],
-        [['angles','geometria','cossos','perimetre'], 'Angles, rectes, cossos geomètrics, perímetre i àrea del rectangle', 'mirant el dibuix i triant', 'Angles, formes i àrees'],
+        [['angles','geometria','cossos','perimetre'], 'Angles, rectes, cossos geomètrics, perímetre i quants quadrats ocupa una figura', 'mirant el dibuix i triant', 'Angles i formes'],
         [['rellotge','mesura'], 'El rellotge fins als 5 minuts, i mesures de longitud, pes, capacitat i temps', 'triant entre 4 opcions', 'Rellotge i mesures'],
         [['estadistica','probabilitat'], 'La resposta que més es repeteix (la moda) i què és més fàcil que passi', 'mirant les dades i triant', 'Moda i atzar'],
         [['robot'], 'Repetir instruccions, i amb una condició al nivell més alt', 'movent un robot amb fletxes', 'El robot'],
       ],
       lletres: [
         [['comprensio'], 'Entendre un text i dir si és un conte, una notícia, una recepta...', 'llegint i triant la resposta', 'Llegir textos'],
-        [['ortografia','accents'], 'La b i la v, els sons de la essa (s, ss, c, ç, z), i paraules agudes, planes i esdrúixoles', 'triant la paraula ben escrita o com és', 'Ortografia i accents'],
+        [['ortografia','accents'], 'Lletres dobles com rr o ss, ix, ig, tg i tj, i paraules agudes, planes i esdrúixoles', 'triant la paraula ben escrita o com és', 'Ortografia i accents'],
         [['verbs','gramatica'], 'Passat, present i futur, i noms, verbs i adjectius', 'triant entre 3 opcions', 'Verbs i gramàtica'],
         [['sinonims','antonims','intrus','lectura'], 'Sinònims, contraris, famílies de paraules i definicions', 'triant la paraula que toca', 'Sinònims i contraris'],
         [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'triant la frase ordenada o la paraula que falta', 'Frases i connectors'],
@@ -6461,8 +6498,8 @@ button:disabled{cursor:default}
       ],
       lletres: [
         [['comprensio'], 'Entendre textos més llargs, deduir el que no diuen i reconèixer quina mena de text són', 'llegint i triant la resposta', 'Llegir textos'],
-        [['ortografia','accents'], 'La g i la j, la x i la ix, la l·l i els accents', 'triant o tocant totes les paraules ben escrites', 'Ortografia i accents'],
-        [['gramatica','verbs'], 'Noms, verbs i adjectius, temps verbals i pronoms (el, la, els, les)', 'triant la paraula que toca', 'Verbs i pronoms'],
+        [['ortografia','accents'], 'La b i la v, la g i la j, els sons de la essa (s, ss, c, ç, z), la l·l i els accents', 'triant o tocant totes les paraules ben escrites', 'Ortografia i accents'],
+        [['gramatica','verbs'], 'Noms, verbs i adjectius, temps verbals, l\'apòstrof (el, la o l\') i pronoms (el, la, els, les)', 'triant la paraula que toca', 'Verbs i pronoms'],
         [['sinonims','antonims','formacio','lectura','frasesfetes'], 'Sinònims, contraris, definicions, frases fetes i paraules que en formen d\'altres', 'triant el significat o la paraula', 'El significat'],
         [['frases','connectors'], 'Ordenar frases llargues i lligar idees (per tant, en canvi...)', 'triant la frase ordenada o les paraules que falten', 'Frases i connectors'],
       ],
@@ -6475,7 +6512,7 @@ button:disabled{cursor:default}
     },
     p6: {
       mates: [
-        [['operacions','potencies'], 'Operacions amb parèntesis, potències i arrels quadrades exactes', 'triant entre 4 opcions', 'Operacions i potències'],
+        [['operacions','potencies'], 'Operacions amb parèntesis, quadrats i cubs', 'triant entre 4 opcions', 'Operacions i potències'],
         [['decimals','fraccions','percentatge'], 'Operar amb decimals i fraccions, percentatges i descomptes', 'triant entre 4 opcions', 'Decimals i percentatges'],
         [['problema','proporcio'], 'Problemes de dues operacions, preus proporcionals i escales de mapes', 'llegint i triant el resultat', 'Problemes i proporcions'],
         [['multiples','temperatura'], 'Múltiples i divisors, i temperatures sota zero', 'triant entre 4 opcions', 'Múltiples i temperatures'],
@@ -7222,7 +7259,7 @@ button:disabled{cursor:default}
     return `<div class="tem-cap"><h2><label for="paresMira">Què es treballa a</label></h2><select id="paresMira">${opcioCurs(curs)}</select></div>
       <p class="petit">${!p ? 'Tria qualsevol curs per veure què s\'hi pregunta.' : curs===p.curs ? `És el curs de ${esc(p.name)}. Pots mirar-ne d'altres sense canviar-l'hi.` : `Només ho estàs mirant: ${esc(p.name)} continua a ${nomCurs(p.curs)}.`}</p>
       ${queEsTreballaHTML(curs, p)}
-      <p class="petit">Els continguts es basen en el currículum oficial i en les orientacions del Departament d'Educació. El currículum va per cicles, i el repartiment per cursos és propi del joc. A cada curs hi ha tres nivells, i el joc puja o baixa de nivell segons com va la partida. ${p ? '«Ja ho domina» vol dir deu preguntes o més i, a les últimes, un 80% d\'encerts.' : ''}</p>`;
+      <p class="petit">Els continguts es basen en el currículum oficial de Catalunya (Decret 21/2023 a Infantil i Decret 175/2022 a Primària) i en les orientacions del Departament d'Educació. El currículum va per cicles, i el repartiment per cursos és propi del joc. A cada curs hi ha tres nivells, i el joc puja o baixa de nivell segons com va la partida. ${p ? '«Ja ho domina» vol dir deu preguntes o més i, a les últimes, un 80% d\'encerts.' : ''}</p>`;
   }
 
   function openParentZone(){

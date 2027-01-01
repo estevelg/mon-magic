@@ -508,6 +508,8 @@ describe('el desglossament per als pares', () => {
 
 // ---------- Sostres de cada curs ----------
 describe('els sostres decidits amb el currículum', () => {
+  const nombres = (x) => (String(x).match(/\d+/g) || []).map(Number);
+  const textDe = (h) => h.replace(/<[^>]*>/g, ' ');
   const totes = (curs) => [1, 2, 3].flatMap((n) => joc.GENS[curs].flatMap((g) => rondes(g, n, 80)));
 
   it('1r: compara i ordena fins a 199, i en fa servir de més de 99', () => {
@@ -525,6 +527,57 @@ describe('els sostres decidits amb el currículum', () => {
 
   it('2n: ni taules ni múltiples', () => {
     for (const r of totes('p2')) expect(['multiplicacio', 'multiples', 'divisio']).not.toContain(r.type);
+  });
+
+  // Decret 175/2022, sabers de matemàtiques i llengua per cicles, i orientacions del Departament
+  it('2n: nombres fins a 199 i diners sense cèntims', () => {
+    for (const r of totes('p2')) {
+      if (['suma', 'resta', 'ordenar', 'sequencia', 'dobles', 'igualtat'].includes(r.type)) {
+        for (const n of nombres(`${r.question} ${r.answer}`)) expect(n, r.question).toBeLessThanOrEqual(199);
+      }
+      if (r.type === 'descomposicio') expect(nombres(String(r.question + ' ' + (/Quin nombre/.test(r.question) ? r.answer : '')))[0], r.question).toBeLessThanOrEqual(199);
+      if (r.type === 'compara') {
+        const files = [...r.visualHTML.matchAll(/digit-row">(.*?)<\/div><\/div>/g)].map((m) => +m[1].replace(/<[^>]*>/g, ''));
+        expect(files).toHaveLength(2);
+        files.forEach((n) => expect(n).toBeLessThanOrEqual(199));
+      }
+      if (r.type === 'monedes') expect(r.visualHTML + r.options.join()).not.toMatch(/ c<|cèntims/);
+    }
+  });
+
+  it('2n: les monedes i els bitllets sumen la resposta', () => {
+    for (const r of totes('p2').filter((x) => x.type === 'monedes')) {
+      expect(nombres(textDe(r.visualHTML)).reduce((s, v) => s + v, 0)).toBe(nombres(r.answer)[0]);
+    }
+  });
+
+  it('4t: la superfície es compta amb quadrats, no es calcula amb la fórmula', () => {
+    for (const r of totes('p4').filter((x) => x.type === 'perimetre')) {
+      expect(r.question).not.toMatch(/àrea/);
+      if (/quadrats/.test(r.question)) expect((r.visualHTML.match(/<rect /g) || []).length).toBe(r.answer);
+    }
+  });
+
+  it('els múltiples i divisors són de 5è i 6è, i no hi ha arrels quadrades', () => {
+    for (const c of ['p1', 'p2', 'p3', 'p4']) for (const r of totes(c)) expect(r.type).not.toBe('multiples');
+    for (const r of totes('p6')) expect(r.question).not.toMatch(/arrel/);
+  });
+
+  it('les figures i els silencis escrits no surten abans de 3r', () => {
+    for (const c of ['i3', 'i4', 'i5', 'p1', 'p2']) {
+      for (const r of [1, 2, 3].flatMap((n) => joc.GENS_MUSICA[c].flatMap((g) => rondes(g, n, 20)))) {
+        expect(`${r.question} ${(r.options || r.items).join(' ')}`).not.toMatch(/negra|blanca|rodona|corxer/);
+      }
+    }
+  });
+
+  it("l'apòstrof l' i la ç arriben a 5è", () => {
+    for (const c of ['p3', 'p4']) {
+      for (const r of [1, 2, 3].flatMap((n) => joc.GENS_LLETRES[c].flatMap((g) => rondes(g, n, 60)))) {
+        if (r.type === 'gramatica') expect(r.options).not.toContain("l'");
+        if (r.type === 'ortografia') expect(r.options.join(' ')).not.toMatch(/ç/);
+      }
+    }
   });
 
   it('4t: ni decimals ni nombres de més de 9.999 per comparar o descompondre', () => {
