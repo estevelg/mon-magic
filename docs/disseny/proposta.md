@@ -144,7 +144,7 @@ En confirmar amb «Ja està» en els exercicis d'ordenar, caldrà adaptar la pro
 
 ## 6. Què has de decidir
 
-1. **T'agrada la direcció** del paisatge amb tres mirades? És la decisió que condiciona la resta.
+1. **T'agrada la direcció** del paisatge amb tres mirades? És la decisió que condiciona la resta. L'1-1-2027 s'hi han afegit dues alternatives per comparar, a `alternatives.html`: **B, lletres amb ulls** i **C, la festa major** (cada pregunta suma un casteller).
 2. ~~Atles des de 5è, o des de 4t?~~ **Decidit: des de 5è.**
 3. ~~Lletra per defecte~~ **Decidit:** pal a Infantil, lligada de 1r a 3r i impremta de 4t a 6è. Es pot canviar a cada perfil.
 4. **Esborrar i reiniciar només a la zona de pares?** Ho recomano. Ara són a les pantalles de les nenes.

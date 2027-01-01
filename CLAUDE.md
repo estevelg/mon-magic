@@ -305,6 +305,8 @@ El joc ja té implementat:
 18. **Esbós de redisseny, pendent d'aprovació** (2027-01-01): `docs/disseny/esbos.html`
     (prototip) i `docs/disseny/proposta.md`. No està aplicat a `index.html`. Ja decidit:
     atles des de 5è; lletra de pal a Infantil, lligada de 1r a 3r i impremta de 4t a 6è.
+    `docs/disseny/alternatives.html` compara tres direccions (A paisatge, B lletres amb
+    ulls, C festa major); falta que l'usuari en triï una.
 
 ## Restriccions pedagògiques (NO trencar)
 
