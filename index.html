@@ -115,20 +115,19 @@ svg{display:block}
 .mon{overflow:hidden}.bandes{flex:1;display:flex;flex-direction:column}
 .bandes li{flex:1;display:flex;min-height:150px}
 .banda{position:relative;flex:1;border:0;background:none;padding:0;text-align:left;display:block}
-.banda .banda-svg{position:absolute;left:0;top:-30px;width:100%;height:calc(100% + 30px);pointer-events:none;overflow:visible}
+.banda .banda-svg{position:absolute;left:50%;top:-30px;width:auto;height:calc(100% + 30px);transform:translateX(-50%);pointer-events:none;overflow:visible}
 .bandes li:last-child .banda-svg{top:-56px;height:calc(100% + 56px)}
 .bandes li:first-child .banda-svg{top:0;height:100%}
 .banda:focus-visible{outline:none;box-shadow:none;z-index:7}
 .banda:focus-visible .rotul{outline:4px solid var(--tinta);outline-offset:3px;box-shadow:0 0 0 3px #fff}
-.rotul{position:absolute;left:var(--marge);bottom:18px;z-index:5;background:var(--a);color:#fff;border-radius:var(--forma-p);padding:10px 20px 12px 14px;display:flex;align-items:center;gap:12px;max-width:min(300px,62%);transition:transform .15s}
+.rotul{position:absolute;left:var(--marge);bottom:18px;z-index:5;background:var(--paper-f);color:var(--tinta);border-radius:var(--forma-p);padding:10px 20px 12px 14px;display:flex;align-items:center;gap:12px;max-width:min(300px,62%);transition:transform .15s}
 .rotul b{display:block;font:400 clamp(1.375rem,5vw,1.875rem)/1.100 var(--f-titol)}
 .rotul span span{display:block;font-size:var(--t-xs);line-height:1.300;margin-top:3px}
-.rotul .ico{width:34px;height:34px}
+.rotul .ico{width:44px;height:44px;padding:8px;border-radius:50%;background:var(--a);color:#fff}[data-mon=atles] .rotul .ico{border-radius:3px}
 
-@media(min-width:760px){.bandes li:nth-child(1) .rotul{left:11%}.bandes li:nth-child(2) .rotul{left:37%;bottom:28px}.bandes li:nth-child(3) .rotul{left:15%}}
-[data-mon=paisatge] .rotul{padding:12px 24px 14px 16px}[data-mon=paisatge] .rotul{max-width:none}[data-mon=paisatge] .rotul b{white-space:nowrap;font-size:clamp(1.625rem,6.5vw,2.25rem)}[data-mon=paisatge] .rotul span span{display:none}[data-mon=paisatge] .rotul .ico{width:44px;height:44px}
+[data-mon=paisatge] .rotul{padding:12px 24px 14px 16px}[data-mon=paisatge] .rotul{max-width:none}[data-mon=paisatge] .rotul b{white-space:nowrap;font-size:clamp(1.625rem,6.5vw,2.25rem)}[data-mon=paisatge] .rotul span span{display:none}[data-mon=paisatge] .rotul .ico{width:52px;height:52px;padding:10px}
 [data-mon=atles] .mon{background:var(--paper)}
-[data-mon=atles] .bandes .banda .banda-svg{top:0;height:100%;overflow:hidden}[data-mon=atles] .bandes li+li{border-top:2px solid var(--tinta)}[data-mon=atles] .bandes{border-top:2px solid var(--tinta)}
+[data-mon=atles] .bandes .banda .banda-svg,[data-mon=atles] .tira .banda-svg{left:0;top:0;width:100%;height:100%;transform:none;overflow:hidden}[data-mon=atles] .bandes li+li{border-top:2px solid var(--tinta)}[data-mon=atles] .bandes{border-top:2px solid var(--tinta)}
 [data-mon=atles] .rotul{background:var(--paper);color:var(--tinta);border:2px solid var(--tinta);box-shadow:-10px 0 0 -2px var(--a),-10px 0 0 0 var(--tinta);margin-left:10px}
 [data-mon=atles] .rotul b{font-weight:700;text-transform:uppercase;letter-spacing:.120em;font-size:1.25rem}
 @media(max-width:560px){.mon .estrelles{padding:0 10px;font-size:var(--t-s)}}
@@ -136,14 +135,14 @@ svg{display:block}
 /* ============ PARTIDA ============ */
 .partida{background:var(--paper)}
 .tira{position:relative;background:var(--cel);height:clamp(178px,25vh,250px);overflow:hidden;flex:none}
-.tira .banda-svg{position:absolute;inset:0;width:100%;height:100%}
+.tira .banda-svg{position:absolute;left:50%;top:0;width:auto;height:100%;transform:translateX(-50%);overflow:visible}
 .tira::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-22px;height:44px;background:var(--paper);border-radius:50% 50% 0 0/100% 100% 0 0}
 .partida .cap{position:absolute;left:0;right:0;top:0;padding:8px clamp(10px,2vw,24px)}
 .partida .cap .titolet{background:var(--a);color:#fff;border-radius:var(--forma-p);padding:6px 16px;font-size:var(--t-s);font-weight:700;line-height:1.250;min-width:0}
 .cami{position:relative;height:16px;flex:none;z-index:1;pointer-events:none}
 .cami>svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:clamp(148px,21.5vh,216px);width:auto;overflow:visible}
 .puja{animation:puja .7s cubic-bezier(.2,.9,.3,1.2)}@keyframes puja{from{transform:translateY(70px);opacity:0}}
-.poble{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.poble{position:absolute;left:50%;bottom:0;width:auto;height:100%;transform:translateX(-50%);overflow:visible}
 .garl{position:absolute;left:0;top:0;width:100%;height:46px;pointer-events:none;overflow:visible}
 [data-mon=atles] .tira{height:clamp(172px,24vh,230px)}[data-mon=atles] .tira::after{border-radius:0;bottom:-26px;border-top:2px solid var(--tinta)}
 .joc{flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:clamp(16px,2.8vh,34px);padding:10px var(--marge) 20px;width:100%;max-width:760px;margin:0 auto}
@@ -235,7 +234,7 @@ button:disabled{cursor:default}
 .peu-nota{font-size:var(--t-xs);color:var(--tinta-2);margin-top:6px}
 .profile-form{max-width:560px;margin:18px auto 0;text-align:left;background:var(--paper-f);border-radius:20px;padding:20px}
 .pf-label{font-weight:700;margin:18px 0 8px}.pf-label:first-child{margin-top:0}
-.pf-input{width:100%;min-height:56px;font-size:var(--t-m);padding:8px 16px;border:3px solid var(--tinta);border-radius:14px;background:#fff}
+.pf-label+.pf-input{margin-top:12px}.pf-input{width:100%;min-height:56px;font-size:var(--t-m);padding:8px 16px;border:3px solid var(--tinta);border-radius:14px;background:#fff}
 .pf-row{display:flex;flex-wrap:wrap;gap:8px}
 .pf-chip{min-height:52px;padding:6px 14px;border:3px solid var(--linia);border-radius:14px;background:#fff;font-weight:700}
 .pf-chip.avatar{padding:4px}.pf-chip .mascota{width:54px;height:54px}
@@ -388,7 +387,7 @@ button:disabled{cursor:default}
  }
 .fraccio{
    display:flex;
-   width:min(260px, 90%);
+   width:260px;
    height:54px;
    border:3px solid var(--tinta);
    border-radius:12px;
@@ -437,17 +436,17 @@ button:disabled{cursor:default}
 .partida .oneja,.partida .passa,.partida .cau,.partida .sona{animation:none}
 
 /* ============ QUADERN, TORNEM-HI I TRIA UN TEMA ============ */
-.eines{display:grid;grid-template-columns:repeat(3,1fr);background:var(--tinta);position:relative;z-index:8}
-.eines button{border:0;background:none;color:#fff;min-height:68px;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:var(--t-s);font-weight:700;line-height:1.2;position:relative}
-.eines button+button{border-left:1px solid #45606A}
-.eines :focus-visible{outline-color:#FFD45C;outline-offset:-5px;box-shadow:none}
+.eines{display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);position:relative;z-index:8}
+.eines button{border:0;background:none;color:var(--tinta);min-height:68px;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:var(--t-s);font-weight:700;line-height:1.2;position:relative}
+.eines button+button{border-left:1px solid var(--paper-2)}
+.eines :focus-visible{outline-offset:-5px;box-shadow:none}
 .eines i{font-style:normal;background:#F0B02B;color:var(--tinta);border-radius:12px;padding:0 9px;font-size:var(--t-xs);line-height:1.6}
 @media(max-width:560px){.eines button{flex-direction:column;gap:3px;font-size:var(--t-xs);text-align:center}.eines i{position:absolute;top:6px;left:calc(50% + 14px)}.mon .bandes li{min-height:132px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .trams{display:grid;gap:30px 34px}
-.tram h2{display:flex;gap:10px;align-items:center;background:var(--a);color:#fff;padding:8px 16px;border-radius:var(--forma-p);margin-bottom:14px}
-.tram h2 .ico{width:28px;height:28px}.tram h2 small{margin-left:auto;font:400 var(--t-xs)/1.3 var(--f-text)}
-.nota{color:var(--tinta-2);margin-bottom:18px;max-width:46em}
+.tram h2{display:flex;gap:10px;align-items:center;color:var(--a);padding:0 2px 8px;border-bottom:3px solid var(--a);margin-bottom:16px}
+.tram h2 .ico{width:28px;height:28px}.tram h2 small{margin-left:auto;color:var(--tinta-2);font:400 var(--t-xs)/1.3 var(--f-text)}
+.nota,.troballa{text-wrap:pretty}.nota{color:var(--tinta-2);margin-bottom:18px;max-width:46em}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 10px}
 .album button{width:100%;height:100%;border:0;background:none;padding:0 2px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:var(--t-xs);line-height:1.35}
 .album .cel{width:104px;height:104px;margin-bottom:6px;display:grid;place-items:center;background:var(--a-clar);border-radius:var(--forma);flex:none}
@@ -506,6 +505,43 @@ button:disabled{cursor:default}
 .boto.perill{background:#fff;color:#8E1F2F;box-shadow:inset 0 0 0 2.5px #8E1F2F}
 .buit-nota{color:var(--tinta-2);padding:20px 0}
 #avis{pointer-events:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:14px 22px;border-radius:12px;z-index:90;max-width:min(92vw,460px);width:max-content;text-align:center}#avis:empty{display:none}
+/* ============ PANTALLA AMPLA: tot dins d'una columna, peces més petites i més aire ============ */
+@media(min-width:701px){.pano{left:50%;width:auto;transform:translateX(-50%);overflow:visible}.logo p{max-width:none}.fi .poble{height:58%}}
+@media(min-width:900px){
+  :root{--vora:max(var(--marge),calc(50vw - 560px))}
+  .cap,.partida .cap{padding:14px var(--vora)}
+  .cap .qui,.estrelles{min-height:46px;font-size:var(--t-s)}.cap .qui .mascota{width:38px;height:38px}.cap .rodo{width:46px;height:46px}
+  .mon h1{font-size:1.875rem;padding:4px var(--vora) 12px}
+  .perfils .sol{width:120px;right:14%;top:40px}.logo p{font-size:3.25rem}
+  .nen .mascota,.nen .buit{width:104px}.davant{padding-bottom:16px}.nen .placa{font-size:var(--t-s)}
+  .rotul,[data-mon=paisatge] .rotul{left:var(--vora);bottom:26px;min-width:266px;max-width:none;padding:10px 22px 10px 12px}
+  .rotul b{font-size:1.375rem}[data-mon=paisatge] .rotul b{font-size:1.625rem}[data-mon=atles] .rotul b{font-size:1.0625rem}
+  .eines{padding:0 calc(var(--vora) - 16px)}.eines button{min-height:60px;font-weight:600}.eines button+button{border:0}
+
+  .tira,[data-mon=atles] .tira{height:clamp(150px,19vh,200px)}.cami>svg{height:clamp(128px,16.5vh,174px)}
+  .joc{max-width:680px;gap:clamp(18px,3.4vh,36px);padding-bottom:clamp(20px,7vh,76px)}
+  .joc.dos{max-width:1000px;gap:20px 72px}
+  /* la pregunta, una mica amunt: un terç de l'espai lliure a sobre i la resta a sota */
+  .partida::before,.partida::after{content:'';flex:1 0 0;order:1}.partida::after{flex-grow:2;order:3}
+  .partida .joc{flex:none;order:2;padding:28px var(--marge) 24px}.partida .peu{order:4}
+  .op-b,.fitxa,.tecla{border-width:2px}
+  .options-grid{max-width:460px}.options-grid.lliure{max-width:460px}.opcions,.fitxes{gap:12px}
+  .visor{font-size:2rem;min-height:56px;border-bottom-width:3px}
+  .peu{min-height:76px}.dit-c .mascota{width:52px;height:52px}.boto{font-size:1.125rem;min-height:50px}
+
+  .fi .tira,[data-mon=atles] .fi .tira{height:clamp(230px,34vh,350px)}.fi .cami>svg{height:clamp(190px,28vh,290px)}
+  .fi h1{font-size:2rem}.accions{max-width:320px}
+
+  .full{max-width:1064px}.capf{padding:24px 0 20px}.capf h1{font-size:1.875rem}.capf .mascota{width:52px;height:52px}
+  .nota{max-width:none}.trams{gap:40px}.album{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}.album .cel{width:92px;height:92px}.album .obj{width:58px;height:58px}
+  .llista{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.llista button,.llista .fila{min-height:54px;border-width:2px;font-size:var(--t-s)}
+}
+@media(min-width:900px) and (min-height:700px){
+  .partida{--toc:58px;--t-opcio:1.375rem;--t-pregunta:1.75rem}
+  [data-mon=paisatge] .partida{--toc:84px;--t-opcio:2rem;--t-pregunta:2rem}
+  [data-mon=atles] .partida{--toc:54px;--t-opcio:1.1875rem;--t-pregunta:1.5rem}
+  .tecla{min-height:58px;font-size:1.5rem}.teclat{max-width:300px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
 @media print{.no-imp,.tabs,.capf .rodo,#avis{display:none!important}body,.pares{background:#fff}.graella{display:block}.temari{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.temari li,section>h2,.columnes{break-inside:avoid}.type-bar-fill,.columnes i,.estat i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
@@ -844,26 +880,33 @@ button:disabled{cursor:default}
     const num=(x,y,n,z=28)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="var(--f-titol)" font-size="${z}" fill="${INK}">${n}</text>`;
     const cim=(x,y,n)=>T(`M${x} ${y+4}V${y-46}`,INK,4)+`<g class="oneja">${P(`M${x+2} ${y-46}h44l-11 15 11 15h-44z`,V('llum'))+num(x+19,y-22,n,24)}</g>`;
     const nuvol=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="passa" d="M-50 14a16 16 0 014-31 26 26 0 0148-9 20 20 0 0132 12 14 14 0 016 28z" fill="#fff" opacity=".85"/></g>`;
+    /* Els dibuixos s'escalen amb l'alçada de la banda, no amb l'amplada: en pantalla ampla es veu més
+       paisatge, no pas el mateix més gros. Per això el fons continua, emmirallat, a banda i banda. */
+    const gran=()=>window.innerWidth>700;
+    const costats=s=>s+`<g transform="matrix(-1 0 0 1 0 0)">${s}</g><g transform="matrix(-1 0 0 1 2400 0)">${s}</g>`;
+    const mida=(x,y,k,s)=>`<g transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})">${s}</g>`;
     const senyal=(x,y,k,n)=>P(`M${x-k*26} ${y}H${x+k*30}L${x+k*48} ${y+17}L${x+k*30} ${y+34}H${x-k*26}Z`,V('paper-f'),`stroke="${INK}" stroke-width="3" stroke-linejoin="round"`)+num(x+k*4,y+27,n);
-    function bandaCim(){
-      return nuvol(430,40,1)+nuvol(880,26,.8)+nuvol(140,60,1)+P('M0 320V176L90 140 190 176 300 104 400 158 500 112 640 170 760 100 880 158 1010 84 1110 146 1200 112V320Z',V('roca-f'))
+    function bandaCim(senyals=true){
+      const k=gran()?.72:1;
+      return nuvol(430,40,.8)+nuvol(900,30,.65)+costats(P('M-1 320V176L90 140 190 176 300 104 400 158 500 112 640 170 760 100 880 158 1010 84 1110 146 1201 112V320Z',V('roca-f')))
       +P('M400 320L470 236 556 74 585 48 614 98 640 146 668 120 716 30 744 14 772 58 852 186 940 250 980 320Z',V('roca'))
       +P('M585 48L614 98 640 146 648 200 612 262 620 320H548L580 226 566 150 596 110ZM744 14L772 58 852 186 940 250 980 320H800L776 232 748 158 764 96Z',V('roca-o'))
       +P('M534 116L556 74 585 48 614 98 600 116 588 94 568 124 554 102ZM690 82L716 30 744 14 772 58 756 86 742 58 724 94 708 70Z',V('neu'))
-      +P('M0 320V250Q200 214 420 246T820 250 1200 226V320Z',V('prat'))
-      +[[60,250,1],[96,246,.8],[150,244,1.1],[330,246,1],[372,250,.75],[905,250,.8],[940,248,1.05],[1040,246,1],[1090,240,.8],[1150,238,1.1]].map(a=>pi(...a)).join('')
+      +costats(P('M-1 400V250Q200 214 420 246T820 250 1201 226V400Z',V('prat'))
+      +[[96,246,.8],[150,244,1],[372,250,.75],[940,248,.95],[985,248,.7],[1150,238,1]].map(a=>pi(...a)).join(''))
       /* banderes als cims i un pal amb senyals: la muntanya va plena de números */
-      +cim(585,48,5)+cim(1010,84,2)
-      +P('M768 204H846V258H768Z',V('pedra-o'))+P('M762 206L778 180H836L854 206Z',V('teula'))+P('M800 258V238a9 9 0 0118 0V258Z',INK)+P('M778 214h12v14h-12zM826 214h12v14h-12z',INK)
-      +P('M731 104H741V258H731Z',V('tronc2'))+senyal(736,112,1,12)+senyal(736,152,-1,7)+senyal(736,192,1,3);
+      +mida(585,48,gran()?.8:1,cim(585,48,5))
+      +(senyals?mida(770,258,k,P('M768 204H846V258H768Z',V('pedra-o'))+P('M762 206L778 180H836L854 206Z',V('teula'))+P('M800 258V238a9 9 0 0118 0V258Z',INK)+P('M778 214h12v14h-12zM826 214h12v14h-12z',INK)
+      +P('M731 104H741V258H731Z',V('tronc2'))+senyal(736,112,1,12)+senyal(736,152,-1,7)+senyal(736,192,1,3)):'');
     }
     function bandaFageda(){
-      let s=P('M0 320V120H1200V320Z',V('bosc'));
-      for(let i=0;i<20;i++){const x=20+i*63+(i%3)*9,w=9+(i%4)*3;s+=P(`M${x} 90H${x+w}L${x+w+3} 300H${x-3}Z`,i%2?V('tronc'):V('tronc-o'));}
+      let s='';const k=gran()?.78:1;
+      for(let i=0;i<19;i++){const x=20+i*62+(i%3)*9,w=9+(i%4)*3;s+=P(`M${x} 90H${x+w}L${x+w+3} 300H${x-3}Z`,i%2?V('tronc'):V('tronc-o'));}
+      s=costats(P('M-1 320V120H1201V320Z',V('bosc'))+`<g opacity=".6">${s}</g>`);
       const fila=(y,r,n,c,d)=>{let t='';for(let i=0;i<n;i++)t+=C(i*(1240/n)+d,y+((i*37)%5)*6-12,r+((i*13)%4)*6,c);return t;};
-      s+=fila(66,46,13,V('fulla3'),0)+fila(92,42,15,V('fulla2'),30)+fila(122,34,17,V('fulla1'),8);
-      s+=P('M0 320V284Q150 262 330 280T690 276 1200 282V320Z',V('fullaraca'));
-      const ll=(x,y,c,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><g class="penja" style="animation-delay:-${x%5}s">${P('M0-30C22-18 24 8 0 26-24 8-22-18 0-30Z',V('paper-f'))}<text y="9" text-anchor="middle" font-family="var(--f-titol)" font-size="${c.length>1?17:28}" fill="${V('fulla-t')}">${c}</text></g></g>`;
+      s+=costats(fila(66,46,13,V('fulla3'),0))+costats(fila(92,42,15,V('fulla2'),30))+costats(fila(122,34,17,V('fulla1'),8));
+      s+=costats(P('M-1 400V284Q150 262 330 280T690 276 1201 282V400Z',V('fullaraca')));
+      const ll=(x,y,c,a)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><g class="penja" style="animation-delay:-${x%5}s">${P('M0-30C22-18 24 8 0 26-24 8-22-18 0-30Z',V('paper-f'))}<text y="9" text-anchor="middle" font-family="var(--f-titol)" font-size="${c.length>1?17:28}" fill="${V('fulla-t')}">${c}</text></g></g>`;
       s+=ll(150,104,'m',-14)+ll(350,76,'ç',10)+ll(560,92,'a',-12)+ll(668,70,'g',14)+ll(782,108,'l·l',-6)+ll(1010,86,'e',12);
       s+=[[470,'fulla1',0],[890,'fulla2',-9]].map(([x,c,d])=>`<g transform="translate(${x} 120)"><g class="cau" style="animation-delay:${d}s">${P('M0-13C10-8 10 4 0 12-10 4-10-8 0-13Z',V(c))}</g></g>`).join('');
       return s;
@@ -874,16 +917,17 @@ button:disabled{cursor:default}
     function bandaCala(){
       const vela=(x,y,s,n,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="bressa" style="animation-delay:-${x%7}s">${P('M-3-78V-8H-46Z',V('paper-f'))}${P('M3-66V-8H34Z',c)}${P('M-44-2H44L30 18H-32Z',V('teula'))}${T('M0-82V0',INK,4)}${NOTES[n]}</g></g>`;
       const boia=(x,y)=>P(`M${x-9} ${y}q9-26 18 0Z`,V('boia'))+T(`M${x} ${y-18}v-9`,INK,3);
-      const ones=(y,c,o)=>{let d=`M-40 ${y}`;for(let i=0;i<22;i++)d+=`q15 ${o} 30 0t30 0`;return P(d+`V320H-40Z`,c);};
-      return P('M0 320V70Q160 40 330 62T700 54 960 30 1200 20V320Z',V('sorra'))
+      const ones=(y,c,o)=>{let d=`M-1240 ${y}`;for(let i=0;i<62;i++)d+=`q15 ${o} 30 0t30 0`;return P(d+`V320H-1240Z`,c);};
+      const g=gran();
+      return costats(P('M-1 320V70Q160 40 330 62T700 54 960 30 1201 20V320Z',V('sorra')))
       +ones(104,V('mar1'),-10)
-      +P('M770 150C780 96 800 74 850 66 960 50 1100 60 1200 50V176Q1000 166 900 170T770 150Z',V('penya'))+P('M850 66C960 50 1100 60 1200 50V78Q1040 84 930 82T850 66Z',V('prat'))
+      +mida(840,176,g?.66:1,P('M770 150C780 96 800 74 850 66 960 50 1100 60 1200 50H3600V176H1200Q1000 166 900 170T770 150Z',V('penya'))+P('M850 66C960 50 1100 60 1200 50H3600V78H1200Q1040 84 930 82T850 66Z',V('prat'))
       +P('M826 72L834-18H862L870 72Z',V('paper-f'))+P('M830.500 30H865.500L868 52H828.500ZM833.800-10H862.200L864 10H832Z',V('boia'))+P('M836-38H860V-18H836Z',V('llum'))+P('M830-38L848-54 866-38Z',INK)+P('M828-20H868V-14H828Z',INK)
       /* el far no fa llum: fa música */
-      +T('M882-52a34 34 0 010 48M898-66a54 54 0 010 76M814-52a34 34 0 000 48',V('neu'),5,'class="sona"')
-      +ones(168,V('mar2'),9)+vela(716,204,.95,'corxeres',V('fulla1'))+vela(560,166,.55,'negra',V('boia'))+vela(1080,214,.9,'corxera',V('llum'))+vela(150,196,.9,'negra',V('llum'))
-      +ones(226,V('mar3'),-9)+boia(560,246)+boia(740,262)+boia(900,244)+boia(300,252)
-      +T('M480 212h34M700 236h40M930 206h46M260 210h38M560 282h44M850 290h36M1030 282h40',V('escuma'),4);
+      +T('M882-52a34 34 0 010 48M898-66a54 54 0 010 76M814-52a34 34 0 000 48',V('neu'),5,'class="sona"'))
+      +ones(168,V('mar2'),9)+(g?vela(690,202,.62,'corxeres',V('fulla1'))+vela(520,164,.42,'negra',V('boia'))+vela(1060,206,.58,'corxera',V('llum')):vela(776,206,.8,'corxeres',V('fulla1'))+vela(1080,214,.8,'corxera',V('llum')))
+      +ones(226,V('mar3'),-9)+boia(860,246)
+      +T('M600 212h30M930 200h34M430 206h28M780 276h36M1030 270h30',V('escuma'),3,'opacity=".7"');
     }
     /* --- El mateix món vist com a mapa topogràfic (atles) --- */
     function corba(cx,cy,r,s,ex=1.55){
@@ -891,34 +935,34 @@ button:disabled{cursor:default}
       const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],f=v=>v.map(x=>x.toFixed(0)).join(' ');
       let d='M'+f(m(p[n-1],p[0]));p.forEach((q,i)=>{d+='Q'+f(q)+' '+f(m(q,p[(i+1)%n]));});return d+'Z';
     }
-    function corbes(cx,cy,n,pas,s,c,ex){let t='';for(let i=1;i<=n;i++)t+=T(corba(cx,cy,i*pas,s,ex),c,i%4===0?2.6:1.1,`opacity="${i%4===0?.85:.6}"`);return t;}
+    function corbes(cx,cy,n,pas,s,c,ex){let t='';for(let i=1;i<=n;i++)t+=T(corba(cx,cy,i*pas,s,ex),c,i%4===0?1.8:1,`opacity="${i%4===0?.55:.35}"`);return t;}
     const txt=(x,y,t,c,z=15,e='')=>`<text x="${x}" y="${y}" font-family="var(--f-text)" font-size="${z}" fill="${c}" ${e}>${t}</text>`;
     function quadrícula(c){let d='';for(let x=0;x<=1200;x+=120)d+=`M${x} 0V320`;d+='M0 160H1200';return T(d,c,1,'opacity=".28" stroke-dasharray="1 5"');}
     const ATLES={
-      cim:()=>P('M0 0H1200V320H0Z',V('cim-clar'))+P(corba(700,170,120,1.2),'#EDB2C1')+P(corba(700,165,60,1.2),'#E493A9')+quadrícula(V('cim'))+corbes(700,165,22,20,1.2,V('cim'))
+      cim:()=>P('M0 0H1200V320H0Z',V('cim-clar'))+P(corba(700,170,120,1.2),'#EDB2C1')+P(corba(700,165,60,1.2),'#E493A9')+quadrícula(V('cim'))+corbes(700,165,14,32,1.2,V('cim'))
         +P('M640 128l12-20 12 20Z',V('cim-fosc'))+P('M752 176l12-20 12 20Z',V('cim-fosc'))+txt(672,124,'2.506 m',V('cim-fosc'),16,'font-weight="700"')+txt(784,172,'2.445 m',V('cim-fosc'),16,'font-weight="700"'),
-      fageda:()=>{let a='';for(let i=0;i<46;i++){const x=(i*173)%1180+10,y=40+(i*97)%260;a+=C(x,y,6,V('fageda'),`stroke="${V('fageda-fosc')}" stroke-width="1.500"`)+T(`M${x} ${y+6}v7`,V('fageda-fosc'),1.800);}
-        return P('M0 0H1200V320H0Z',V('fageda-clar'))+P(corba(780,190,90,3.3),'#F7D27C')+quadrícula(V('fageda-fosc'))+corbes(780,190,10,26,3.3,V('fageda-fosc'))+corbes(250,110,9,24,5.1,V('fageda-fosc'))+a+txt(776,196,'617 m',V('fageda-fosc'),16,'font-weight="700"');},
+      fageda:()=>{let a='';for(let i=0;i<22;i++){const x=(i*173)%1180+10,y=40+(i*97)%260;a+=C(x,y,6,V('fageda'),`stroke="${V('fageda-fosc')}" stroke-width="1.500"`)+T(`M${x} ${y+6}v7`,V('fageda-fosc'),1.800);}
+        return P('M0 0H1200V320H0Z',V('fageda-clar'))+P(corba(780,148,90,3.3),'#F7D27C')+quadrícula(V('fageda-fosc'))+corbes(780,148,7,38,3.3,V('fageda-fosc'))+corbes(250,110,6,36,5.1,V('fageda-fosc'))+a+txt(762,154,'617 m',V('fageda-fosc'),16,'font-weight="700"');},
       cala:()=>P('M0 0H1200V320H0Z',V('fageda-clar'))+P('M0 320V92Q140 50 300 84T560 120 760 70 900 96 1040 60 1200 84V320Z',V('cala-clar'))+P('M0 320V210Q240 160 470 226T860 190 1200 220V320Z','#9ED2DB')+quadrícula(V('cala'))
-        +T('M0 92Q140 50 300 84T560 120 760 70 900 96 1040 60 1200 84',V('cala-fosc'),4)+[22,46,74,106,142,182].map((o,i)=>T(`M0 ${92+o}Q140 ${50+o} 300 ${84+o}T560 ${120+o} 760 ${70+o} 900 ${96+o} 1040 ${60+o} 1200 ${84+o}`,V('cala'),i%3===2?2.400:1.100,'opacity=".75"')).join('')
-        +[[636,196,'p'],[470,262,'mf'],[820,262,'f']].map(([x,y,t])=>txt(x,y,t,V('cala-fosc'),26,'font-style="italic" font-weight="700"')).join('')
+        +T('M0 92Q140 50 300 84T560 120 760 70 900 96 1040 60 1200 84',V('cala-fosc'),3)+[28,66,112,166].map((o,i)=>T(`M0 ${92+o}Q140 ${50+o} 300 ${84+o}T560 ${120+o} 760 ${70+o} 900 ${96+o} 1040 ${60+o} 1200 ${84+o}`,V('cala'),i%3===2?1.800:1,'opacity=".5"')).join('')
+        +[[1010,180,'p'],[470,182,'mf'],[770,186,'f']].map(([x,y,t])=>txt(x,y,t,V('cala-fosc'),26,'font-style="italic" font-weight="700"')).join('')
         +P('M882 92l7-34h12l7 34Z',V('cala-fosc'))+T('M874 52l-18-8M916 52l18-8M895 44v-16',V('cala-fosc'),3.500)+C(895,52,5,V('fageda'),`stroke="${V('cala-fosc')}" stroke-width="2"`)
     };
     const PAISATGE={cim:bandaCim,fageda:bandaFageda,cala:bandaCala};
     /* mon: 'paisatge' (infantil, més a prop) · 'mapa' (primària) · 'atles' (5è-6è) */
     function banda(area,mon,ali='xMidYMid'){
-      const vb=mon==='paisatge'&&window.innerWidth<window.innerHeight?'330 0 620 320':'0 0 1200 320';
-      return `<svg class="banda-svg" viewBox="${vb}" preserveAspectRatio="${ali} slice" aria-hidden="true">${mon==='atles'?ATLES[area]():PAISATGE[area]()}</svg>`;
+      return `<svg class="banda-svg" viewBox="0 0 1200 320" preserveAspectRatio="${ali} slice" aria-hidden="true">${mon==='atles'?ATLES[area]():PAISATGE[area]()}</svg>`;
     }
 
     /* les tres bandes juntes en un sol paisatge (portada i comiat) */
     function panorama(baix){
-      const ample=window.innerWidth>window.innerHeight*1.1,[f,c,vb]=ample?baix?[150,282,'0 -200 1200 750']:[132,240,'0 -14 1200 450']:[200,370,baix?'0 0 1200 690':'0 -230 1200 860'];
-      return `<svg class="pano" viewBox="${vb}" preserveAspectRatio="xMidY${ample&&!baix?'Min':'Max'} slice" aria-hidden="true">${bandaCim()}<g transform="translate(0 ${f})">${bandaFageda()}</g><g transform="translate(0 ${c})">${bandaCala()}</g></svg>`;
+      const ample=window.innerWidth>window.innerHeight*1.1,[f,c,vb]=ample?baix?[150,282,'0 -200 1200 750']:[176,290,'0 -110 1200 650']:[200,370,baix?'0 0 1200 690':'0 -230 1200 860'];
+      return `<svg class="pano" viewBox="${vb}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bandaCim(false)}<g transform="translate(0 ${f})">${bandaFageda()}</g><g transform="translate(0 ${c})">${bandaCala()}</g></svg>`;
     }
     /* la franja de dalt de la partida: el mateix dibuix, retallat on passa l'acció */
     function tira(area){
-      const m=mon(),vb={cala:'0 58 1200 220',fageda:'0 30 1200 250',cim:'0 20 1200 250'}[area];
+      /* en pantalla ampla, el cim i el far queden a la dreta del castell, no pas al darrere */
+      const m=mon(),vb=(gran()?{cala:'-270 50 1200 228',fageda:'-145 30 1200 250',cim:'-270 -14 1200 290'}:{cala:'0 58 1200 220',fageda:'0 30 1200 250',cim:'0 20 1200 250'})[area];
       return banda(area,m,'xMidYMid').replace(/viewBox="[^"]*"/,`viewBox="${m==='atles'?'0 40 1200 220':vb}"`);
     }
 
@@ -948,11 +992,11 @@ button:disabled{cursor:default}
     /* cases blanques a la cala, de pedra a la fageda i de teula a la muntanya */
     function poble(ar){
       const at=mon()==='atles',K={cala:[['#FFFDF6','#E9F3F2'],'#D9773F',V('cala')],fageda:[['#E6CFA6','#D9B98A'],'#9B4A25',V('fageda-fosc')],cim:[['#F4C6A5','#F7DDB5'],'#A92850','#7A2F45']}[ar],c=at?[['#fff',V(ar+'-clar')],V(ar==='fageda'?'fageda-fosc':ar),V(ar==='fageda'?'fageda-fosc':ar)]:K;
-      let o='',x=-30,i=0;const hs=[96,132,108,150,0,0,0,138,104,146,98,120];
+      let o='',x=-30,i=0;const cases=[96,132,108,150,0,0,0,138,104,146,98,120],hs=gran()?[...Array(14)].map((_,j)=>cases[j%4+(j%2?7:0)]).concat(cases.slice(0,7),[0,0,0,0],cases.slice(7),[...Array(14)].map((_,j)=>cases[j%4+(j%2?0:7)])):cases;if(gran())x=359-18*74-3.5*62;
       for(const h of hs){const w=h?74:62;if(h){const y=300-h;o+=P(`M${x} 300V${y}h${w}V300z`,c[0][i%2],at?`stroke="${INK}" stroke-width="1.500"`:'')+P(`M${x-5} ${y}l${w/2+5}-26 ${w/2+5} 26z`,c[1]);
         for(let r=y+16;r<262;r+=44)for(const d of [.28,.72]){const u=x+w*d;o+=P(`M${u-8} ${r+26}v-18a8 8 0 0116 0v18z`,c[2])+T(`M${u-12} ${r+28}h24`,c[2],3);}}
         x+=w;i++;}
-      return `<svg class="poble" viewBox="0 0 780 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`;
+      return `<svg class="poble" viewBox="-31 0 780 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`;
     }
     return { ico, obj, estrella, banda, tira, panorama, poble, garlanda, castellSVG,
       mascota:(avatar, cara, cls)=> mascota(MASCOTA_DE[avatar] || 'guineu', cara, cls) };
@@ -6629,6 +6673,17 @@ button:disabled{cursor:default}
   }
 
   // Si alguna resposta no hi cap, es passa a menys columnes i, al final, a lletra més petita
+  // Un títol de dues línies ocupa tota l'amplada encara que el text sigui més estret, i el
+  // dibuix de sota queda descentrat: se li dona l'amplada real del text.
+  function cenyeix(el){
+    if(!document.createRange) return;
+    el.style.width = '';
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const w = r.getBoundingClientRect().width;
+    if(w) el.style.width = Math.ceil(w)+1+'px';
+  }
+
   function encaixa(grid, classes){
     for(const c of classes){
       grid.className = 'options-grid ' + c;
@@ -6793,6 +6848,9 @@ button:disabled{cursor:default}
       btn.onclick = ()=> r.reproduir();
       document.getElementById('visualArea').appendChild(btn);
     }
+
+    cenyeix(pregunta);
+    if(document.fonts && document.fonts.status!=='loaded') document.fonts.ready.then(()=>cenyeix(pregunta));
 
     // Si l'exercici és alt, la franja del paisatge s'encongeix per fer lloc a les respostes
     const partida = document.getElementById('gameCard');
@@ -7693,10 +7751,11 @@ button:disabled{cursor:default}
     if(soActivat) soEncert(); // confirmació sonora que el so torna a estar actiu
   }));
   // En girar la pantalla, el paisatge es torna a retallar
-  let apaisat = window.innerWidth>window.innerHeight;
+  const formaPantalla = ()=> `${window.innerWidth>window.innerHeight} ${window.innerWidth>700}`;
+  let forma = formaPantalla();
   if(window.addEventListener) window.addEventListener('resize', ()=>{
-    if(apaisat===(window.innerWidth>window.innerHeight)) return;
-    apaisat = !apaisat;
+    if(forma===formaPantalla()) return;
+    forma = formaPantalla();
     if(activeProfile && document.getElementById('areaScreen').style.display!=='none') pintaMapa();
     else if(!activeProfile) document.getElementById('panorama').innerHTML = DIBUIX.panorama();
   });

@@ -317,6 +317,11 @@ El joc ja té implementat:
       `--blau`, `--groc`... són dels **exercicis** («toca el color»): no es toquen per estil.
     - `mostra(id)` ensenya una sola pantalla alhora (`PANTALLES`). Si una resposta no hi
       cap, `encaixa()` canvia les columnes; si l'exercici és alt, la franja s'encongeix (`.curt`).
+    - **Pantalla ampla** (2027-01-01, l'usuari hi treballa a 1440×1080 i ho trobava atapeït): el
+      paisatge s'escala amb l'alçada de la banda, no amb l'amplada, i continua pels costats; tot
+      el que es toca és dins d'una columna de 1120 px (`--vora`); les mides de la partida són més
+      petites a partir de 900 px. Cap barca ha de quedar sota un rètol ni tallada per la barra.
+      `cenyeix()` dona al títol l'amplada real del text perquè el dibuix hi quedi centrat.
     - A «ordenar» ara es confirma amb «Ja està!» i una peça posada es pot treure.
 19. **Quadern, «Tornem-hi» i «Tria un tema»** (2027-01-01), als tres botons de sota el mapa:
     - Un **tema** és una línia de `QUE_ES_TREBALLA` (`temesDe(curs, àrea)`), i cada tema amaga
