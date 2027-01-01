@@ -112,8 +112,10 @@ El joc ja té implementat:
    als cursos alts es dona més temps perquè les operacions són més llargues).
 4. **Persistència per perfil**: estrelles, nivell, millor nivell i historial es desen
    a `localStorage` (clau `mates-profiles`). Si `localStorage` no està disponible o les
-   dades són corruptes, el joc arrenca de zero sense petar. Reiniciar el progrés i
-   esborrar un perfil es fa **només a la zona de pares**, amb confirmació.
+   dades són corruptes, el joc arrenca de zero sense petar. Reiniciar el progrés es fa
+   a la zona de pares. **Editar** un perfil (nom, mascota i curs) i **esborrar-lo** es fa amb
+   «Edita els perfils», a la portada (demanat per l'usuari el 2027-01-01), i també des de la
+   zona de pares. Esborrar i reiniciar demanen sempre confirmació.
 5. **Text-to-speech en català** (botó 🔊), amb workarounds per bugs de Chrome. Es
    detecta si l'entorn permet la veu i, si no, s'amaga el botó.
 6. **El quadern** (substitueix el dashboard des del 2027-01-01): vegeu el punt 19.
