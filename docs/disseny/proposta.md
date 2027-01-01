@@ -144,7 +144,7 @@ En confirmar amb «Ja està» en els exercicis d'ordenar, caldrà adaptar la pro
 
 ## 6. Què has de decidir
 
-1. **La direcció.** L'1-1-2027 es van comparar tres camins (`alternatives.html`) i van agradar el paisatge i la festa major. `barreja.html` és el prototip sencer que els ajunta, **pendent d'aprovació**:
+1. **La direcció.** L'1-1-2027 es van comparar tres camins (`alternatives.html`) i van agradar el paisatge i la festa major. `barreja.html` és el prototip sencer que els ajunta, **aprovat i aplicat a `index.html`** el mateix dia (falten el quadern, el repàs, triar tema i la resta de la zona de pares):
 
    ![El país en festes](captures/7-pais-en-festes.png)
 

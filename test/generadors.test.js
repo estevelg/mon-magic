@@ -62,7 +62,7 @@ function carregaJoc() {
   if (!script.includes(ancora)) throw new Error('index.html ha canviat: no trobo l\'àncora de l\'init');
   const codi = script.replace(
     ancora,
-    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound, MOTS, RIMES, FRASES, soInicial, primeraLletra,\n    genRobotF, genIgualtatF, genBalancaBlocsF, genCoordenadesF, genCompletaCompasF, genValorXifraF, genCanviF, genSectorsF, genAtzarF, genFraccioF, genArrodonirF, genRestaVisualF, genDivF, genMitjanaF, genCalendariF, genSoInicialF, genComptaMotsF, genModaF, genOrdinalF, genOpTeclatF, QUE_ES_TREBALLA, queEsTreballaHTML,\n    startGame, triaArea, showProfileScreen, resetProgress};\n' + ancora
+    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound, MOTS, RIMES, FRASES, soInicial, primeraLletra,\n    genRobotF, genIgualtatF, genBalancaBlocsF, genCoordenadesF, genCompletaCompasF, genValorXifraF, genCanviF, genSectorsF, genAtzarF, genFraccioF, genArrodonirF, genRestaVisualF, genDivF, genMitjanaF, genCalendariF, genSoInicialF, genComptaMotsF, genModaF, genOrdinalF, genOpTeclatF, QUE_ES_TREBALLA, queEsTreballaHTML,\n    startGame, triaArea, showProfileScreen, resetProgress, lletraDe, esLiteral, openBlockEnd};\n' + ancora
   );
 
   const elements = new Map();
@@ -258,6 +258,23 @@ describe('els formats de resposta nous es poden respondre', () => {
       expect(btn, `no trobo la peça «${peça}»`).toBeTruthy();
       btn.click();
     }
+    grid.children[2].click(); // confirma amb «Ja està!»
+    expect(joc.elements.get('feedback').className).toContain('good');
+  });
+
+  it('ordenar: una peça posada es pot treure i tornar a posar', () => {
+    joc.state.level = 2;
+    const ronda = buscaGen(joc.GENS, 'i5', 'ordena')();
+    const grid = pinta(ronda);
+    const [safata, { children: fitxes }, confirma] = grid.children;
+    const ordre = String(ronda.answer).split(' ');
+    const posa = (t) => fitxes.find((b) => String(b.textContent) === t && !b.disabled).click();
+    posa(ordre.at(-1)); // comencem malament
+    expect(confirma.disabled).toBe(true);
+    safata.children[0].click(); // i la traiem
+    ordre.forEach(posa);
+    expect(confirma.disabled).toBe(false);
+    confirma.click();
     expect(joc.elements.get('feedback').className).toContain('good');
   });
 
@@ -515,6 +532,32 @@ describe('els sostres decidits amb el currículum', () => {
       }
       if (r.type === 'descomposicio' && /nombre/.test(r.question)) expect(Number(String(r.question.match(/\d+/) || 0))).toBeLessThanOrEqual(9999);
     }
+  });
+});
+
+// ---------- Aspecte que afecta el contingut ----------
+describe('el tipus de lletra i la festa', () => {
+  it('pal a infantil, lligada de 1r a 3r, impremta després, i es pot canviar', () => {
+    const esperat = { i3: 'pal', i4: 'pal', i5: 'pal', p1: 'lligada', p2: 'lligada', p3: 'lligada', p4: 'impremta', p5: 'impremta', p6: 'impremta' };
+    for (const curs of CURSOS) expect(joc.lletraDe({ curs }), curs).toBe(esperat[curs]);
+    expect(joc.lletraDe({ curs: 'p1', lletra: 'pal' })).toBe('pal');
+  });
+
+  it('els reptes on importa si la lletra és majúscula es veuen tal com són', () => {
+    for (const curs of CURSOS) for (const gen of joc.GENS_LLETRES[curs]) for (const r of rondes(gen, 2, 30)) {
+      const opcions = (r.options || r.items).map(String);
+      const nomesCanviaLaCaixa = new Set(opcions.map((o) => o.toLowerCase())).size < new Set(opcions).size;
+      if (nomesCanviaLaCaixa) expect(joc.esLiteral(r), `${curs}: ${r.label}`).toBe(true);
+    }
+  });
+
+  it('en acabar una ronda, el lloc queda de festa i les estrelles no canvien', () => {
+    const p = { name: 'Prova', avatar: '🦊', curs: 'p1', stars: 7, level: 1, bestLevel: 1, history: [] };
+    joc.startGame(p); joc.triaArea('lletres'); joc.openBlockEnd();
+    expect(p.festa.llocs).toEqual(['lletres']);
+    joc.triaArea('lletres'); joc.openBlockEnd();
+    expect(p.festa.llocs).toEqual(['lletres']);
+    expect(p.stars).toBe(7);
   });
 });
 

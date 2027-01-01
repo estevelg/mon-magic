@@ -118,7 +118,8 @@ El joc ja té implementat:
 5. **Text-to-speech en català** (botó 🔊), amb workarounds per bugs de Chrome. Es
    detecta si l'entorn permet la veu i, si no, s'amaga el botó.
 6. **Dashboard** d'estadístiques per perfil (encerts, temps mitjà, evolució de nivell).
-7. **Mascota animada** i **confeti** en encertar; reforç sempre positiu en fallar.
+7. **Mascota animada** i **confeti** en encertar (sense confeti a 5è i 6è); reforç sempre
+   positiu en fallar.
 8. **Zona de pares** (2026-07-13): enllaç discret ("👨‍👩‍👧 Zona de pares") al peu de la
    pantalla "Qui juga avui?", **sense PIN** (decisió de l'usuari). Mostra, per a cada
    perfil: estrelles, nivell actual i màxim, última partida (camp `lastPlayed`,
@@ -137,15 +138,16 @@ El joc ja té implementat:
    repassar-los. El test falla si un `type` queda sense descriure, però no pot
    comprovar els rangs que diu el text.
 9. **Navegació**: botó "↩️ Torna enrere" al formulari de perfil nou (visible només
-   si ja existeix algun perfil); el botó 👧 desa i torna a la selecció de jugadora.
+   si ja existeix algun perfil); al mapa, el botó amb la mascota i el nom
+   desa i torna a la selecció de jugadora; a la partida, la ✕ torna al mapa.
 10. **Sons** (2026-07-13): efectes generats amb Web Audio (cap fitxer d'àudio):
     arpegi alegre en encertar, dues notes suaus i gens estridents en fallar,
     escaleta en pujar de nivell i fanfara al final del bloc (amb ≥7 encerts).
-    Botó 🔔/🔕 a la barra superior per silenciar-los; la preferència es desa a
+    Botó de l'altaveu al mapa i a la partida per silenciar-los; la preferència es desa a
     localStorage (clau `mates-so`). Tot amb try/catch: si Web Audio no hi és,
     el joc continua en silenci.
 11. **Blocs de 10 preguntes** (2026-07-13): les partides van per rondes de 10, amb
-    comptador "Pregunta X de 10", barra de progrés del bloc (abans mostrava la
+    castell de 10 com a progrés del bloc (abans barra; al principi mostrava la
     ratxa d'encerts — canvi respecte a `docs/prompt-original.md`) i pantalla final
     amb el recompte, missatge sempre positiu i botons "Una altra ronda!" / "Plego
     per avui". La tria de reptes va amb **bossa barrejada** (`bossaGens`): es
@@ -302,12 +304,26 @@ El joc ja té implementat:
     encara no s'ha triat cap àrea (`state.area` és `null`), i `startGame()` carrega
     les dades del perfil amb `carregaProgres(p)`. Abans, entrar a un perfil i sortir
     sense jugar li esborrava les estrelles o hi copiava les de l'altra jugadora.
-18. **Esbós de redisseny, pendent d'aprovació** (2027-01-01): `docs/disseny/esbos.html`
-    (prototip) i `docs/disseny/proposta.md`. No està aplicat a `index.html`. Ja decidit:
-    atles des de 5è; lletra de pal a Infantil, lligada de 1r a 3r i impremta de 4t a 6è.
-    `docs/disseny/alternatives.html` compara tres direccions (A paisatge, B lletres amb
-    ulls, C festa major). Li van agradar A i C: `docs/disseny/barreja.html` les ajunta
-    (paisatge + castell com a progrés + pobles en festes) i està pendent d'aprovació.
+18. **Redisseny «El país en festes»** (2027-01-01): aplicat a `index.html` a partir de
+    `docs/disseny/barreja.html` (la proposta és a `docs/disseny/proposta.md`).
+    - **Tres mirades** segons el curs (`monActiu()` → `body[data-mon]`): `paisatge` a
+      Infantil, `mapa` de 1r a 4t, `atles` a 5è i 6è. Cada àrea és un lloc (`LLOC`):
+      Números = la cala, Lletres = la fageda, Música = la vall de l'Eco.
+    - **Lletra** (`lletraDe(p)` → `body[data-lletra]`): de pal a Infantil, lligada de 1r a
+      3r i d'impremta de 4t a 6è; es pot canviar per perfil a la zona de pares (`p.lletra`).
+      `esLiteral(r)` marca els reptes que s'han de veure sense passar a majúscules ni a
+      lligada (reconèixer lletres, majúscules, simetria): si s'afegeix un repte on
+      importi la caixa de la lletra, cal que hi entri.
+    - **Castell**: el progrés del bloc. Cada pregunta contestada hi suma un casteller,
+      encertada o no; **no cau mai**. La mascota fa d'enxaneta.
+    - **Banderoles**: els llocs on s'ha acabat una ronda, fins diumenge (`p.festa`).
+    - Tots els dibuixos són SVG dins de `DIBUIX`. Les fonts van incrustades. Els colors
+      `--blau`, `--groc`... són dels **exercicis** («toca el color»): no es toquen per estil.
+    - `mostra(id)` ensenya una sola pantalla alhora (`PANTALLES`). Si una resposta no hi
+      cap, `encaixa()` canvia les columnes; si l'exercici és alt, la franja s'encongeix (`.curt`).
+    - A «ordenar» ara es confirma amb «Ja està!» i una peça posada es pot treure.
+    - **Falta la tercera part**: el quadern amb les troballes, «Tornem-hi» (repàs),
+      «Tria un tema» i la resta de funcions noves de la zona de pares.
 
 ## Restriccions pedagògiques (NO trencar)
 
@@ -359,8 +375,8 @@ npm test
 
 ## Convencions
 
-- Un sol fitxer per ara (`index.html`, ~7.400 línies després de l'ampliació del
-  2027-01-01), més `test/generadors.test.js`. Si es modularitza, documentar-ho aquí.
+- Un sol fitxer per ara (`index.html`, ~7.200 línies i uns 430 KB, 65 dels quals són les
+  fonts incrustades), més `test/generadors.test.js`. Si es modularitza, documentar-ho aquí.
 - Codi i comentaris en català.
 - Prioritzar sempre la solució més senzilla, més visual i més adequada per a nenes de
   4-7 anys. Consultar abans de canviar contingut pedagògic, rangs, textos o colors.
