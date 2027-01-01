@@ -592,6 +592,58 @@ describe('els sostres decidits amb el currículum', () => {
   });
 });
 
+// ---------- Progressió dins de cada cicle ----------
+// El currículum va per cicles; que el segon curs no sigui mai més fàcil que el primer, al
+// mateix nivell adaptatiu, és criteri nostre (docs/curriculum.md).
+describe('dins de cada cicle, el segon curs no és més fàcil que el primer', () => {
+  const MAPES = { mates: joc.GENS, lletres: joc.GENS_LLETRES, musica: joc.GENS_MUSICA };
+  const CICLES = [['p1', 'p2'], ['p3', 'p4'], ['p5', 'p6']];
+  const mostra = (area, curs, nivell, n) => MAPES[area][curs].flatMap((g) => rondes(g, nivell, n));
+  const visibles = (r) => `${r.question} ${r.visualHTML.replace(/<svg.*?<\/svg>/gs, ' ').replace(/style="[^"]*"/g, '').replace(/<\/span>/g, '').replace(/<[^>]*>/g, ' ')} ${r.answer}`;
+
+  // Només els tipus on «més gran» vol dir «més difícil»: fora problemes (un pas o dos),
+  // monedes (euros sencers o cèntims), mesures, perímetre i àrea, i gràfics.
+  const PER_MIDA = ['suma', 'resta', 'dobles', 'compara', 'ordenar', 'sequencia', 'descomposicio', 'igualtat', 'multiplicacio', 'divisio', 'operacions', 'percentatge', 'multiples'];
+  it('els nombres més grans de cada tipus i nivell no baixen', () => {
+    for (const [baix, alt] of CICLES) for (const nivell of [1, 2, 3]) {
+      const maxims = (curs) => {
+        const m = {};
+        for (const r of mostra('mates', curs, nivell, 600)) if (PER_MIDA.includes(r.type)) m[r.type] = Math.max(m[r.type] || 0, ...(visibles(r).match(/\d+/g) || []).map(Number));
+        return m;
+      };
+      const a = maxims(baix), b = maxims(alt);
+      // un 10% de marge: són mostres a l'atzar, no els paràmetres
+      for (const t of Object.keys(a)) if (t in b) expect(b[t], `${t}, nivell ${nivell}: ${baix} arriba a ${a[t]} i ${alt} a ${b[t]}`).toBeGreaterThanOrEqual(a[t] * 0.9);
+    }
+  });
+
+  it('si un tipus es respon tocant, ordenant o escrivint al primer curs, al segon també', () => {
+    for (const area of Object.keys(MAPES)) for (const [baix, alt] of CICLES) {
+      const tipus = (curs, f) => new Set([1, 2, 3].flatMap((n) => mostra(area, curs, n, 30)).filter(f).map((r) => r.type));
+      const alAlt = tipus(alt, () => true), ambGestAlt = tipus(alt, (r) => r.format);
+      for (const t of tipus(baix, (r) => r.format)) if (alAlt.has(t)) expect([...ambGestAlt], `${area} ${t}: ${alt} només tria`).toContain(t);
+    }
+  });
+
+  it('el més difícil que surt al primer curs també és al segon', () => {
+    const CAL = [
+      ['mates', 'p2', /^Ordena els nombres|^Abans i després/, 2], ['lletres', 'p2', /^Forma la paraula/, 1], ['musica', 'p2', /^De greu a agut/, 1],
+      ['mates', 'p4', /^Ordena els nombres|^Quanta estona|^Seqüències/, 3], ['lletres', 'p4', /^Ordena la frase 📝|^Toca els del grup/, 2],
+      ['mates', 'p6', /^Toca els divisors/, 1], ['lletres', 'p6', /^Ordena la frase 📝|^Conjuguem/, 2], ['lletres', 'p5', /^Conjuguem/, 1], ['musica', 'p6', /^Quin compàs sona/, 1],
+    ];
+    for (const [area, curs, re, quants] of CAL) for (const n of [1, 2, 3]) {
+      expect(new Set(mostra(area, curs, n, 20).map((r) => r.label).filter((l) => re.test(l))).size, `${area} ${curs} nivell ${n} ${re}`).toBe(quants);
+    }
+  });
+
+  it('5è i 6è: fraccions i robot pugen de nivell en nivell i de curs en curs', () => {
+    const voltes = (curs, n) => Math.max(...mostra('mates', curs, n, 20).filter((r) => r.type === 'robot' && /groga/.test(r.visualHTML)).map((r) => +r.visualHTML.match(/Repeteix (\d)/)[1]));
+    for (const n of [2, 3]) expect(voltes('p6', n)).toBeGreaterThan(voltes('p5', n));
+    const fr = (curs, n) => mostra('mates', curs, n, 20).filter((r) => r.type === 'fraccions').map((r) => r.question).join(' ');
+    expect(fr('p5', 1)).toMatch(/més gran/); expect(fr('p5', 2)).toMatch(/ \+ /); expect(fr('p5', 3)).toMatch(/ de \d/);
+  });
+});
+
 // ---------- Aspecte que afecta el contingut ----------
 describe('el tipus de lletra i la festa', () => {
   it('pal a infantil, lligada de 1r a 3r, impremta després, i es pot canviar', () => {

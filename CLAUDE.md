@@ -290,6 +290,19 @@ El joc ja té implementat:
     **per cicles** (Infantil 3-6, 1r-2n, 3r-4t, 5è-6è); el repartiment dins del cicle és
     nostre i s'ha de dir així.
     El **robot** (`genRobotF`) té quatre modes: `segueix`, `tria`, `bucle` i `condicio`.
+    - **Progressió dins de cada cicle** (2027-01-01, demanada per l'usuari): al mateix nivell
+      adaptatiu, 2n no pot ser més fàcil que 1r, ni 4t que 3r, ni 6è que 5è, ni en nombres ni
+      en el format (tocar, ordenar i escriure són més difícils que triar). El currículum va
+      per cicles: l'ordre de dins és criteri nostre. Canvis respecte al que diuen els punts 2,
+      12 i 13: **2n** també ordena nombres tocant-los (5), fa abans i després, forma paraules
+      (en lloc de la lletra amagada) i ordena sons (en lloc del més agut); **4t** també ordena nombres
+      tocant-los, fa sèries i quanta estona passa, i escriu sumes i restes; **3r i 4t** toquen els
+      mots d'un camp (en lloc de l'intrús) i comparen dues melodies (en lloc de puja o baixa);
+      de **4t a 6è** les frases s'ordenen tocant; **5è** toca múltiples i **6è** divisors; 5è
+      també conjuga; 6è reconeix el compàs d'oïda; l'última lletra passa d'**I3** a I4, I3 compara
+      dos sons (no tres) i 1r també toca mots per síl·labes. La taula i el que és igual
+      als dos cursos són a `docs/curriculum.md`; el test ho comprova: si s'afegeix un repte
+      difícil al primer curs d'un cicle, cal que el segon també en tingui un d'equivalent.
 
 17. **Error de progrés corregit** (2027-01-01): `persistProfile()` no desa res si
     encara no s'ha triat cap àrea (`state.area` és `null`), i `startGame()` carrega

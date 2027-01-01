@@ -2324,7 +2324,7 @@ button:disabled{cursor:default}
 
   function genPerimetreAreaF(modes){
     return function(){
-      const mode = lvl(modes);
+      const mode = pick([].concat(lvl(modes)));
       if(mode==='areaTriangle'){
         const b = rand(2,10)*2;
         const h = rand(2,10);
@@ -4697,11 +4697,11 @@ button:disabled{cursor:default}
 
   // Amb quina lletra acaba (només mots acabats en lletra sense accent: una
   // opció com "Ó" cantaria massa entre lletres de l'abecedari)
-  function genLletraFinalF(nOpts){
+  function genLletraFinalF(nOpts, lletres = ABECEDARI){
     return function(){
-      const m = pick(MOTS.filter(x=>ABECEDARI.includes(x.mot[x.mot.length-1].toUpperCase())));
+      const m = pick(MOTS.filter(x=>lletres.includes(x.mot[x.mot.length-1].toUpperCase())));
       const answer = m.mot[m.mot.length-1].toUpperCase();
-      const pool = ABECEDARI.filter(l=>l!==answer);
+      const pool = lletres.filter(l=>l!==answer);
       return { type:'lletres', label:'L\'última lletra 🔚',
         question:`Amb quina lletra acaba ${m.mot.toUpperCase()}?`,
         visualHTML:`<div class="visual-row"><span style="font-size:3rem;">${m.emoji}</span><span class="num-card">${m.mot.toUpperCase()}</span></div>`,
@@ -5884,6 +5884,9 @@ button:disabled{cursor:default}
   }
 
   // ---------- ITINERARI PER CURS ----------
+  // Dins de cada cicle (1r-2n, 3r-4t, 5è-6è), al mateix nivell adaptatiu el curs alt no pot
+  // ser més fàcil que el baix: ni en nombres ni en el format. El currículum va per cicles;
+  // l'ordre de dins és criteri nostre (docs/curriculum.md) i el test el comprova.
   const GENS = {
     i3: [
       genComptarF([3,4,5],2),
@@ -5922,12 +5925,12 @@ button:disabled{cursor:default}
       genComptarF([10,15,20],3),
       genComptarBarrejatF([6,8,10],3),
       genBuscaNumF([10,12,15],3),
-      genSumaVisualF([6,8,10],3),
-      genRestaVisualF([5,8,10],3),
+      genSumaVisualF([7,9,10],3),
+      genRestaVisualF([7,9,10],3),
       genGrupsF([6,8,10]),
       genOrdenaF([6,9,10],3),
       genSeqNumF([[1],[1],[1,2]],[5,8,10],3),
-      genShapeP, genPatternP, genWordProblemP,
+      genShapeP, genPatternP, genProblemaF([7,9,10],3),
       genDausF([6,6,6],3),
       genDiferentF(3),
       genColorTocaF(3),
@@ -5963,6 +5966,8 @@ button:disabled{cursor:default}
       genDobleMeitatF([20,30,40]),
       genComparaNumF([50,99,199]),
       genOrdenaF([50,99,199],4),
+      genOrdenaNumF([50,99,199], 5),
+      genAbansDespresF([50,99,199]),
       genSeqNumF([[2,10],[2,5,10],[5,10,-2]],[30,60,100],4),
       genParellSenarF([20,50,100]),
       genRellotgeF(['enpunt','mitja','mitja']),
@@ -5990,7 +5995,7 @@ button:disabled{cursor:default}
       genOrdenaF([999,5000,9999],4),
       genSeqNumF([[5,10],[10,25],[25,50,100]],[100,200,500],4),
       genProblemaF([100,200,500],4),
-      genProblema2F([20,30,45]),
+      genProblema2F([20,25,30]),
       genSimetriaF(),
       genTempsTranscorregutF([[15,30],[15,30,45],[30,45,60,90]]),
       genGraficBarresF(['total','diferencia','diferencia']),
@@ -6006,14 +6011,17 @@ button:disabled{cursor:default}
       genDivF([false,true,true]),
       genFraccioF(['comparar','equivalent','quantitat']),
       genAngleF(),
-      genPerimetreAreaF(['perimetre','quadricula','quadricula']),
+      genPerimetreAreaF(['perimetre',['perimetre','quadricula'],['perimetre','quadricula']]),
       genRellotgeF(['quarts','min5','min5']),
+      genTempsTranscorregutF([[30,45],[45,60,90],[60,75,90,105]]),
       genMesuraF([[0,2],[0,2,3],[1,2,3,4]]),
       genComparaNumF([2000,5000,9999]),
+      genOrdenaNumF([2000,5000,9999], 4),
+      genSeqNumF([[10,25],[25,50,100],[100,250,500]],[500,2000,5000],4),
       genProblema2F([30,45,45]),
       genCosGeometricF(),
       genArrodonirF(['desena','desena','centena']),
-      genOpTeclatF(['multiplicacio','divisio','divisio'], [999,5000,9999]),
+      genOpTeclatF(['suma','resta','divisio'], [999,5000,9999]),
       genTocaMultiplesF([3,4,6], true),
       genValorXifraF([4,4,4]),
       genCanviF([[5],[10,20],[20,50]], true),
@@ -6025,7 +6033,7 @@ button:disabled{cursor:default}
     p5: [
       genDecimalsF(['comparar','comparar','sumar'],1),
       genDecimalsF(['comparar','sumar','restar'],2),
-      genFraccioF(['suma','quantitat','comparar']),
+      genFraccioF(['comparar','suma','quantitat']),
       genMultiplesDivisorsF(),
       genPercentF([[50],[50,25,10],[50,25,10,20]],false),
       genOpsCombF(3),
@@ -6038,11 +6046,11 @@ button:disabled{cursor:default}
       genProbabilitatF(),
       genArrodonirF(['centena','decimal','decimal']),
       genUnitatsTempsF(),
-      genTocaDivisorsF(),
+      genTocaMultiplesF([6,7,8]),
       genCoordenadesF(),
       genSectorsF(),
       genEquivalenciesF([2,4,4]),
-      genRobotF(['bucle','condicio','condicio'], [3,4,5], 4),
+      genRobotF(['bucle','condicio','condicio'], [3,3,4], 4),
     ],
     p6: [
       genOpsCombF(2),
@@ -6053,6 +6061,7 @@ button:disabled{cursor:default}
       genMitjanaF([3,4,4]),
       genTemperaturaF(),
       genMultiplesDivisorsF(),
+      genTocaDivisorsF(),
       genPerimetreAreaF(['area','areaTriangle','areaTriangle']),
       genProblema2F([45,45,45]),
       genVolumF(),
@@ -6082,7 +6091,6 @@ button:disabled{cursor:default}
       genSillabesF([2,2,3], 2),
       genMajMinF(VOCALS, 2),
       genSoInicialF(2),
-      genLletraFinalF(2),
       genTocaLletraF([VOCALS, VOCALS, VOCALS]),
       genEscoltaTocaF([2,3,4]),
     ],
@@ -6094,6 +6102,7 @@ button:disabled{cursor:default}
       genMajMinF(['A','E','M','L','T','N'], 3),
       genRimaF(3),
       genSoInicialF(3),
+      genLletraFinalF(3, CONSONANTS_I4_N3),
       genTocaLletraF([CONSONANTS_I4_N1, CONSONANTS_I4_N2, CONSONANTS_I4_N3]),
       genOrdenaLletresF([3,3,4]),
       genEscoltaTocaF([3,4,4]),
@@ -6117,6 +6126,7 @@ button:disabled{cursor:default}
       genLlegirMotF(4),
       genLletraQueFaltaF(4),
       genSillabesF([3,4,4], 4),
+      genTocaSillabesF(),
       genRimaF(4),
       genArticleF(),
       genPluralF(3),
@@ -6135,7 +6145,7 @@ button:disabled{cursor:default}
       genIntrusF(),
       genOrtografiaF([['basica'],['basica'],['basica']]),
       genPluralF(3),
-      genLletraQueFaltaF(4),
+      genOrdenaLletresF([5,6,7]),
       genRimaF(4),
       genOrdenaFraseTocantF(['curtes','mitjanes','mitjanes']),
       genPuntuacioF(),
@@ -6148,7 +6158,7 @@ button:disabled{cursor:default}
     p3: [
       genSinonimsF(4),
       genAntonimsF(4),
-      genIntrusF(),
+      genTocaCampF(),
       genOrtografiaF([['basica'],['digrafs'],['digrafs']]),
       genOrdreAlfF(4),
       genCategoriaF(),
@@ -6167,8 +6177,8 @@ button:disabled{cursor:default}
       genSinonimsF(4),
       genAntonimsF(4),
       genCategoriaF(),
-      genOrdenaFraseF(['mitjanes','mitjanes','llargues']),
-      genIntrusF(),
+      genOrdenaFraseTocantF(['mitjanes','llargues','llargues']),
+      genTocaCampF(),
       genComprensioF(false),
       genDefinicioF(),
       genConjugacioF(),
@@ -6184,8 +6194,9 @@ button:disabled{cursor:default}
       genCategoriaF(),
       genSinonimsF(4),
       genAntonimsF(4),
-      genOrdenaFraseF(['mitjanes','llargues','llargues']),
+      genOrdenaFraseTocantF(['mitjanes','llargues','llargues']),
       genTempsVerbalF(),
+      genConjugacioF(),
       genComprensioF(true),
       genDefinicioF(),
       genDerivatsF(),
@@ -6200,7 +6211,7 @@ button:disabled{cursor:default}
       genAccentsF(),
       genFrasesFetesF(4),
       genTempsVerbalF(),
-      genOrdenaFraseF(['llargues','llargues','llargues']),
+      genOrdenaFraseTocantF(['llargues','llargues','llargues']),
       genSinonimsF(4),
       genAntonimsF(4),
       genCategoriaF(),
@@ -6232,7 +6243,7 @@ button:disabled{cursor:default}
       genCancoF(2),
       genIgualDiferentF([[7,8],[6,7],[5,6]]),
       genSoAnimalF(),
-      genMesAgutF(),
+      genAgutGreuF([[9,10],[8,9],[7,8]]),
       genSilenciOidaF(),
     ],
     i4: [
@@ -6292,7 +6303,7 @@ button:disabled{cursor:default}
       genFortFluixF(),
       genLlargCurtSoF(),
       genRitmeF(),
-      genMesAgutF(),
+      genOrdenaSonsF(),
       genSilenciOidaF(),
       genCanviMusicaF('tempo'),
     ],
@@ -6302,7 +6313,7 @@ button:disabled{cursor:default}
       genCompasF(),
       genQuizMusicaF(CULTURA_COBLA, 'La sardana i la cobla 💃', 'cultura'),
       genFamiliaF(),
-      genPujaBaixaF(),
+      genMelodiaIgualF(),
       genAgutGreuF([[3,4],[2,3],[2,3]]),
       genNotaFaltaF([4,4,5]),
       genPentagramaSoF([4,4,5]),
@@ -6317,7 +6328,7 @@ button:disabled{cursor:default}
       genSumaTempsF(),
       genCompasF(),
       genFamiliaF(),
-      genPujaBaixaF(),
+      genMelodiaIgualF(),
       genFiguraF([['la negra','la blanca','la rodona','la corxera'],['la negra','la blanca','la rodona','la corxera'],['la negra','la blanca','la rodona','la corxera']]),
       genQuizMusicaF(CULTURA_COBLA, 'La sardana i la cobla 💃', 'cultura'),
       genPentagramaSoF([5,6,6]),
@@ -6352,7 +6363,7 @@ button:disabled{cursor:default}
       genQuizMusicaF(TEMPO_DINAMIQUES, 'Tempo i dinàmica 🎚️', 'tempo'),
       genQuizMusicaF(COMPOSITORS, 'Els compositors 🎩', 'compositors'),
       genQuizMusicaF(CULTURA_COBLA, 'La sardana i la cobla 💃', 'cultura'),
-      genCompasF(),
+      genCompasEscoltatF(),
       genAgutGreuF([[2,3],[1,2],[1,2]]),
       genIntervalF(),
       genAcordF(),
@@ -6398,7 +6409,7 @@ button:disabled{cursor:default}
         [['geometria','colors','posicio','diferent'], 'Formes, colors, posicions i quin és diferent', 'mirant i tocant', 'Formes i colors'],
       ],
       lletres: [
-        [['lletres'], 'Les vocals i les primeres consonants (P, M, L, S, T, N)', 'escoltant la pregunta i tocant la lletra', 'Les lletres'],
+        [['lletres'], 'Les vocals i les primeres consonants (P, M, L, S, T, N), a l\'inici i al final de les paraules', 'escoltant la pregunta i tocant la lletra', 'Les lletres'],
         [['sillabes','rimes'], 'Comptar síl·labes i trobar paraules que rimen', 'escoltant i triant', 'Síl·labes i rimes'],
         [['lectura'], 'Formar paraules curtes, de 3 o 4 lletres', 'tocant les lletres en ordre', 'Formar paraules'],
         [['vocabulari'], 'Vocabulari i endevinalles', 'escoltant i tocant el dibuix', 'Paraules i endevinalles'],
@@ -6443,7 +6454,7 @@ button:disabled{cursor:default}
       ],
       lletres: [
         [['lectura','comprensio'], 'Llegir paraules i entendre textos d\'una o dues frases', 'triant la resposta o formant la paraula lletra a lletra', 'Llegir'],
-        [['lletres','sillabes','rimes'], 'Majúscules i minúscules, síl·labes i rimes', 'triant entre diverses opcions', 'Lletres, síl·labes i rimes'],
+        [['lletres','sillabes','rimes'], 'Majúscules i minúscules, síl·labes i rimes', 'triant, o tocant totes les paraules que toquen', 'Lletres, síl·labes i rimes'],
         [['gramatica'], 'El o la, singular i plural, masculí i femení', 'triant la paraula correcta', 'Masculí, femení i plural'],
         [['frases','ortografia'], 'Ordenar una frase, comptar-ne les paraules, i la majúscula i el punt', 'tocant les paraules en ordre o triant la frase ben escrita', 'Les frases'],
       ],
@@ -6457,7 +6468,7 @@ button:disabled{cursor:default}
     p2: {
       mates: [
         [['suma','resta','dobles','igualtat'], 'Sumes i restes fins a 199, portant a partir del nivell 2, i dobles i meitats fins a 40', 'triant entre 4 opcions o escrivint el resultat amb el teclat', 'Sumes i restes'],
-        [['compara','ordenar','sequencia','parell','descomposicio'], 'Nombres fins a 199: comparar, ordenar, comptar de 2 en 2, de 5 en 5 i de 10 en 10, parells i quant val cada xifra', 'triant entre diverses opcions', 'Els nombres'],
+        [['compara','ordenar','sequencia','parell','descomposicio'], 'Nombres fins a 199: comparar, ordenar, abans i després, sèries de 2, de 5 i de 10, parells i quant val cada xifra', 'triant o tocant els nombres en ordre', 'Els nombres'],
         [['problema','monedes'], 'Problemes d\'una operació i comptar diners amb bitllets i monedes', 'llegint i triant el resultat', 'Problemes i diners'],
         [['rellotge','calendari'], 'Les hores en punt i els dos quarts, els dies i els mesos', 'mirant el rellotge i triant', 'Rellotge i calendari'],
         [['geometria','cossos'], 'Polígons i cossos com el cub, l\'esfera o el con', 'mirant el dibuix i triant', 'Formes i cossos'],
@@ -6465,14 +6476,14 @@ button:disabled{cursor:default}
         [['robot'], 'Seguir instruccions i trobar el camí correcte', 'movent un robot amb fletxes', 'El robot'],
       ],
       lletres: [
-        [['comprensio','lectura'], 'Entendre textos curts i completar paraules', 'llegint i triant la resposta', 'Llegir'],
+        [['comprensio','lectura'], 'Entendre textos curts i formar paraules de fins a 7 lletres', 'triant la resposta o tocant les lletres en ordre', 'Llegir'],
         [['ortografia'], 'Quan va ca, que o qui, ga, gue o gui; majúscules, punts i interrogants', 'triant la paraula o la frase ben escrita', 'Ortografia'],
         [['frases'], 'Ordenar frases i comptar-ne les paraules', 'tocant les paraules en ordre o triant', 'Les frases'],
         [['gramatica','intrus','rimes'], 'Singular i plural, masculí i femení, paraules del mateix tema i rimes', 'triant o tocant totes les que toquen', 'Paraules i rimes'],
         [['alfabet'], 'L\'ordre alfabètic', 'triant quina paraula va primer', 'L\'alfabet'],
       ],
       musica: [
-        [['qualitats','oida','tempo'], 'Comparar sons i melodies, i notar si la música s\'accelera o frena', 'escoltant i triant', 'Sons i melodies'],
+        [['qualitats','oida','tempo'], 'Comparar sons i melodies, i notar si la música s\'accelera o frena', 'escoltant i triant, o ordenant sons de greu a agut', 'Sons i melodies'],
         [['figures','silencis'], 'Ritmes amb ta i ti-ti, i si hi ha un silenci', 'escoltant i triant', 'Ritmes i silencis'],
         [['instruments'], 'Instruments de corda, de vent i de percussió', 'mirant el dibuix i triant', 'Instruments'],
         [['cancons'], 'Cançons populars catalanes', 'reconeixent-les per un vers', 'Cançons'],
@@ -6493,25 +6504,25 @@ button:disabled{cursor:default}
         [['comprensio'], 'Entendre un text curt', 'llegint i triant la resposta', 'Llegir'],
         [['ortografia'], 'Ca, que i qui, lletres dobles com rr o ss, ix, tg i tj, i els signes de puntuació', 'triant la paraula ben escrita o el signe que falta', 'Ortografia'],
         [['gramatica'], 'Noms, verbs i adjectius, i l\'apòstrof (de o d\', em o m\')', 'triant entre 2 o 3 opcions', 'Noms, verbs i adjectius'],
-        [['sinonims','antonims','intrus','alfabet'], 'Sinònims, contraris, famílies de paraules i ordre alfabètic', 'triant la paraula que toca', 'Sinònims i contraris'],
+        [['sinonims','antonims','intrus','alfabet'], 'Sinònims, contraris, famílies de paraules, paraules del mateix tema i ordre alfabètic', 'triant la paraula o tocant totes les que toquen', 'Sinònims i contraris'],
         [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'tocant les paraules en ordre o completant la frase', 'Frases i connectors'],
       ],
       musica: [
         [['pentagrama'], 'Llegir notes al pentagrama, del do al sol (i el la, al nivell 3)', 'mirant, i escoltant com sonen', 'El pentagrama'],
         [['figures','silencis','compas'], 'Figures, silencis i compassos de 2, 3 i 4 temps', 'mirant el dibuix i triant, o escoltant un ritme', 'Figures i compassos'],
-        [['oida','qualitats','tempo'], 'Agut i greu, si la melodia puja o baixa i si la música s\'accelera o frena', 'escoltant i triant', 'Escoltar'],
+        [['oida','qualitats','tempo'], 'Agut i greu, si dues melodies són iguals i si la música s\'accelera o frena', 'escoltant i triant', 'Escoltar'],
         [['instruments','cultura'], 'Famílies d\'instruments, veus i grups, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions', 'Instruments i cobla'],
       ],
     },
     p4: {
       mates: [
-        [['suma','resta'], 'Sumes i restes fins a 9.999', 'triant entre 4 opcions', 'Sumes i restes'],
+        [['suma','resta'], 'Sumes i restes fins a 9.999', 'triant entre 4 opcions o escrivint el resultat amb el teclat', 'Sumes i restes'],
         [['multiplicacio','divisio'], 'Les taules, multiplicar per una xifra i dividir amb residu', 'triant, escrivint el resultat o tocant els nombres d\'una taula', 'Multiplicar i dividir'],
-        [['compara','descomposicio','arrodonir'], 'Comparar nombres fins a 9.999, saber quant val cada xifra i arrodonir', 'triant entre diverses opcions', 'Els nombres'],
+        [['compara','ordenar','sequencia','descomposicio','arrodonir'], 'Nombres fins a 9.999: comparar-los, ordenar-los, seguir sèries, saber quant val cada xifra i arrodonir', 'triant o tocant els nombres en ordre', 'Els nombres'],
         [['fraccions'], 'Comparar fraccions, fraccions equivalents i fracció d\'una quantitat', 'triant entre diverses opcions', 'Fraccions'],
         [['problema','monedes'], 'Problemes de dues operacions i calcular el canvi amb cèntims', 'llegint i triant el resultat', 'Problemes i diners'],
         [['angles','geometria','cossos','perimetre'], 'Angles, rectes, cossos geomètrics, perímetre i quants quadrats ocupa una figura', 'mirant el dibuix i triant', 'Angles i formes'],
-        [['rellotge','mesura'], 'El rellotge fins als 5 minuts, i mesures de longitud, pes, capacitat i temps', 'triant entre 4 opcions', 'Rellotge i mesures'],
+        [['rellotge','mesura'], 'El rellotge fins als 5 minuts, quanta estona passa, i mesures de longitud, pes, capacitat i temps', 'triant entre 4 opcions', 'Rellotge i mesures'],
         [['estadistica','probabilitat'], 'La resposta que més es repeteix (la moda) i què és més fàcil que passi', 'mirant les dades i triant', 'Moda i atzar'],
         [['robot'], 'Repetir instruccions, i amb una condició al nivell més alt', 'movent un robot amb fletxes', 'El robot'],
       ],
@@ -6519,13 +6530,13 @@ button:disabled{cursor:default}
         [['comprensio'], 'Entendre un text i dir si és un conte, una notícia, una recepta...', 'llegint i triant la resposta', 'Llegir textos'],
         [['ortografia','accents'], 'Lletres dobles com rr o ss, ix, ig, tg i tj, i paraules agudes, planes i esdrúixoles', 'triant la paraula ben escrita o com és', 'Ortografia i accents'],
         [['verbs','gramatica'], 'Passat, present i futur, i noms, verbs i adjectius', 'triant entre 3 opcions', 'Verbs i gramàtica'],
-        [['sinonims','antonims','intrus','lectura'], 'Sinònims, contraris, famílies de paraules i definicions', 'triant la paraula que toca', 'Sinònims i contraris'],
-        [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'triant la frase ordenada o la paraula que falta', 'Frases i connectors'],
+        [['sinonims','antonims','intrus','lectura'], 'Sinònims, contraris, famílies de paraules, paraules del mateix tema i definicions', 'triant la paraula o tocant totes les que toquen', 'Sinònims i contraris'],
+        [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'tocant les paraules en ordre o triant la que falta', 'Frases i connectors'],
       ],
       musica: [
         [['pentagrama'], 'Llegir notes al pentagrama, del do al si', 'mirant, i escoltant com sonen', 'El pentagrama'],
         [['figures','silencis','compas'], 'Quant duren les figures i els silencis, i omplir compassos', 'sumant temps, ordenant figures o triant la que falta', 'Figures i compassos'],
-        [['oida','qualitats'], 'Si la melodia puja o baixa i si la música va més forta o més fluixa', 'escoltant i triant', 'Escoltar'],
+        [['oida','qualitats'], 'Si dues melodies són iguals i si la música va més forta o més fluixa', 'escoltant i triant', 'Escoltar'],
         [['instruments','cultura'], 'Famílies d\'instruments, veus i grups, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions', 'Instruments i cobla'],
       ],
     },
@@ -6533,7 +6544,7 @@ button:disabled{cursor:default}
       mates: [
         [['compara','arrodonir','decimals'], 'Nombres grans i decimals: comparar, sumar, restar i arrodonir', 'triant entre diverses opcions', 'Nombres i decimals'],
         [['multiplicacio','divisio','operacions'], 'Multiplicar per una xifra, dividir amb residu i saber què es calcula primer', 'triant entre 4 opcions', 'Multiplicar i dividir'],
-        [['multiples'], 'Múltiples i divisors', 'triant o tocant tots els divisors', 'Múltiples i divisors'],
+        [['multiples'], 'Múltiples i divisors', 'triant o tocant tots els múltiples', 'Múltiples i divisors'],
         [['fraccions','percentatge'], 'Fraccions, percentatges i la relació amb els decimals (1/4 = 0,25 = 25%)', 'triant entre diverses opcions', 'Fraccions i percentatges'],
         [['problema','mesura'], 'Problemes de dues operacions i unitats de temps', 'llegint i triant el resultat', 'Problemes i temps'],
         [['perimetre','coordenades'], 'Àrea del rectangle i del triangle, i situar punts amb coordenades', 'calculant o mirant la quadrícula', 'Àrees i coordenades'],
@@ -6543,9 +6554,9 @@ button:disabled{cursor:default}
       lletres: [
         [['comprensio'], 'Entendre textos més llargs, deduir el que no diuen i reconèixer quina mena de text són', 'llegint i triant la resposta', 'Llegir textos'],
         [['ortografia','accents'], 'La b i la v, la g i la j, els sons de la essa (s, ss, c, ç, z), la l·l i els accents', 'triant o tocant totes les paraules ben escrites', 'Ortografia i accents'],
-        [['gramatica','verbs'], 'Noms, verbs i adjectius, temps verbals, l\'apòstrof (el, la o l\') i pronoms (el, la, els, les)', 'triant la paraula que toca', 'Verbs i pronoms'],
+        [['gramatica','verbs'], 'Noms, verbs i adjectius, conjugar verbs, l\'apòstrof (el, la o l\') i pronoms (el, la, els, les)', 'triant la paraula que toca', 'Verbs i pronoms'],
         [['sinonims','antonims','formacio','lectura','frasesfetes'], 'Sinònims, contraris, definicions, frases fetes i paraules que en formen d\'altres', 'triant el significat o la paraula', 'El significat'],
-        [['frases','connectors'], 'Ordenar frases llargues i lligar idees (per tant, en canvi...)', 'triant la frase ordenada o les paraules que falten', 'Frases i connectors'],
+        [['frases','connectors'], 'Ordenar frases llargues i lligar idees (per tant, en canvi...)', 'tocant les paraules en ordre o triant les que falten', 'Frases i connectors'],
       ],
       musica: [
         [['pentagrama','figures','compas'], 'Llegir notes al pentagrama, sumar temps i omplir compassos', 'mirant el dibuix i triant; alguns compassos, escoltant', 'Pentagrama i compassos'],
@@ -6559,7 +6570,7 @@ button:disabled{cursor:default}
         [['operacions','potencies'], 'Operacions amb parèntesis, quadrats i cubs', 'triant entre 4 opcions', 'Operacions i potències'],
         [['decimals','fraccions','percentatge'], 'Operar amb decimals i fraccions, percentatges i descomptes', 'triant entre 4 opcions', 'Decimals i percentatges'],
         [['problema','proporcio'], 'Problemes de dues operacions, preus proporcionals i escales de mapes', 'llegint i triant el resultat', 'Problemes i proporcions'],
-        [['multiples','temperatura'], 'Múltiples i divisors, i temperatures sota zero', 'triant entre 4 opcions', 'Múltiples i temperatures'],
+        [['multiples','temperatura'], 'Múltiples i divisors, i temperatures sota zero', 'triant entre 4 opcions o tocant tots els divisors', 'Múltiples i temperatures'],
         [['perimetre','volum','geometria','coordenades'], 'Àrees, volum de capses, radi i diàmetre, i coordenades', 'calculant o mirant el dibuix', 'Àrees, volums i punts'],
         [['mitjana','estadistica'], 'Mitjana, moda, mediana i rang', 'mirant les dades i triant', 'Estadística'],
         [['robot'], 'Seguir un programa amb repeticions i condicions', 'seguint el programa d\'un robot', 'El robot'],
@@ -6569,10 +6580,10 @@ button:disabled{cursor:default}
         [['ortografia','accents'], 'La h, la dièresi, els accents, i la g i la j', 'triant o tocant totes les paraules ben escrites', 'Ortografia i accents'],
         [['gramatica','verbs'], 'Noms, verbs i adjectius, conjugar verbs i pronoms (en, hi, ho)', 'triant la paraula que toca', 'Verbs i pronoms'],
         [['sinonims','antonims','formacio','frasesfetes'], 'Sinònims, contraris, frases fetes i paraules amb dos significats', 'triant el significat o la paraula', 'El significat'],
-        [['frases','connectors','registre'], 'Ordenar frases llargues, lligar idees, i llenguatge formal o informal', 'triant entre diverses opcions', 'Frases i registre'],
+        [['frases','connectors','registre'], 'Ordenar frases llargues, lligar idees, i llenguatge formal o informal', 'tocant les paraules en ordre o triant', 'Frases i registre'],
       ],
       musica: [
-        [['pentagrama','figures','compas'], 'Llegir notes al pentagrama, sumar temps i omplir compassos', 'mirant el dibuix i triant; algunes notes, escoltant', 'Pentagrama i compassos'],
+        [['pentagrama','figures','compas'], 'Llegir notes al pentagrama, sumar temps i omplir compassos', 'mirant el dibuix i triant; algunes notes i els compassos, escoltant', 'Pentagrama i compassos'],
         [['oida','qualitats'], 'La distància entre dues notes, acords majors i menors, quin so és més agut i si una escala desafina', 'escoltant i triant', 'Escoltar'],
         [['tempo','forma'], 'Paraules de la música (adagio, allegro, piano, forte) i les parts d\'una cançó', 'amb preguntes de 4 opcions', 'Tempo i forma'],
         [['compositors','cultura'], 'Compositors i compositores, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions', 'Compositors i cobla'],

@@ -71,7 +71,7 @@ Tot i el nom «per cursos», a la pràctica agrupen 1r-2n, 3r-4t i 5è-6è (a).
 | Curs | Àrea | Què demana el currículum | Ja hi era | Nou |
 |---|---|---|---|---|
 | I3 | Números | Quantitat, comptar, classificar, comparar, nocions d'espai i de temps | Comptar, grups, formes, patrons, posicions | `genTempsInfantilF` (dia i nit, què va primer) |
-| I3 | Lletres | Comprensió oral, sons de la llengua, aproximació a la lletra escrita | Vocals, síl·labes, primera i última lletra | `genEscoltaTocaF` (vocabulari) |
+| I3 | Lletres | Comprensió oral, sons de la llengua, aproximació a la lletra escrita | Vocals, síl·labes, primera lletra | `genEscoltaTocaF` (vocabulari) |
 | I3 | Música | Possibilitats sonores, escolta, so i silenci (c per al silenci) | Qualitats del so, comptar notes, cançons | `genSilenciOidaF` |
 | I4 | Números | Ordre, mesura, seqüència temporal | Sumes i restes visuals, daus, abans i després | `genOrdinalF`, `genBalancaF`, `genOrdenaHistoriaF` |
 | I4 | Lletres | Comprensió oral, rimes, síl·labes | Consonants, rimes, formar paraules | `genEscoltaTocaF`, `genEndevinallaF` |
@@ -158,6 +158,32 @@ Tot i el nom «per cursos», a la pràctica agrupen 1r-2n, 3r-4t i 5è-6è (a).
 - Les **fraccions** a 3r són correctes: fraccions pròpies amb denominador fins a 12.
 - El **canvi amb cèntims**, la **moda**, els **bucles** i les **rectes paral·leles i
   perpendiculars** són de 3r-4t.
+
+## Progressió dins de cada cicle (r)
+
+El decret i les orientacions van **per cicles**: no diuen què és de 1r i què és de 2n. L'ordre
+de dins és criteri nostre, i des de l'1-1-2027 segueix una regla: al mateix nivell adaptatiu,
+el segon curs del cicle no pot ser més fàcil que el primer, ni en nombres ni en la manera de
+respondre. Que el nivell 3 d'un curs s'encavalqui amb el nivell 1 del següent és normal.
+Ho comprova `test/generadors.test.js`. El que es va trobar del revés i com ha quedat:
+
+| Cicle | Què passava | Ara |
+|---|---|---|
+| Inicial, números | 1r ordenava 4 nombres tocant-los i feia abans i després fins a 199; 2n només triava | 2n també: 5 nombres, i abans i després fins a 199 |
+| Inicial, lletres | 1r formava paraules de fins a 6 lletres; 2n només hi posava la vocal | 2n en forma de fins a 7 lletres |
+| Inicial, música | 1r ordenava tres sons; 2n només deia quin era el més agut | 2n també els ordena |
+| Mitjà, números | Ordenar fins a 9.999, sèries, quanta estona passa i escriure sumes i restes eren només a 3r; al nivell 3, 3r calculava perímetres i 4t comptava quadrats | També a 4t, amb nombres o estones més grans; el perímetre surt als tres nivells de 4t |
+| Mitjà, lletres | 3r ordenava frases llargues paraula per paraula; 4t triava la bona | De 4t a 6è es fa tocant |
+| Superior, números | Tocar tots els divisors era només a 5è | 5è toca múltiples; 6è, divisors |
+| Superior, música | Reconèixer el compàs d'oïda era a 5è; 6è només llegia el número de dalt | 6è també el reconeix d'oïda |
+| Salts | I3 demanava l'última lletra, també consonants, i I4 no; 1r no tocava les paraules per síl·labes com I5; 3r i 4t triaven l'intrús quan 2n ja tocava tot el grup; 3r i 4t deien si una melodia puja o baixa, com a I4; 5è comparava fraccions al nivell 3, com 4t al nivell 1, i no conjugava verbs | Corregit |
+
+**Iguals als dos cursos**, perquè fan servir el mateix banc o el mateix so i graduar-los vol
+contingut nou: gènere, plural i rimes (1r-2n); sinònims, contraris, famílies de paraules, noms i
+verbs, comprensió i connectors (3r-4t i 5è-6è); frases fetes, accents i formació de paraules
+(5è-6è); instruments, cançons, ritmes i fort o fluix (1r-2n); cobla, veus, silencis i compassos
+(3r-4t); intervals, escala, textura, compositors i formes (5è-6è); coordenades i problemes de
+dues operacions (5è-6è).
 
 ## Què queda fora
 
