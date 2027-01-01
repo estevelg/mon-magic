@@ -20,7 +20,7 @@
   /* àrees: profund (text blanc a sobre), viu (taques), clar (fons), fosc (text sobre clar) */
   --cala:#0B6680; --cala-viu:#3BA9C4; --cala-clar:#BFE3E8; --cala-fosc:#084A5E;
   --fageda:#F0B02B; --fageda-viu:#F0B02B; --fageda-clar:#FBE3A6; --fageda-fosc:#7A4106;
-  --eco:#A92850; --eco-viu:#E27B98; --eco-clar:#F5CCD6; --eco-fosc:#7A1636;
+  --cim:#A92850; --cim-viu:#E27B98; --cim-clar:#F5CCD6; --cim-fosc:#7A1636;
   --be:#1E6B43; --be-clar:#CFEBD3; --avis:#FBE3A6;
   /* tipografia */
   --f-titol:'Mochiy Pop One','Mon Text',system-ui,sans-serif;
@@ -37,7 +37,7 @@
 }
 [data-area=cala]{--a:var(--cala);--a-viu:var(--cala-viu);--a-clar:var(--cala-clar);--a-fosc:var(--cala-fosc);--forma:30px 38px 28px 40px/36px 28px 40px 30px;--forma-p:18px 24px 17px 25px/22px 17px 25px 18px}
 [data-area=fageda]{--a:var(--fageda-fosc);--a-viu:var(--fageda-viu);--a-clar:var(--fageda-clar);--a-fosc:var(--fageda-fosc);--forma:6px 34px 6px 34px;--forma-p:4px 20px 4px 20px}
-[data-area=eco]{--a:var(--eco);--a-viu:var(--eco-viu);--a-clar:var(--eco-clar);--a-fosc:var(--eco-fosc);--forma:40px;--forma-p:28px}
+[data-area=cim]{--a:var(--cim);--a-viu:var(--cim-viu);--a-clar:var(--cim-clar);--a-fosc:var(--cim-fosc);--forma:40px;--forma-p:28px}
 /* -- com s'adapta a cada etapa -- */
 [data-mon=paisatge]{--toc:76px;--t-pregunta:clamp(1.625rem,6vw,2.375rem);--t-opcio:2rem}
 [data-mon=atles]{--f-titol:'Mon Text',system-ui,sans-serif;--forma:3px;--forma-p:3px;--t-opcio:1.1875rem;--t-pregunta:clamp(1.25rem,3.6vw,1.625rem);--t-xl:clamp(1.75rem,5vw,2.5rem)}
@@ -232,8 +232,6 @@ button:disabled{cursor:default}
 .colla .nen{width:100%}
 @media(min-width:700px){.colla li{width:calc(25% - 24px)}}
 .nen small{line-height:1.3}
-.treu{position:absolute;right:0;top:0;width:48px;height:48px;border:0;background:none;display:grid;place-items:center;color:var(--tinta-2)}
-.treu .ico{width:30px;height:30px;padding:6px;background:var(--paper-2);border-radius:50%}
 .peu-nota{font-size:var(--t-xs);color:var(--tinta-2);margin-top:6px}
 .profile-form{max-width:560px;margin:18px auto 0;text-align:left;background:var(--paper-f);border-radius:20px;padding:20px}
 .pf-label{font-weight:700;margin:18px 0 8px}.pf-label:first-child{margin-top:0}
@@ -420,35 +418,96 @@ button:disabled{cursor:default}
    border-bottom:100px solid var(--verd);
  }
 
-/* ============ PROGRÉS I ZONA DE PARES ============ */
 .full h2{font-size:1.375rem}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
-.stat-card{background:var(--paper-2);border-radius:14px;padding:12px}
-.stat-value{font-size:1.75rem;font-weight:700;line-height:1.2}
-.stat-label{font-size:var(--t-xs);color:var(--tinta-2)}
+/* ============ EL PAISATGE ES BELLUGA, POC I A POC A POC ============ */
+.bressa,.penja,.oneja,.passa,.cau{transform-box:fill-box}
+.bressa{transform-origin:50% 90%;animation:bressa 7s ease-in-out infinite alternate}
+.penja{transform-origin:50% 0;animation:bressa 5s ease-in-out infinite alternate}
+.oneja{transform-origin:0 50%;animation:oneja 4s ease-in-out infinite alternate}
+.passa{animation:passa 45s ease-in-out infinite alternate}
+.cau{opacity:0;animation:cau 18s linear infinite}
+.sona{opacity:.9;animation:sona 5s ease-in-out infinite alternate}
+@keyframes bressa{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes oneja{from{transform:skewY(-3deg)}to{transform:skewY(4deg) scaleX(.95)}}
+@keyframes passa{from{transform:translateX(-50px)}to{transform:translateX(70px)}}
+@keyframes sona{from{opacity:.9}to{opacity:.35}}
+@keyframes cau{0%{opacity:0;transform:none}4%{opacity:1}30%{transform:translate(26px,75px) rotate(70deg)}55%{opacity:1;transform:translate(-8px,150px) rotate(20deg)}62%,100%{opacity:0;transform:translate(4px,172px) rotate(50deg)}}
+/* mentre es pensa la resposta, res que distregui: només un bressol més lent */
+.partida .bressa,.partida .penja{animation-duration:12s}
+.partida .oneja,.partida .passa,.partida .cau,.partida .sona{animation:none}
+
+/* ============ QUADERN, TORNEM-HI I TRIA UN TEMA ============ */
+.eines{display:grid;grid-template-columns:repeat(3,1fr);background:var(--tinta);position:relative;z-index:8}
+.eines button{border:0;background:none;color:#fff;min-height:68px;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:var(--t-s);font-weight:700;line-height:1.2;position:relative}
+.eines button+button{border-left:1px solid #45606A}
+.eines :focus-visible{outline-color:#FFD45C;outline-offset:-5px;box-shadow:none}
+.eines i{font-style:normal;background:#F0B02B;color:var(--tinta);border-radius:12px;padding:0 9px;font-size:var(--t-xs);line-height:1.6}
+@media(max-width:560px){.eines button{flex-direction:column;gap:3px;font-size:var(--t-xs);text-align:center}.eines i{position:absolute;top:6px;left:calc(50% + 14px)}.mon .bandes li{min-height:132px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.trams{display:grid;gap:30px 34px}
+.tram h2{display:flex;gap:10px;align-items:center;background:var(--a);color:#fff;padding:8px 16px;border-radius:var(--forma-p);margin-bottom:14px}
+.tram h2 .ico{width:28px;height:28px}.tram h2 small{margin-left:auto;font:400 var(--t-xs)/1.3 var(--f-text)}
+.nota{color:var(--tinta-2);margin-bottom:18px;max-width:46em}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 10px}
+.album button{width:100%;height:100%;border:0;background:none;padding:0 2px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:var(--t-xs);line-height:1.35}
+.album .cel{width:104px;height:104px;margin-bottom:6px;display:grid;place-items:center;background:var(--a-clar);border-radius:var(--forma);flex:none}
+.obj{width:70px;height:70px}.album b{display:block;font-size:var(--t-s);line-height:1.25}
+.album .falta .cel{background:none;border:3px dashed var(--linia)}.album .falta .obj{filter:grayscale(1) brightness(.35) contrast(.6);opacity:.28}
+.passos{display:block;width:84px;height:8px;border-radius:4px;background:var(--paper-2);margin:5px auto 2px;overflow:hidden}.passos i{display:block;height:100%;background:var(--a)}
+[data-lletra=pal] .nom-tema{text-transform:uppercase;letter-spacing:.02em}
+.altres{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px}.altres .obj{width:44px;height:44px}
+.full>h2{margin:32px 0 6px}
+.llista{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.llista button,.llista .fila{display:flex;align-items:center;gap:14px;width:100%;height:100%;min-height:64px;text-align:left;border:3px solid var(--a);background:var(--a-clar);color:var(--tinta);border-radius:var(--forma-p);padding:8px 18px;font-weight:700;font-size:var(--t-m);line-height:1.25}
+.llista .ico{color:var(--a);flex:none}
+@media(max-width:560px){.tema .llista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tema .llista button{padding:8px 12px;font-size:var(--t-s)}}
+.buit-m{display:flex;gap:18px;align-items:center;background:var(--paper-2);border-radius:20px;padding:20px;max-width:620px}.buit-m .mascota{width:88px;height:88px;flex:none}
+#repasCos>.boto{margin-top:22px}
+.troballa{display:flex;align-items:center;gap:14px;background:var(--a-clar);border-radius:18px;padding:12px 18px;text-align:left;line-height:1.35}
+.troballa .obj{flex:none;width:64px;height:64px}.troballa:empty{display:none}
+
+/* ============ ZONA DE PARES ============ */
+.pares{--f-titol:'Mon Text',system-ui,sans-serif;background:#fff;--a:var(--tinta)}
+.pares h1,.pares h2,.pares h3{font-weight:700}.pares .rodo,.pares .boto{border-radius:10px}.pares .boto{font-size:var(--t-s);min-height:52px}
+.pares .full h2{margin-bottom:10px}
+.tabs{display:flex;gap:8px;border-bottom:3px solid var(--tinta);overflow-x:auto;padding:6px 6px 0}
+.tabs button{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 16px;border:0;background:var(--paper-2);border-radius:10px 10px 0 0;font-weight:700;flex:none}
+.tabs [aria-selected=true]{background:var(--tinta);color:#fff}.tabs .mascota{width:38px;height:38px}
+@media(max-width:420px){.tabs button{padding:4px 10px;gap:5px;font-size:var(--t-xs)}.tabs .mascota{width:30px;height:30px}}
+.pares section{padding-top:28px}
+.xifres{display:flex;flex-wrap:wrap;gap:12px 36px}.xifres b{display:block;font-size:2rem;line-height:1.15}
+.petit{font-size:var(--t-xs);color:var(--tinta-2);margin-top:8px}
+.consell{background:var(--avis);padding:16px 18px;border-radius:10px;margin-top:16px}.consell .boto{margin-top:12px}
+.graella{display:grid;gap:0 48px}@media(min-width:860px){.graella{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.tem-cap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.tem-cap h2{margin:0!important}
+.pares select{min-height:50px;max-width:100%;border:2px solid var(--tinta);border-radius:10px;background:#fff;color:var(--tinta);padding:0 10px;font-size:1rem}
+.temari{display:grid;gap:22px 36px;margin-top:14px}@media(min-width:900px){.temari{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.temari h3{display:flex;align-items:center;gap:8px;font-size:var(--t-m);color:var(--ar);border-bottom:3px solid var(--ar);padding-bottom:6px}
+.temari [data-de=mates]{--ar:var(--cim)}.temari [data-de=lletres]{--ar:var(--fageda-fosc)}.temari [data-de=musica]{--ar:var(--cala)}
+.temari li{padding:10px 0;border-bottom:1px solid var(--paper-2);line-height:1.35}
+.temari li>b,.temari li>span{display:block}.temari li>span{font-size:var(--t-xs)}.temari .com{color:var(--tinta-2)}
+.temari .estat{display:flex;align-items:center;gap:7px;font-size:var(--t-xs);margin-top:4px}
+.estat i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--tinta-2);flex:none;display:grid;place-items:center}
+.e-n i{border-style:dotted}.e-n{color:var(--tinta-2)}.e-p i{border-color:var(--ar);background:linear-gradient(90deg,var(--ar) 50%,transparent 50%)}
+.e-d{color:var(--be);font-weight:700}.e-d i{background:var(--be);border-color:var(--be);color:#fff}.e-d .ico{width:12px;height:12px;stroke-width:4}
+.columnes{display:flex;gap:10px;height:128px;align-items:end;border-bottom:2px solid var(--tinta);max-width:440px}
+.columnes div{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;font-size:var(--t-xs)}.columnes i{width:min(34px,80%);background:var(--cala);border-radius:4px 4px 0 0}
+.eix{display:flex;gap:10px;max-width:440px;font-size:var(--t-xs);color:var(--tinta-2)}.eix span{flex:1;text-align:center;line-height:1.3;padding-top:4px}
 .type-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:var(--t-xs)}
 .type-bar-label{width:130px;flex-shrink:0;line-height:1.25}
-.type-bar-track{flex:1;height:16px;background:var(--paper-2);border-radius:8px;overflow:hidden}
-.type-bar-fill{height:100%;background:var(--cala);border-radius:8px}
+.type-bar-track{flex:1;height:14px;background:var(--paper-2);border-radius:7px;overflow:hidden}
+.type-bar-fill{height:100%;background:var(--cala);border-radius:7px}
 .type-bar-count{width:58px;flex-shrink:0;color:var(--tinta-2)}
-.evolution-wrap{background:#fff;border-radius:14px;padding:12px}
-.buit-nota{text-align:center;color:var(--tinta-2);padding:12px}
-.full>.accions{margin:24px auto 0}
-.parent-card{background:var(--paper-f);border-radius:18px;padding:18px;margin-bottom:18px}
-.parent-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.parent-head .mascota{width:72px;height:72px;flex:none}
-.parent-name{font:400 var(--t-m)/1.3 var(--f-titol)}
-.parent-sub{font-size:var(--t-xs);color:var(--tinta-2)}
-.parent-curs{min-height:44px;max-width:100%;margin:3px 0;padding:0 10px;border:2px solid var(--tinta);border-radius:10px;background:#fff;color:var(--tinta);font-size:1rem}
-.parent-types{margin:14px 0}
-.parent-details{margin-top:12px;border-radius:14px;background:var(--paper-2);padding:6px 16px 12px;font-size:1rem}
-.parent-details summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:10px 0}
-.parent-area{font-weight:700;margin-top:12px}
-.parent-llista{margin:4px 0 0;padding-left:20px;list-style:disc}.parent-llista li{margin-bottom:6px}
-.parent-llista span{color:var(--tinta-2)}
-.parent-nota{font-size:var(--t-xs);color:var(--tinta-2);margin-top:6px}
-.parent-tip{margin-top:12px;background:var(--avis);border-radius:12px;padding:12px 16px}
+.pares details{margin-top:20px;border-radius:10px;background:var(--paper);padding:4px 16px 12px}
+.pares summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
+.evolucio canvas{display:block;width:100%;height:110px;margin-bottom:14px}
+.camp{padding:12px 0}.camp label{display:block;font-weight:700;margin-bottom:6px}.camp select{width:100%;max-width:320px}
+.pares .accions{max-width:none;flex-direction:row;flex-wrap:wrap}.pares .accions .ico{width:1.3em;height:1.3em}
+.boto.perill{background:#fff;color:#8E1F2F;box-shadow:inset 0 0 0 2.5px #8E1F2F}
+.buit-nota{color:var(--tinta-2);padding:20px 0}
+#avis{pointer-events:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:14px 22px;border-radius:12px;z-index:90;max-width:min(92vw,460px);width:max-content;text-align:center}#avis:empty{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+@media print{.no-imp,.tabs,.capf .rodo,#avis{display:none!important}body,.pares{background:#fff}.graella{display:block}.temari{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.temari li,section>h2,.columnes{break-inside:avoid}.type-bar-fill,.columnes i,.estat i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body data-mon="mapa" data-lletra="impremta">
@@ -485,29 +544,32 @@ button:disabled{cursor:default}
       <button class="qui" id="switchBtn" title="Desar i canviar de jugadora"></button>
       <div class="dreta">
         <span class="estrelles"><span id="estrellaIco"></span><span id="starCount">0</span></span>
-        <button class="rodo" id="dashboardBtn" title="Estadístiques" aria-label="Estadístiques"></button>
         <button class="rodo" data-so title="Activar o silenciar els sons"></button>
       </div>
     </div>
     <h1 id="areaTitol">A què vols jugar?</h1>
     <ul class="bandes" id="bandes"></ul>
+    <div class="eines"><button id="repasBtn"></button><button id="temaBtn"></button><button id="quadernBtn"></button></div>
   </main>
 
-  <main class="pantalla" id="dashboardPanel" style="display:none;">
+  <main class="pantalla quadern" id="quadernPanel" style="display:none;">
     <div class="full">
-      <div class="capf"><button class="rodo" id="dashboardClose" aria-label="Torna enrere"></button><h1>El teu progrés</h1><span id="dashMascota" style="margin-left:auto"></span></div>
-      <div class="stat-grid">
-        <div class="stat-card"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Preguntes</div></div>
-        <div class="stat-card"><div class="stat-value" id="statAccuracy">0%</div><div class="stat-label">Encerts</div></div>
-        <div class="stat-card"><div class="stat-value" id="statAvgTime">0s</div><div class="stat-label">Temps mitjà</div></div>
-        <div class="stat-card"><div class="stat-value" id="statBestLevel">1</div><div class="stat-label">Nivell més alt</div></div>
-      </div>
-      <div id="typeBars"></div>
-      <div class="evolution-wrap">
-        <div class="stat-label" style="text-align:center;margin-bottom:6px;">Evolució del nivell per pregunta</div>
-        <canvas id="evolutionChart" width="560" height="110" style="width:100%;height:110px;"></canvas>
-      </div>
-      <div class="accions"><button class="boto clar" id="dashboardReset">Reiniciar el progrés</button></div>
+      <div class="capf"><button class="rodo" data-al-mapa aria-label="Torna enrere"></button><h1 id="quadernTitol">El meu quadern</h1><span id="quadernMascota" style="margin-left:auto"></span></div>
+      <div id="quadernCos"></div>
+    </div>
+  </main>
+
+  <main class="pantalla tema" id="temaPanel" style="display:none;">
+    <div class="full">
+      <div class="capf"><button class="rodo" data-al-mapa aria-label="Torna enrere"></button><h1>Tria un tema</h1></div>
+      <div class="trams" id="temaCos"></div>
+    </div>
+  </main>
+
+  <main class="pantalla" id="repasPanel" style="display:none;">
+    <div class="full">
+      <div class="capf"><button class="rodo" data-al-mapa aria-label="Torna enrere"></button><h1>Tornem-hi</h1><span id="repasMascota" style="margin-left:auto"></span></div>
+      <div id="repasCos"></div>
     </div>
   </main>
 
@@ -531,8 +593,9 @@ button:disabled{cursor:default}
     <div class="tira" id="fiTira"></div>
     <div class="cami" id="fiCastell" role="img" aria-label="Castell a dalt"></div>
     <div class="fi-c">
-      <h1>Castell a dalt!</h1>
+      <h1 id="fiTitol">Castell a dalt!</h1>
       <p class="recompte"><span id="blockEndScore"></span><br><span id="blockEndMsg"></span></p>
+      <div class="troballa" id="fiTroballa"></div>
       <div class="accions">
         <button class="boto" id="blockAgain">Una altra ronda!</button>
         <button class="boto clar" id="blockSwitchArea">Canviar de joc</button>
@@ -540,6 +603,7 @@ button:disabled{cursor:default}
       </div>
     </div>
   </main>
+  <div id="avis" role="status"></div>
 </div>
 
 <script>
@@ -559,7 +623,13 @@ button:disabled{cursor:default}
     current: null,
     blockAnswered: 0,  // preguntes respostes dins del bloc actual
     blockCorrect: 0,   // encerts dins del bloc actual
-    area: 'mates'      // 'mates' o 'lletres'
+    area: 'mates',     // 'mates', 'lletres' o 'musica'
+    mode: 'normal',    // 'normal', 'tema' (un de sol, state.tema) o 'repas' (el que hi ha a state.cua)
+    tema: null,
+    cua: [],
+    total: 10,         // preguntes de la ronda: deu, o menys si el repàs és curt
+    usos: new Map(), vistes: new Set(), // el que ja ha sortit en una ronda de tema o de repàs
+    trobades: []       // les troballes fetes en aquesta ronda
   };
 
   // ---------- PERFILS ----------
@@ -684,8 +754,8 @@ button:disabled{cursor:default}
 
   // ---------- DIBUIXOS: el paisatge, les mascotes i el castell ----------
   // Tot és SVG propi, sense cap fitxer. Ve de docs/disseny/barreja.html.
-  const LLOC = { mates:'cala', lletres:'fageda', musica:'eco' };
-  const NOM_LLOC = { mates:'la cala', lletres:'la fageda', musica:'la vall' };
+  const LLOC = { mates:'cim', lletres:'fageda', musica:'cala' };
+  const NOM_LLOC = { mates:'la muntanya', lletres:'la fageda', musica:'la cala' };
   const MASCOTA_DE = { '🦊':'guineu','🐰':'conill','🐱':'gat','🦄':'unicorn','🐼':'panda','🐥':'pollet','🐬':'dofí','🦋':'papallona' };
   // Com es veu el món: paisatge a infantil, mapa de 1r a 4t i atles a 5è i 6è
   function monActiu(){
@@ -746,37 +816,46 @@ button:disabled{cursor:default}
     };
     const mascota=(id,cara='normal',cls='')=>`<svg class="mascota ${cls}" viewBox="0 0 100 100" aria-hidden="true">${MASCOTES[id].f(cara)}</svg>`;
 
-    /* --- Objectes dels exercicis i de les troballes (60x60) --- */
+    /* --- Les troballes del quadern (60x60) --- */
     const OBJ={
       petxina:P('M30 8C8 8 4 34 12 44L24 52H36L48 44C56 34 52 8 30 8Z','#F2A488')+T('M30 12V50M20 13L25 50M40 13L35 50M11 26L21 49M49 26L39 49','#B5502F',2.600)+P('M22 50H38L36 57H24Z','#B5502F'),
-      barca:P('M29 6V38H8Z','#FBFAF4',`stroke="${INK}" stroke-width="2.200" stroke-linejoin="round"`)+P('M33 12V38H50Z','#F0B02B',`stroke="${INK}" stroke-width="2.200" stroke-linejoin="round"`)+P('M4 42H56L48 54H13Z','#D9561F')+T('M31 4V42',INK,3),
       peix:P('M44 30L58 16V44Z','#0B6680')+P('M4 30C12 12 36 10 48 30 36 50 12 48 4 30Z','#1C8FAE')+T('M26 17Q34 30 26 43','#BFE3E8',3)+C(15,27,3.200,'#fff')+C(15,27,1.800,INK),
-      estel:P('M30 3L38 21 57 23 43 37 47 56 30 46 13 56 17 37 3 23 22 21Z','#F0803C','stroke="#F0803C" stroke-width="5" stroke-linejoin="round"')+C(30,18,2,'#8C3A10')+C(30,30,2.400,'#8C3A10')+C(18,27,2,'#8C3A10')+C(42,27,2,'#8C3A10')+C(23,42,2,'#8C3A10')+C(37,42,2,'#8C3A10'),
       fulla:P('M30 3C52 14 54 38 30 54 6 38 8 14 30 3Z','#E09A12')+T('M30 12V58M30 24L42 17M30 24L18 17M30 35L44 28M30 35L16 28','#7A4106',2.600),
       gla:P('M14 24H46C48 44 38 54 30 58 22 54 12 44 14 24Z','#C98A3A')+P('M8 26C8 12 52 12 52 26Q30 32 8 26Z','#6B4420')+T('M30 14V5','#6B4420',4)+T('M20 34Q20 44 26 49','#E9BE80',3),
       bolet:P('M22 30H38L42 54Q30 60 18 54Z','#F3E8D2')+P('M4 34C4 2 56 2 56 34Q30 42 4 34Z','#B8401C')+C(20,20,4.500,'#F7E3C8')+C(36,14,3.500,'#F7E3C8')+C(42,26,4,'#F7E3C8'),
       faig:P('M26 34H34L37 57H23Z','#9AA39B')+C(18,26,14,'#B5611A')+C(42,26,14,'#DB8A1C')+C(30,17,15,'#F0B02B'),
-      campana:P('M30 6C16 6 15 22 14 32 13 40 8 42 8 48H52C52 42 47 40 46 32 45 22 44 6 30 6Z','#E0A526')+C(30,52,5.500,'#7A4106')+T('M13 41H47','#7A4106',3)+T('M30 6V2','#7A4106',5),
-      tambor:P('M6 20V44C6 56 54 56 54 44V20Z','#A92850')+`<ellipse cx="30" cy="20" rx="24" ry="9" fill="#FBF3E2" stroke="${INK}" stroke-width="2.200"/>`+T('M8 30L19 48M19 28L30 52M30 29L41 50M41 28L52 46','#F5CCD6',2.600)+T('M36 18L54 4M28 18L12 3','#7A4106',3.600),
-      flauta:`<g transform="rotate(-35 30 30)">${P('M2 25H52Q58 25 58 30T52 35H2Z','#C98A3A')}${P('M42 24H46V36H42ZM8 24H12V36H8Z','#6B4420')}${[18,24,30,36].map(x=>C(x,30,2,INK)).join('')}</g>`,
-      guitarra:`<g transform="rotate(38 30 30)">${P('M27 2H33V30H27Z','#6B4420')}${P('M24 0H36V7H24Z',INK)}${P('M30 24C42 24 42 34 39 38 46 46 42 58 30 58S14 46 21 38C18 34 18 24 30 24Z','#DB8A1C')}${C(30,39,5,INK)}${T('M25 50H35',INK,3)}</g>`
+      esquella:P('M30 6C16 6 15 22 14 32 13 40 8 42 8 48H52C52 42 47 40 46 32 45 22 44 6 30 6Z','#E0A526')+C(30,52,5.500,'#7A4106')+T('M13 41H47','#7A4106',3)+T('M30 6V2','#7A4106',5),
+      cranc:T('M14 40L4 46M16 46L8 54M46 40L56 46M44 46L52 54','#9C3A10',3.6)+T('M15 28Q4 26 8 14M45 28Q56 26 52 14','#D9561F',4)+P('M8 16C0 10 4 2 12 4L9 10 16 9C17 15 13 18 8 16ZM52 16C60 10 56 2 48 4L51 10 44 9C43 15 47 18 52 16Z','#D9561F')+P('M10 36C10 22 20 20 30 20S50 22 50 36 40 52 30 52 10 50 10 36Z','#E4672E')+T('M24 21V13M36 21V13','#9C3A10',2.6)+C(24,12,4,'#fff')+C(36,12,4,'#fff')+C(24,12,2,INK)+C(36,12,2,INK)+T('M23 38q7 6 14 0',INK,2.6),
+      balena:T('M22 12Q20 4 12 5M22 12Q24 4 32 5M22 13V9','#3BA9C4',3.2)+P('M3 36C3 20 16 16 27 17 40 18 44 32 50 30 49 26 46 22 44 16 50 17 53 19 54 22 55 19 57 16 60 15 60 26 57 31 55 34 55 48 40 54 26 54S3 50 3 36Z','#2C7FA3')+P('M4 41Q22 48 40 42 34 54 24 54 8 53 4 41Z','#E6F3F4')+C(15,33,2.6,INK)+T('M6 41Q12 44 17 41',INK,2.2),
+      cargol:P('M4 52C4 46 10 46 16 46H44C48 44 47 32 48 26 49 20 58 21 58 28 58 44 54 56 42 56H8Q4 56 4 52Z','#E9BE80')+T('M51 22L48 13M55 22L58 13','#C98A3A',2.8)+C(53,29,1.9,INK)+C(25,31,19,'#B5611A')+T('M25 31q4-5 7 0t-6 8-13-7 13-15 16 12','#F7DDB5',3.2),
+      bandera:P('M2 57L22 28 30 38 36 31 58 57Z','#A92850')+P('M22 28L30 38 26 43 21 38 15 42 14 40Z','#FBFAF4')+T('M30 38V4',INK,3.4)+P('M31 4H56L49 12 56 21H31Z','#F0B02B')+T('M38 9l4-2v11','#7A1636',3),
+      motxilla:T('M21 10Q21 2 30 2T39 10','#7A4106',4)+P('M6 32H14V52H10Q6 52 6 46ZM54 32H46V52H50Q54 52 54 46Z','#B8401C')+P('M12 24C12 4 48 4 48 24V52Q48 58 42 58H18Q12 58 12 52Z','#E4672E')+P('M11 20C13 4 47 4 49 20Q49 30 30 30T11 20Z','#B8401C')+P('M19 37H41V50Q41 53 38 53H22Q19 53 19 50Z','#F0B02B')+P('M27 25H33V34H27Z','#FBFAF4')+T('M19 42H41','#7A4106',2.4),
+      bota:P('M14 5H35L36 27C46 31 56 33 56 45V48H9C9 34 15 24 14 5Z','#9B5A25')+P('M7 47H57V52Q57 56 53 56H47V53H40V56H32V53H25V56H11Q7 56 7 52Z',INK)+P('M12 3H37V11H12Z','#F0B02B')+T('M28 18H37M28 25H38M33 31L41 27M41 35L47 29','#FBFAF4',2.8),
+      tenda:P('M30 8L58 52H2Z','#F0B02B')+P('M30 8L44 52H58Z','#D98E12')+P('M30 20L40 52H20Z',INK)+P('M30 20L31 52H20Z','#45606A')+T('M30 9L26 2M30 9L34 2','#7A4106',3)+T('M1 53H59','#5E9C6B',5),
+      bruixola:C(30,32,25,'#E0A526')+C(30,32,19.5,'#FBFAF4')+T('M30 3V7','#E0A526',7)+T('M30 16v3M30 45v3M14 32h3M43 32h3',INK,2.6)+P('M39 19L34 35 26 29Z','#D61F3C')+P('M21 45L26 29 34 35Z','#45606A')+C(30,32,2.6,INK),
+      flor:[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a} 30 26)">${P('M30 26C22 16 25 6 30 1 35 6 38 16 30 26Z','#FBFAF4','stroke="#7F9793" stroke-width="2"')}</g>`).join('')+C(30,26,7.5,'#F0B02B')+C(27.5,24,1.5,'#7A4106')+C(32.5,24,1.5,'#7A4106')+C(30,29,1.5,'#7A4106')+T('M30 46V59M30 56Q20 56 17 49M30 56Q40 56 43 49','#3F7D55',3.4),
+      llanterna:T('M18 14Q18 1 30 1T42 14','#45606A',3.2)+P('M17 12H43L46 20H14Z','#B8401C')+P('M17 20H43V46H17Z','#FFE08A','stroke="#15303A" stroke-width="2.6"')+P('M30 24C38 33 36 42 30 42S22 33 30 24Z','#E4672E')+P('M30 32C34 37 33 42 30 42S26 37 30 32Z','#FFD45C')+P('M13 46H47V56H13Z','#B8401C'),
+      cantimplora:T('M14 20C2 2 58 2 46 20','#7A4106',3.4)+P('M24 5H36V15H24Z',INK)+C(30,36,22,'#2A8C7A')+C(30,36,14,'#4FB3A0')+P('M30 27L40 42H20Z','#FBFAF4')+P('M30 27L33.400 32 30 35 26.600 32Z','#A92850')
     };
-    const NOMS_OBJ={petxina:'petxina',barca:'barca',peix:'peix',estel:'estrella de mar',fulla:'fulla',gla:'gla',bolet:'bolet',faig:'arbre',campana:'campana',tambor:'tambor',flauta:'flauta',guitarra:'guitarra'};
     const obj=(n,c='')=>`<svg class="obj ${c}" viewBox="0 0 60 60" aria-hidden="true">${OBJ[n]}</svg>`;
 
     /* --- El paisatge: tres bandes de 1200x320 que se sobreposen (cim > fageda > cala) --- */
     const pi=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M-3 0H3V12H-3Z',V('tronc2'))}${P('M0-44L16-14H8L19 2H-19L-8-14H-16Z',V('pi'))}</g>`;
-    function bandaEco(){
-      return P('M0 320V176L90 140 190 176 300 104 400 158 500 112 640 170 760 100 880 158 1010 84 1110 146 1200 112V320Z',V('roca-f'))
+    const num=(x,y,n,z=28)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="var(--f-titol)" font-size="${z}" fill="${INK}">${n}</text>`;
+    const cim=(x,y,n)=>T(`M${x} ${y+4}V${y-46}`,INK,4)+`<g class="oneja">${P(`M${x+2} ${y-46}h44l-11 15 11 15h-44z`,V('llum'))+num(x+19,y-22,n,24)}</g>`;
+    const nuvol=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="passa" d="M-50 14a16 16 0 014-31 26 26 0 0148-9 20 20 0 0132 12 14 14 0 016 28z" fill="#fff" opacity=".85"/></g>`;
+    const senyal=(x,y,k,n)=>P(`M${x-k*26} ${y}H${x+k*30}L${x+k*48} ${y+17}L${x+k*30} ${y+34}H${x-k*26}Z`,V('paper-f'),`stroke="${INK}" stroke-width="3" stroke-linejoin="round"`)+num(x+k*4,y+27,n);
+    function bandaCim(){
+      return nuvol(430,40,1)+nuvol(880,26,.8)+nuvol(140,60,1)+P('M0 320V176L90 140 190 176 300 104 400 158 500 112 640 170 760 100 880 158 1010 84 1110 146 1200 112V320Z',V('roca-f'))
       +P('M400 320L470 236 556 74 585 48 614 98 640 146 668 120 716 30 744 14 772 58 852 186 940 250 980 320Z',V('roca'))
       +P('M585 48L614 98 640 146 648 200 612 262 620 320H548L580 226 566 150 596 110ZM744 14L772 58 852 186 940 250 980 320H800L776 232 748 158 764 96Z',V('roca-o'))
       +P('M534 116L556 74 585 48 614 98 600 116 588 94 568 124 554 102ZM690 82L716 30 744 14 772 58 756 86 742 58 724 94 708 70Z',V('neu'))
       +P('M0 320V250Q200 214 420 246T820 250 1200 226V320Z',V('prat'))
       +[[60,250,1],[96,246,.8],[150,244,1.1],[330,246,1],[372,250,.75],[905,250,.8],[940,248,1.05],[1040,246,1],[1090,240,.8],[1150,238,1.1]].map(a=>pi(...a)).join('')
-      /* ermita romànica amb el campanar: d'aquí surt l'eco */
-      +T('M784 112a34 34 0 010 48M800 98a54 54 0 010 76M816 84a74 74 0 010 104M716 112a34 34 0 000 48M700 98a54 54 0 000 76',V('neu'),5,'opacity=".9"')
-      +P('M732 118H768V258H732Z',V('pedra'))+P('M726 120L750 92 774 120Z',V('teula'))+P('M768 204H846V258H768Z',V('pedra-o'))+P('M762 206L778 180H836L854 206Z',V('teula'))
-      +P('M738 150V138a5 5 0 0110 0V150ZM752 150V138a5 5 0 0110 0V150ZM738 182V172a5 5 0 0110 0V182ZM752 182V172a5 5 0 0110 0V182ZM800 258V238a9 9 0 0118 0V258Z',INK);
+      /* banderes als cims i un pal amb senyals: la muntanya va plena de números */
+      +cim(585,48,5)+cim(1010,84,2)
+      +P('M768 204H846V258H768Z',V('pedra-o'))+P('M762 206L778 180H836L854 206Z',V('teula'))+P('M800 258V238a9 9 0 0118 0V258Z',INK)+P('M778 214h12v14h-12zM826 214h12v14h-12z',INK)
+      +P('M731 104H741V258H731Z',V('tronc2'))+senyal(736,112,1,12)+senyal(736,152,-1,7)+senyal(736,192,1,3);
     }
     function bandaFageda(){
       let s=P('M0 320V120H1200V320Z',V('bosc'));
@@ -784,19 +863,25 @@ button:disabled{cursor:default}
       const fila=(y,r,n,c,d)=>{let t='';for(let i=0;i<n;i++)t+=C(i*(1240/n)+d,y+((i*37)%5)*6-12,r+((i*13)%4)*6,c);return t;};
       s+=fila(66,46,13,V('fulla3'),0)+fila(92,42,15,V('fulla2'),30)+fila(122,34,17,V('fulla1'),8);
       s+=P('M0 320V284Q150 262 330 280T690 276 1200 282V320Z',V('fullaraca'));
-      const ll=(x,y,c,a)=>`<g transform="translate(${x} ${y}) rotate(${a})">${P('M0-30C22-18 24 8 0 26-24 8-22-18 0-30Z',V('paper-f'))}<text y="9" text-anchor="middle" font-family="var(--f-titol)" font-size="${c.length>1?17:28}" fill="${V('fulla-t')}">${c}</text></g>`;
+      const ll=(x,y,c,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><g class="penja" style="animation-delay:-${x%5}s">${P('M0-30C22-18 24 8 0 26-24 8-22-18 0-30Z',V('paper-f'))}<text y="9" text-anchor="middle" font-family="var(--f-titol)" font-size="${c.length>1?17:28}" fill="${V('fulla-t')}">${c}</text></g></g>`;
       s+=ll(150,104,'m',-14)+ll(350,76,'ç',10)+ll(560,92,'a',-12)+ll(668,70,'g',14)+ll(782,108,'l·l',-6)+ll(1010,86,'e',12);
+      s+=[[470,'fulla1',0],[890,'fulla2',-9]].map(([x,c,d])=>`<g transform="translate(${x} 120)"><g class="cau" style="animation-delay:${d}s">${P('M0-13C10-8 10 4 0 12-10 4-10-8 0-13Z',V(c))}</g></g>`).join('');
       return s;
     }
+    /* les veles porten figures musicals */
+    const cap=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="6.500" ry="4.800" fill="${INK}" transform="rotate(-20 ${x} ${y})"/>`;
+    const NOTES={ negra:cap(-19,-17)+T('M-13-19V-42',INK,3), corxera:cap(-20,-17)+T('M-14-19V-44q1 8 8 11',INK,3), corxeres:cap(-31,-15)+cap(-14,-17)+T('M-25-17V-34M-8-19V-38',INK,2.800)+T('M-25-33L-8-38',INK,5) };
     function bandaCala(){
-      const vela=(x,y,s,n,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M-3-78V-8H-46Z',V('paper-f'))}${P('M3-66V-8H34Z',c)}${P('M-44-2H44L30 18H-32Z',V('teula'))}${T('M0-82V0',INK,4)}<text x="-17" y="-18" text-anchor="middle" font-family="var(--f-titol)" font-size="26" fill="${INK}">${n}</text></g>`;
+      const vela=(x,y,s,n,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="bressa" style="animation-delay:-${x%7}s">${P('M-3-78V-8H-46Z',V('paper-f'))}${P('M3-66V-8H34Z',c)}${P('M-44-2H44L30 18H-32Z',V('teula'))}${T('M0-82V0',INK,4)}${NOTES[n]}</g></g>`;
       const boia=(x,y)=>P(`M${x-9} ${y}q9-26 18 0Z`,V('boia'))+T(`M${x} ${y-18}v-9`,INK,3);
       const ones=(y,c,o)=>{let d=`M-40 ${y}`;for(let i=0;i<22;i++)d+=`q15 ${o} 30 0t30 0`;return P(d+`V320H-40Z`,c);};
       return P('M0 320V70Q160 40 330 62T700 54 960 30 1200 20V320Z',V('sorra'))
       +ones(104,V('mar1'),-10)
       +P('M770 150C780 96 800 74 850 66 960 50 1100 60 1200 50V176Q1000 166 900 170T770 150Z',V('penya'))+P('M850 66C960 50 1100 60 1200 50V78Q1040 84 930 82T850 66Z',V('prat'))
       +P('M826 72L834-18H862L870 72Z',V('paper-f'))+P('M830.500 30H865.500L868 52H828.500ZM833.800-10H862.200L864 10H832Z',V('boia'))+P('M836-38H860V-18H836Z',V('llum'))+P('M830-38L848-54 866-38Z',INK)+P('M828-20H868V-14H828Z',INK)
-      +ones(168,V('mar2'),9)+vela(716,204,.95,7,V('fulla1'))+vela(560,166,.55,3,V('boia'))+vela(1080,214,.9,12,V('llum'))+vela(150,196,.9,5,V('llum'))
+      /* el far no fa llum: fa música */
+      +T('M882-52a34 34 0 010 48M898-66a54 54 0 010 76M814-52a34 34 0 000 48',V('neu'),5,'class="sona"')
+      +ones(168,V('mar2'),9)+vela(716,204,.95,'corxeres',V('fulla1'))+vela(560,166,.55,'negra',V('boia'))+vela(1080,214,.9,'corxera',V('llum'))+vela(150,196,.9,'negra',V('llum'))
       +ones(226,V('mar3'),-9)+boia(560,246)+boia(740,262)+boia(900,244)+boia(300,252)
       +T('M480 212h34M700 236h40M930 206h46M260 210h38M560 282h44M850 290h36M1030 282h40',V('escuma'),4);
     }
@@ -810,16 +895,16 @@ button:disabled{cursor:default}
     const txt=(x,y,t,c,z=15,e='')=>`<text x="${x}" y="${y}" font-family="var(--f-text)" font-size="${z}" fill="${c}" ${e}>${t}</text>`;
     function quadrícula(c){let d='';for(let x=0;x<=1200;x+=120)d+=`M${x} 0V320`;d+='M0 160H1200';return T(d,c,1,'opacity=".28" stroke-dasharray="1 5"');}
     const ATLES={
-      eco:()=>P('M0 0H1200V320H0Z',V('eco-clar'))+P(corba(700,170,120,1.2),'#EDB2C1')+P(corba(700,165,60,1.2),'#E493A9')+quadrícula(V('eco'))+corbes(700,165,22,20,1.2,V('eco'))
-        +P('M640 128l12-20 12 20Z',V('eco-fosc'))+P('M752 176l12-20 12 20Z',V('eco-fosc'))+txt(672,124,'2.506 m',V('eco-fosc'),16,'font-weight="700"')+txt(784,172,'2.445 m',V('eco-fosc'),16,'font-weight="700"'),
+      cim:()=>P('M0 0H1200V320H0Z',V('cim-clar'))+P(corba(700,170,120,1.2),'#EDB2C1')+P(corba(700,165,60,1.2),'#E493A9')+quadrícula(V('cim'))+corbes(700,165,22,20,1.2,V('cim'))
+        +P('M640 128l12-20 12 20Z',V('cim-fosc'))+P('M752 176l12-20 12 20Z',V('cim-fosc'))+txt(672,124,'2.506 m',V('cim-fosc'),16,'font-weight="700"')+txt(784,172,'2.445 m',V('cim-fosc'),16,'font-weight="700"'),
       fageda:()=>{let a='';for(let i=0;i<46;i++){const x=(i*173)%1180+10,y=40+(i*97)%260;a+=C(x,y,6,V('fageda'),`stroke="${V('fageda-fosc')}" stroke-width="1.500"`)+T(`M${x} ${y+6}v7`,V('fageda-fosc'),1.800);}
         return P('M0 0H1200V320H0Z',V('fageda-clar'))+P(corba(780,190,90,3.3),'#F7D27C')+quadrícula(V('fageda-fosc'))+corbes(780,190,10,26,3.3,V('fageda-fosc'))+corbes(250,110,9,24,5.1,V('fageda-fosc'))+a+txt(776,196,'617 m',V('fageda-fosc'),16,'font-weight="700"');},
       cala:()=>P('M0 0H1200V320H0Z',V('fageda-clar'))+P('M0 320V92Q140 50 300 84T560 120 760 70 900 96 1040 60 1200 84V320Z',V('cala-clar'))+P('M0 320V210Q240 160 470 226T860 190 1200 220V320Z','#9ED2DB')+quadrícula(V('cala'))
         +T('M0 92Q140 50 300 84T560 120 760 70 900 96 1040 60 1200 84',V('cala-fosc'),4)+[22,46,74,106,142,182].map((o,i)=>T(`M0 ${92+o}Q140 ${50+o} 300 ${84+o}T560 ${120+o} 760 ${70+o} 900 ${96+o} 1040 ${60+o} 1200 ${84+o}`,V('cala'),i%3===2?2.400:1.100,'opacity=".75"')).join('')
-        +txt(636,196,'−10 m',V('cala-fosc'),15,'font-style="italic" font-weight="700"')+txt(820,262,'−25 m',V('cala-fosc'),15,'font-style="italic" font-weight="700"')
+        +[[636,196,'p'],[470,262,'mf'],[820,262,'f']].map(([x,y,t])=>txt(x,y,t,V('cala-fosc'),26,'font-style="italic" font-weight="700"')).join('')
         +P('M882 92l7-34h12l7 34Z',V('cala-fosc'))+T('M874 52l-18-8M916 52l18-8M895 44v-16',V('cala-fosc'),3.500)+C(895,52,5,V('fageda'),`stroke="${V('cala-fosc')}" stroke-width="2"`)
     };
-    const PAISATGE={eco:bandaEco,fageda:bandaFageda,cala:bandaCala};
+    const PAISATGE={cim:bandaCim,fageda:bandaFageda,cala:bandaCala};
     /* mon: 'paisatge' (infantil, més a prop) · 'mapa' (primària) · 'atles' (5è-6è) */
     function banda(area,mon,ali='xMidYMid'){
       const vb=mon==='paisatge'&&window.innerWidth<window.innerHeight?'330 0 620 320':'0 0 1200 320';
@@ -829,16 +914,16 @@ button:disabled{cursor:default}
     /* les tres bandes juntes en un sol paisatge (portada i comiat) */
     function panorama(baix){
       const ample=window.innerWidth>window.innerHeight*1.1,[f,c,vb]=ample?baix?[150,282,'0 -200 1200 750']:[132,240,'0 -14 1200 450']:[200,370,baix?'0 0 1200 690':'0 -230 1200 860'];
-      return `<svg class="pano" viewBox="${vb}" preserveAspectRatio="xMidY${ample&&!baix?'Min':'Max'} slice" aria-hidden="true">${bandaEco()}<g transform="translate(0 ${f})">${bandaFageda()}</g><g transform="translate(0 ${c})">${bandaCala()}</g></svg>`;
+      return `<svg class="pano" viewBox="${vb}" preserveAspectRatio="xMidY${ample&&!baix?'Min':'Max'} slice" aria-hidden="true">${bandaCim()}<g transform="translate(0 ${f})">${bandaFageda()}</g><g transform="translate(0 ${c})">${bandaCala()}</g></svg>`;
     }
     /* la franja de dalt de la partida: el mateix dibuix, retallat on passa l'acció */
     function tira(area){
-      const m=mon(),vb={cala:'0 58 1200 220',fageda:'0 30 1200 250',eco:'0 20 1200 250'}[area];
+      const m=mon(),vb={cala:'0 58 1200 220',fageda:'0 30 1200 250',cim:'0 20 1200 250'}[area];
       return banda(area,m,'xMidYMid').replace(/viewBox="[^"]*"/,`viewBox="${m==='atles'?'0 40 1200 220':vb}"`);
     }
 
     /* --- La festa: una colla i un poble per a cada lloc --- */
-    const COLLA={cala:['#E4572E','#FFF3E4'],fageda:['#1F7A4D','#FFF3E4'],eco:['#1D5C8F','#FFF3E4']};
+    const COLLA={cala:['#E4572E','#FFF3E4'],fageda:['#1F7A4D','#FFF3E4'],cim:['#1D5C8F','#FFF3E4']};
     const PELLS=['#F3C09B','#A8683F','#E0A077','#7A4629'],CABELLS=['#3A1C12','#1D1212','#6B3A1E','#2A1712'];
     /* pisos segons quantes preguntes té la ronda: amb deu, 4-3-2-1 */
     const PISOS=[[],[1],[1,1],[2,1],[2,1,1],[2,2,1],[3,2,1],[3,2,1,1],[3,2,2,1],[4,2,2,1],[4,3,2,1]];
@@ -860,16 +945,16 @@ button:disabled{cursor:default}
       for(let i=0;i<n;i++){const t=(i+.5)/n,x=-10+(w+20)*t,y=2+64*t*(1-t);o+=P(`M${x-10} ${y}h20l-10 22z`,c[i%c.length],mon()==='atles'?`stroke="${INK}" stroke-width="1"`:'');}
       return `<svg class="${cls}" viewBox="0 0 ${w} 46" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${o}</svg>`;
     }
-    /* cases blanques a la cala, de pedra a la fageda i de teula a la vall */
+    /* cases blanques a la cala, de pedra a la fageda i de teula a la muntanya */
     function poble(ar){
-      const at=mon()==='atles',K={cala:[['#FFFDF6','#E9F3F2'],'#D9773F',V('cala')],fageda:[['#E6CFA6','#D9B98A'],'#9B4A25',V('fageda-fosc')],eco:[['#F4C6A5','#F7DDB5'],'#A92850','#7A2F45']}[ar],c=at?[['#fff',V(ar+'-clar')],V(ar==='fageda'?'fageda-fosc':ar),V(ar==='fageda'?'fageda-fosc':ar)]:K;
+      const at=mon()==='atles',K={cala:[['#FFFDF6','#E9F3F2'],'#D9773F',V('cala')],fageda:[['#E6CFA6','#D9B98A'],'#9B4A25',V('fageda-fosc')],cim:[['#F4C6A5','#F7DDB5'],'#A92850','#7A2F45']}[ar],c=at?[['#fff',V(ar+'-clar')],V(ar==='fageda'?'fageda-fosc':ar),V(ar==='fageda'?'fageda-fosc':ar)]:K;
       let o='',x=-30,i=0;const hs=[96,132,108,150,0,0,0,138,104,146,98,120];
       for(const h of hs){const w=h?74:62;if(h){const y=300-h;o+=P(`M${x} 300V${y}h${w}V300z`,c[0][i%2],at?`stroke="${INK}" stroke-width="1.500"`:'')+P(`M${x-5} ${y}l${w/2+5}-26 ${w/2+5} 26z`,c[1]);
         for(let r=y+16;r<262;r+=44)for(const d of [.28,.72]){const u=x+w*d;o+=P(`M${u-8} ${r+26}v-18a8 8 0 0116 0v18z`,c[2])+T(`M${u-12} ${r+28}h24`,c[2],3);}}
         x+=w;i++;}
       return `<svg class="poble" viewBox="0 0 780 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`;
     }
-    return { ico, estrella, banda, tira, panorama, poble, garlanda, castellSVG,
+    return { ico, obj, estrella, banda, tira, panorama, poble, garlanda, castellSVG,
       mascota:(avatar, cara, cls)=> mascota(MASCOTA_DE[avatar] || 'guineu', cara, cls) };
   })();
 
@@ -6200,228 +6285,228 @@ button:disabled{cursor:default}
 
   // ---------- QUÈ ES TREBALLA A CADA CURS (zona de pares) ----------
   // Per a cada curs i àrea, unes quantes línies: [tipus de repte que descriu, QUÈ
-  // es pregunta, COM es respon]. Els textos descriuen els generadors i els rangs
+  // es pregunta, COM es respon, nom curt del tema (el quadern i «Tria un tema»)]. Els textos descriuen els generadors i els rangs
   // dels tres mapes de sobre: si s'hi afegeix o s'hi canvia res, cal repassar-los.
   // El test comprova que cada `type` que surt en un curs és a alguna línia.
   const QUE_ES_TREBALLA = {
     i3: {
       mates: [
-        [['comptar','reconeixer','daus'], 'Comptar fins a 5, buscar un número i reconèixer els punts del dau', 'triant la resposta o tocant tots els dibuixos iguals'],
-        [['compara','ordenar','mida','llargada'], 'On n\'hi ha més o menys, gran i petit, llarg i curt', 'triant un dibuix o ordenant grups de menys a més'],
-        [['colors','geometria','posicio'], 'Colors, formes senzilles i posicions (dins i fora, a dalt i a baix)', 'mirant i tocant'],
-        [['igual','diferent','sequencia'], 'Quin és igual, quin és diferent i què ve després en una sèrie de dibuixos', 'mirant i tocant'],
-        [['temps'], 'Què passa primer i què fem de dia o de nit', 'triant entre 2 dibuixos'],
+        [['comptar','reconeixer','daus'], 'Comptar fins a 5, buscar un número i reconèixer els punts del dau', 'triant la resposta o tocant tots els dibuixos iguals', 'Comptar'],
+        [['compara','ordenar','mida','llargada'], 'On n\'hi ha més o menys, gran i petit, llarg i curt', 'triant un dibuix o ordenant grups de menys a més', 'Més, menys i mides'],
+        [['colors','geometria','posicio'], 'Colors, formes senzilles i posicions (dins i fora, a dalt i a baix)', 'mirant i tocant', 'Colors i formes'],
+        [['igual','diferent','sequencia'], 'Quin és igual, quin és diferent i què ve després en una sèrie de dibuixos', 'mirant i tocant', 'Iguals i diferents'],
+        [['temps'], 'Què passa primer i què fem de dia o de nit', 'triant entre 2 dibuixos', 'Abans i després'],
       ],
       lletres: [
-        [['lletres'], 'Les vocals: reconèixer-les, en majúscula i en minúscula, i sentir amb quin so comencen les paraules', 'escoltant la pregunta i tocant la lletra o el dibuix'],
-        [['sillabes'], 'Quantes síl·labes té una paraula', 'picant de mans i triant el número'],
-        [['vocabulari'], 'Entendre paraules de cada dia', 'escoltant la paraula i tocant-ne el dibuix'],
+        [['lletres'], 'Les vocals: reconèixer-les, en majúscula i en minúscula, i sentir amb quin so comencen les paraules', 'escoltant la pregunta i tocant la lletra o el dibuix', 'Les vocals'],
+        [['sillabes'], 'Quantes síl·labes té una paraula', 'picant de mans i triant el número', 'Les síl·labes'],
+        [['vocabulari'], 'Entendre paraules de cada dia', 'escoltant la paraula i tocant-ne el dibuix', 'Paraules'],
       ],
       musica: [
-        [['qualitats'], 'Sons forts i fluixos, llargs i curts, ràpids i lents, aguts i greus', 'escoltant i triant'],
-        [['oida','silencis'], 'Quantes notes han sonat, si són iguals i si la música s\'atura', 'escoltant i triant'],
-        [['cancons'], 'Cançons populars catalanes', 'reconeixent-les per un vers'],
+        [['qualitats'], 'Sons forts i fluixos, llargs i curts, ràpids i lents, aguts i greus', 'escoltant i triant', 'Els sons'],
+        [['oida','silencis'], 'Quantes notes han sonat, si són iguals i si la música s\'atura', 'escoltant i triant', 'Escoltar'],
+        [['cancons'], 'Cançons populars catalanes', 'reconeixent-les per un vers', 'Cançons'],
       ],
     },
     i4: {
       mates: [
-        [['comptar','reconeixer','daus'], 'Comptar fins a 10, buscar un número i reconèixer els punts del dau', 'triant la resposta o tocant tots els dibuixos iguals'],
-        [['suma','resta','problema'], 'Primeres sumes i restes fins a 10, i petits problemes', 'amb dibuixos o daus per comptar'],
-        [['compara','ordenar','mida','llargada','mesura'], 'On n\'hi ha més, gran i petit, llarg i curt, què pesa més', 'triant un dibuix o ordenant grups de menys a més'],
-        [['sequencia','ordinals','temps'], 'Què ve abans i després, qui va primer o últim, i ordenar una història', 'triant o tocant els dibuixos en ordre'],
-        [['geometria','colors','posicio','diferent'], 'Formes, colors, posicions i quin és diferent', 'mirant i tocant'],
+        [['comptar','reconeixer','daus'], 'Comptar fins a 10, buscar un número i reconèixer els punts del dau', 'triant la resposta o tocant tots els dibuixos iguals', 'Comptar'],
+        [['suma','resta','problema'], 'Primeres sumes i restes fins a 10, i petits problemes', 'amb dibuixos o daus per comptar', 'Sumar i restar'],
+        [['compara','ordenar','mida','llargada','mesura'], 'On n\'hi ha més, gran i petit, llarg i curt, què pesa més', 'triant un dibuix o ordenant grups de menys a més', 'Comparar i mesurar'],
+        [['sequencia','ordinals','temps'], 'Què ve abans i després, qui va primer o últim, i ordenar una història', 'triant o tocant els dibuixos en ordre', 'L\'ordre'],
+        [['geometria','colors','posicio','diferent'], 'Formes, colors, posicions i quin és diferent', 'mirant i tocant', 'Formes i colors'],
       ],
       lletres: [
-        [['lletres'], 'Les vocals i les primeres consonants (P, M, L, S, T, N)', 'escoltant la pregunta i tocant la lletra'],
-        [['sillabes','rimes'], 'Comptar síl·labes i trobar paraules que rimen', 'escoltant i triant'],
-        [['lectura'], 'Formar paraules curtes, de 3 o 4 lletres', 'tocant les lletres en ordre'],
-        [['vocabulari'], 'Vocabulari i endevinalles', 'escoltant i tocant el dibuix'],
+        [['lletres'], 'Les vocals i les primeres consonants (P, M, L, S, T, N)', 'escoltant la pregunta i tocant la lletra', 'Les lletres'],
+        [['sillabes','rimes'], 'Comptar síl·labes i trobar paraules que rimen', 'escoltant i triant', 'Síl·labes i rimes'],
+        [['lectura'], 'Formar paraules curtes, de 3 o 4 lletres', 'tocant les lletres en ordre', 'Formar paraules'],
+        [['vocabulari'], 'Vocabulari i endevinalles', 'escoltant i tocant el dibuix', 'Paraules i endevinalles'],
       ],
       musica: [
-        [['qualitats'], 'Sons forts i fluixos, llargs i curts, ràpids i lents, aguts i greus', 'escoltant i triant'],
-        [['oida','silencis'], 'Si la melodia puja o baixa, quantes notes sonen i si hi ha un silenci', 'escoltant i triant'],
-        [['figures'], 'Ritmes senzills amb ta i ti-ti', 'escoltant i triant el ritme que ha sonat'],
-        [['instruments','cancons'], 'Instruments coneguts i cançons populars', 'mirant el dibuix o escoltant un vers'],
+        [['qualitats'], 'Sons forts i fluixos, llargs i curts, ràpids i lents, aguts i greus', 'escoltant i triant', 'Els sons'],
+        [['oida','silencis'], 'Si la melodia puja o baixa, quantes notes sonen i si hi ha un silenci', 'escoltant i triant', 'Escoltar'],
+        [['figures'], 'Ritmes senzills amb ta i ti-ti', 'escoltant i triant el ritme que ha sonat', 'Ritmes'],
+        [['instruments','cancons'], 'Instruments coneguts i cançons populars', 'mirant el dibuix o escoltant un vers', 'Instruments i cançons'],
       ],
     },
     i5: {
       mates: [
-        [['comptar','reconeixer','daus'], 'Comptar fins a 20 i reconèixer números fins a 15', 'triant la resposta o tocant tots els dibuixos iguals'],
-        [['suma','resta','problema'], 'Sumes i restes fins a 10 (amb daus, fins a 12), quants en falten i petits problemes', 'amb dibuixos per comptar'],
-        [['ordenar','sequencia','compara','ordinals'], 'Ordenar nombres fins a 20, el d\'abans i el de després, i primer, segon, tercer...', 'triant o tocant els nombres en ordre'],
-        [['mesura','llargada','temps'], 'Mesurar amb blocs, llarg i curt, i ordenar una història', 'comptant blocs o tocant els dibuixos en ordre'],
-        [['geometria','colors','diferent'], 'Formes, colors i quin és diferent', 'mirant i tocant'],
-        [['robot'], 'Seguir instruccions pas a pas', 'fent avançar un robot amb fletxes'],
+        [['comptar','reconeixer','daus'], 'Comptar fins a 20 i reconèixer números fins a 15', 'triant la resposta o tocant tots els dibuixos iguals', 'Comptar'],
+        [['suma','resta','problema'], 'Sumes i restes fins a 10 (amb daus, fins a 12), quants en falten i petits problemes', 'amb dibuixos per comptar', 'Sumar i restar'],
+        [['ordenar','sequencia','compara','ordinals'], 'Ordenar nombres fins a 20, el d\'abans i el de després, i primer, segon, tercer...', 'triant o tocant els nombres en ordre', 'Ordenar números'],
+        [['mesura','llargada','temps'], 'Mesurar amb blocs, llarg i curt, i ordenar una història', 'comptant blocs o tocant els dibuixos en ordre', 'Mesurar'],
+        [['geometria','colors','diferent'], 'Formes, colors i quin és diferent', 'mirant i tocant', 'Formes i colors'],
+        [['robot'], 'Seguir instruccions pas a pas', 'fent avançar un robot amb fletxes', 'El robot'],
       ],
       lletres: [
-        [['lletres'], 'Tot l\'abecedari, en majúscula i minúscula, i la primera i l\'última lletra de les paraules', 'escoltant i tocant la lletra'],
-        [['sillabes','rimes'], 'Comptar síl·labes i trobar rimes', 'triant o tocant totes les paraules que toquen'],
-        [['lectura'], 'Llegir les primeres paraules, formar-ne i veure quina és més llarga', 'triant o tocant les lletres en ordre'],
-        [['frases'], 'Quantes paraules té una frase', 'llegint i comptant'],
-        [['vocabulari'], 'Endevinalles', 'escoltant i tocant el dibuix'],
+        [['lletres'], 'Tot l\'abecedari, en majúscula i minúscula, i la primera i l\'última lletra de les paraules', 'escoltant i tocant la lletra', 'Les lletres'],
+        [['sillabes','rimes'], 'Comptar síl·labes i trobar rimes', 'triant o tocant totes les paraules que toquen', 'Síl·labes i rimes'],
+        [['lectura'], 'Llegir les primeres paraules, formar-ne i veure quina és més llarga', 'triant o tocant les lletres en ordre', 'Llegir paraules'],
+        [['frases'], 'Quantes paraules té una frase', 'llegint i comptant', 'Les frases'],
+        [['vocabulari'], 'Endevinalles', 'escoltant i tocant el dibuix', 'Endevinalles'],
       ],
       musica: [
-        [['qualitats'], 'Sons aguts i greus, forts i fluixos, llargs i curts, ràpids i lents', 'escoltant i triant'],
-        [['oida','silencis'], 'Si la melodia puja o baixa, quantes notes sonen i si hi ha un silenci', 'escoltant i triant, o ordenant sons de greu a agut'],
-        [['figures'], 'Ritmes amb ta i ti-ti', 'escoltant i triant el ritme que ha sonat'],
-        [['instruments','cancons'], 'Instruments i cançons populars', 'mirant el dibuix o escoltant un vers'],
+        [['qualitats'], 'Sons aguts i greus, forts i fluixos, llargs i curts, ràpids i lents', 'escoltant i triant', 'Els sons'],
+        [['oida','silencis'], 'Si la melodia puja o baixa, quantes notes sonen i si hi ha un silenci', 'escoltant i triant, o ordenant sons de greu a agut', 'Escoltar'],
+        [['figures'], 'Ritmes amb ta i ti-ti', 'escoltant i triant el ritme que ha sonat', 'Ritmes'],
+        [['instruments','cancons'], 'Instruments i cançons populars', 'mirant el dibuix o escoltant un vers', 'Instruments i cançons'],
       ],
     },
     p1: {
       mates: [
-        [['suma','resta','incognita','dobles'], 'Sumes i restes fins a 20, el número que falta, i dobles i meitats', 'triant entre 4 opcions o escrivint el resultat amb el teclat'],
-        [['compara','ordenar','sequencia','descomposicio'], 'Comparar i ordenar nombres fins a 199, sèries, i desenes i unitats fins a 20', 'triant o tocant els nombres en ordre'],
-        [['problema','monedes'], 'Problemes d\'una sola operació i comptar euros', 'llegint i triant el resultat'],
-        [['rellotge','geometria','mesura'], 'Les hores en punt, les formes i els seus costats, i pesar amb blocs', 'mirant el dibuix i triant'],
-        [['igualtat','robot'], 'Si dues sumes valen el mateix, i seguir instruccions pas a pas', 'dient sí o no, i movent un robot amb fletxes'],
+        [['suma','resta','incognita','dobles'], 'Sumes i restes fins a 20, el número que falta, i dobles i meitats', 'triant entre 4 opcions o escrivint el resultat amb el teclat', 'Sumes i restes'],
+        [['compara','ordenar','sequencia','descomposicio'], 'Comparar i ordenar nombres fins a 199, sèries, i desenes i unitats fins a 20', 'triant o tocant els nombres en ordre', 'Els nombres'],
+        [['problema','monedes'], 'Problemes d\'una sola operació i comptar euros', 'llegint i triant el resultat', 'Problemes i monedes'],
+        [['rellotge','geometria','mesura'], 'Les hores en punt, les formes i els seus costats, i pesar amb blocs', 'mirant el dibuix i triant', 'Rellotge, formes i pes'],
+        [['igualtat','robot'], 'Si dues sumes valen el mateix, i seguir instruccions pas a pas', 'dient sí o no, i movent un robot amb fletxes', 'Igualtats i robot'],
       ],
       lletres: [
-        [['lectura','comprensio'], 'Llegir paraules i entendre textos d\'una o dues frases', 'triant la resposta o formant la paraula lletra a lletra'],
-        [['lletres','sillabes','rimes'], 'Majúscules i minúscules, síl·labes i rimes', 'triant entre diverses opcions'],
-        [['gramatica'], 'El o la, singular i plural, masculí i femení', 'triant la paraula correcta'],
-        [['frases','ortografia'], 'Ordenar una frase, comptar-ne les paraules, i la majúscula i el punt', 'tocant les paraules en ordre o triant la frase ben escrita'],
+        [['lectura','comprensio'], 'Llegir paraules i entendre textos d\'una o dues frases', 'triant la resposta o formant la paraula lletra a lletra', 'Llegir'],
+        [['lletres','sillabes','rimes'], 'Majúscules i minúscules, síl·labes i rimes', 'triant entre diverses opcions', 'Lletres, síl·labes i rimes'],
+        [['gramatica'], 'El o la, singular i plural, masculí i femení', 'triant la paraula correcta', 'Masculí, femení i plural'],
+        [['frases','ortografia'], 'Ordenar una frase, comptar-ne les paraules, i la majúscula i el punt', 'tocant les paraules en ordre o triant la frase ben escrita', 'Les frases'],
       ],
       musica: [
-        [['qualitats'], 'Comparar sons: agut o greu, fort o fluix, llarg o curt, ràpid o lent', 'escoltant i triant'],
-        [['oida','silencis'], 'Si la melodia puja o baixa, si dues melodies són iguals i si hi ha un silenci', 'escoltant i triant, o ordenant sons de greu a agut'],
-        [['figures'], 'La negra i la blanca, i reconèixer ritmes', 'mirant la figura o escoltant'],
-        [['instruments','cancons'], 'Instruments i cançons populars', 'mirant el dibuix o llegint un vers'],
+        [['qualitats'], 'Comparar sons: agut o greu, fort o fluix, llarg o curt, ràpid o lent', 'escoltant i triant', 'Els sons'],
+        [['oida','silencis'], 'Si la melodia puja o baixa, si dues melodies són iguals i si hi ha un silenci', 'escoltant i triant, o ordenant sons de greu a agut', 'Escoltar'],
+        [['figures'], 'La negra i la blanca, i reconèixer ritmes', 'mirant la figura o escoltant', 'Figures i ritmes'],
+        [['instruments','cancons'], 'Instruments i cançons populars', 'mirant el dibuix o llegint un vers', 'Instruments i cançons'],
       ],
     },
     p2: {
       mates: [
-        [['suma','resta','dobles','igualtat'], 'Sumes i restes fins a 200, portant a partir del nivell 2, i dobles i meitats fins a 50', 'triant entre 4 opcions o escrivint el resultat amb el teclat'],
-        [['compara','ordenar','sequencia','parell','descomposicio'], 'Nombres fins a 999: comparar, ordenar, comptar de 2 en 2, de 5 en 5 i de 10 en 10, parells i quant val cada xifra', 'triant entre diverses opcions'],
-        [['problema','monedes'], 'Problemes d\'una operació i comptar diners amb bitllets i monedes', 'llegint i triant el resultat'],
-        [['rellotge','calendari'], 'Les hores en punt i els dos quarts, els dies i els mesos', 'mirant el rellotge i triant'],
-        [['geometria','cossos'], 'Polígons i cossos com el cub, l\'esfera o el con', 'mirant el dibuix i triant'],
-        [['grafic','probabilitat'], 'Llegir un gràfic senzill i dir si una cosa és segura, possible o impossible', 'mirant el dibuix i triant'],
-        [['robot'], 'Seguir instruccions i trobar el camí correcte', 'movent un robot amb fletxes'],
+        [['suma','resta','dobles','igualtat'], 'Sumes i restes fins a 200, portant a partir del nivell 2, i dobles i meitats fins a 50', 'triant entre 4 opcions o escrivint el resultat amb el teclat', 'Sumes i restes'],
+        [['compara','ordenar','sequencia','parell','descomposicio'], 'Nombres fins a 999: comparar, ordenar, comptar de 2 en 2, de 5 en 5 i de 10 en 10, parells i quant val cada xifra', 'triant entre diverses opcions', 'Els nombres'],
+        [['problema','monedes'], 'Problemes d\'una operació i comptar diners amb bitllets i monedes', 'llegint i triant el resultat', 'Problemes i diners'],
+        [['rellotge','calendari'], 'Les hores en punt i els dos quarts, els dies i els mesos', 'mirant el rellotge i triant', 'Rellotge i calendari'],
+        [['geometria','cossos'], 'Polígons i cossos com el cub, l\'esfera o el con', 'mirant el dibuix i triant', 'Formes i cossos'],
+        [['grafic','probabilitat'], 'Llegir un gràfic senzill i dir si una cosa és segura, possible o impossible', 'mirant el dibuix i triant', 'Gràfics i atzar'],
+        [['robot'], 'Seguir instruccions i trobar el camí correcte', 'movent un robot amb fletxes', 'El robot'],
       ],
       lletres: [
-        [['comprensio','lectura'], 'Entendre textos curts i completar paraules', 'llegint i triant la resposta'],
-        [['ortografia'], 'Quan va ca, que o qui, ga, gue o gui; majúscules, punts i interrogants', 'triant la paraula o la frase ben escrita'],
-        [['frases'], 'Ordenar frases i comptar-ne les paraules', 'tocant les paraules en ordre o triant'],
-        [['gramatica','intrus','rimes'], 'Singular i plural, masculí i femení, paraules del mateix tema i rimes', 'triant o tocant totes les que toquen'],
-        [['alfabet'], 'L\'ordre alfabètic', 'triant quina paraula va primer'],
+        [['comprensio','lectura'], 'Entendre textos curts i completar paraules', 'llegint i triant la resposta', 'Llegir'],
+        [['ortografia'], 'Quan va ca, que o qui, ga, gue o gui; majúscules, punts i interrogants', 'triant la paraula o la frase ben escrita', 'Ortografia'],
+        [['frases'], 'Ordenar frases i comptar-ne les paraules', 'tocant les paraules en ordre o triant', 'Les frases'],
+        [['gramatica','intrus','rimes'], 'Singular i plural, masculí i femení, paraules del mateix tema i rimes', 'triant o tocant totes les que toquen', 'Paraules i rimes'],
+        [['alfabet'], 'L\'ordre alfabètic', 'triant quina paraula va primer', 'L\'alfabet'],
       ],
       musica: [
-        [['qualitats','oida','tempo'], 'Comparar sons i melodies, i notar si la música s\'accelera o frena', 'escoltant i triant'],
-        [['figures','silencis'], 'La negra, la blanca i la rodona, els silencis i quant duren', 'mirant el dibuix, o escoltant un ritme'],
-        [['instruments'], 'Instruments de corda, de vent i de percussió', 'mirant el dibuix i triant'],
-        [['cancons'], 'Cançons populars catalanes', 'reconeixent-les per un vers'],
+        [['qualitats','oida','tempo'], 'Comparar sons i melodies, i notar si la música s\'accelera o frena', 'escoltant i triant', 'Sons i melodies'],
+        [['figures','silencis'], 'La negra, la blanca i la rodona, els silencis i quant duren', 'mirant el dibuix, o escoltant un ritme', 'Figures i silencis'],
+        [['instruments'], 'Instruments de corda, de vent i de percussió', 'mirant el dibuix i triant', 'Instruments'],
+        [['cancons'], 'Cançons populars catalanes', 'reconeixent-les per un vers', 'Cançons'],
       ],
     },
     p3: {
       mates: [
-        [['suma','resta'], 'Sumes i restes portant, fins a 999', 'triant entre 4 opcions o escrivint el resultat amb el teclat'],
-        [['multiplicacio','divisio'], 'Totes les taules i divisions exactes', 'triant o escrivint el resultat'],
-        [['ordenar','sequencia','descomposicio'], 'Nombres fins a 9.999: ordenar-los, seguir sèries i saber quant val cada xifra', 'triant entre 4 opcions'],
-        [['problema','monedes'], 'Problemes d\'una i de dues operacions, i calcular el canvi d\'una compra', 'llegint i triant el resultat'],
-        [['fraccions'], 'Quina fracció està pintada i la fracció d\'una quantitat', 'mirant el dibuix i triant'],
-        [['rellotge','mesura'], 'El rellotge fins als 5 minuts, quanta estona passa, i metres, centímetres i quilòmetres', 'triant entre 4 opcions'],
-        [['perimetre','simetria','grafic'], 'Perímetre del rectangle, simetria i lectura de gràfics', 'mirant el dibuix i triant'],
-        [['robot'], 'Trobar camins i repetir instruccions', 'movent un robot amb fletxes'],
+        [['suma','resta'], 'Sumes i restes portant, fins a 999', 'triant entre 4 opcions o escrivint el resultat amb el teclat', 'Sumes i restes'],
+        [['multiplicacio','divisio'], 'Totes les taules i divisions exactes', 'triant o escrivint el resultat', 'Multiplicar i dividir'],
+        [['ordenar','sequencia','descomposicio'], 'Nombres fins a 9.999: ordenar-los, seguir sèries i saber quant val cada xifra', 'triant entre 4 opcions', 'Els nombres'],
+        [['problema','monedes'], 'Problemes d\'una i de dues operacions, i calcular el canvi d\'una compra', 'llegint i triant el resultat', 'Problemes i diners'],
+        [['fraccions'], 'Quina fracció està pintada i la fracció d\'una quantitat', 'mirant el dibuix i triant', 'Fraccions'],
+        [['rellotge','mesura'], 'El rellotge fins als 5 minuts, quanta estona passa, i metres, centímetres i quilòmetres', 'triant entre 4 opcions', 'Rellotge i mesures'],
+        [['perimetre','simetria','grafic'], 'Perímetre del rectangle, simetria i lectura de gràfics', 'mirant el dibuix i triant', 'Formes i gràfics'],
+        [['robot'], 'Trobar camins i repetir instruccions', 'movent un robot amb fletxes', 'El robot'],
       ],
       lletres: [
-        [['comprensio'], 'Entendre un text curt', 'llegint i triant la resposta'],
-        [['ortografia'], 'La b i la v, ca, que i qui, i els signes de puntuació', 'triant la paraula ben escrita o el signe que falta'],
-        [['gramatica'], 'Noms, verbs i adjectius, i l\'apòstrof (el, la o l\')', 'triant entre 3 opcions'],
-        [['sinonims','antonims','intrus','alfabet'], 'Sinònims, contraris, famílies de paraules i ordre alfabètic', 'triant la paraula que toca'],
-        [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'tocant les paraules en ordre o completant la frase'],
+        [['comprensio'], 'Entendre un text curt', 'llegint i triant la resposta', 'Llegir'],
+        [['ortografia'], 'La b i la v, ca, que i qui, i els signes de puntuació', 'triant la paraula ben escrita o el signe que falta', 'Ortografia'],
+        [['gramatica'], 'Noms, verbs i adjectius, i l\'apòstrof (el, la o l\')', 'triant entre 3 opcions', 'Noms, verbs i adjectius'],
+        [['sinonims','antonims','intrus','alfabet'], 'Sinònims, contraris, famílies de paraules i ordre alfabètic', 'triant la paraula que toca', 'Sinònims i contraris'],
+        [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'tocant les paraules en ordre o completant la frase', 'Frases i connectors'],
       ],
       musica: [
-        [['pentagrama'], 'Llegir notes al pentagrama, del do al sol (i el la, al nivell 3)', 'mirant, i escoltant com sonen'],
-        [['figures','silencis','compas'], 'Figures, silencis i compassos de 2, 3 i 4 temps', 'mirant el dibuix i triant, o escoltant un ritme'],
-        [['oida','qualitats','tempo'], 'Agut i greu, si la melodia puja o baixa i si la música s\'accelera o frena', 'escoltant i triant'],
-        [['instruments','cultura'], 'Famílies d\'instruments, veus i grups, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions'],
+        [['pentagrama'], 'Llegir notes al pentagrama, del do al sol (i el la, al nivell 3)', 'mirant, i escoltant com sonen', 'El pentagrama'],
+        [['figures','silencis','compas'], 'Figures, silencis i compassos de 2, 3 i 4 temps', 'mirant el dibuix i triant, o escoltant un ritme', 'Figures i compassos'],
+        [['oida','qualitats','tempo'], 'Agut i greu, si la melodia puja o baixa i si la música s\'accelera o frena', 'escoltant i triant', 'Escoltar'],
+        [['instruments','cultura'], 'Famílies d\'instruments, veus i grups, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions', 'Instruments i cobla'],
       ],
     },
     p4: {
       mates: [
-        [['suma','resta'], 'Sumes i restes fins a 9.999', 'triant entre 4 opcions'],
-        [['multiplicacio','divisio','multiples'], 'Multiplicar per una xifra, dividir amb residu i múltiples', 'triant, escrivint el resultat o tocant tots els múltiples'],
-        [['compara','descomposicio','arrodonir'], 'Comparar nombres fins a 9.999, saber quant val cada xifra i arrodonir', 'triant entre diverses opcions'],
-        [['fraccions'], 'Comparar fraccions, fraccions equivalents i fracció d\'una quantitat', 'triant entre diverses opcions'],
-        [['problema','monedes'], 'Problemes de dues operacions i calcular el canvi amb cèntims', 'llegint i triant el resultat'],
-        [['angles','geometria','cossos','perimetre'], 'Angles, rectes, cossos geomètrics, perímetre i àrea del rectangle', 'mirant el dibuix i triant'],
-        [['rellotge','mesura'], 'El rellotge fins als 5 minuts, i mesures de longitud, pes, capacitat i temps', 'triant entre 4 opcions'],
-        [['estadistica','probabilitat'], 'La resposta que més es repeteix (la moda) i què és més fàcil que passi', 'mirant les dades i triant'],
-        [['robot'], 'Repetir instruccions, i amb una condició al nivell més alt', 'movent un robot amb fletxes'],
+        [['suma','resta'], 'Sumes i restes fins a 9.999', 'triant entre 4 opcions', 'Sumes i restes'],
+        [['multiplicacio','divisio','multiples'], 'Multiplicar per una xifra, dividir amb residu i múltiples', 'triant, escrivint el resultat o tocant tots els múltiples', 'Multiplicar i dividir'],
+        [['compara','descomposicio','arrodonir'], 'Comparar nombres fins a 9.999, saber quant val cada xifra i arrodonir', 'triant entre diverses opcions', 'Els nombres'],
+        [['fraccions'], 'Comparar fraccions, fraccions equivalents i fracció d\'una quantitat', 'triant entre diverses opcions', 'Fraccions'],
+        [['problema','monedes'], 'Problemes de dues operacions i calcular el canvi amb cèntims', 'llegint i triant el resultat', 'Problemes i diners'],
+        [['angles','geometria','cossos','perimetre'], 'Angles, rectes, cossos geomètrics, perímetre i àrea del rectangle', 'mirant el dibuix i triant', 'Angles, formes i àrees'],
+        [['rellotge','mesura'], 'El rellotge fins als 5 minuts, i mesures de longitud, pes, capacitat i temps', 'triant entre 4 opcions', 'Rellotge i mesures'],
+        [['estadistica','probabilitat'], 'La resposta que més es repeteix (la moda) i què és més fàcil que passi', 'mirant les dades i triant', 'Moda i atzar'],
+        [['robot'], 'Repetir instruccions, i amb una condició al nivell més alt', 'movent un robot amb fletxes', 'El robot'],
       ],
       lletres: [
-        [['comprensio'], 'Entendre un text i dir si és un conte, una notícia, una recepta...', 'llegint i triant la resposta'],
-        [['ortografia','accents'], 'La b i la v, els sons de la essa (s, ss, c, ç, z), i paraules agudes, planes i esdrúixoles', 'triant la paraula ben escrita o com és'],
-        [['verbs','gramatica'], 'Passat, present i futur, i noms, verbs i adjectius', 'triant entre 3 opcions'],
-        [['sinonims','antonims','intrus','lectura'], 'Sinònims, contraris, famílies de paraules i definicions', 'triant la paraula que toca'],
-        [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'triant la frase ordenada o la paraula que falta'],
+        [['comprensio'], 'Entendre un text i dir si és un conte, una notícia, una recepta...', 'llegint i triant la resposta', 'Llegir textos'],
+        [['ortografia','accents'], 'La b i la v, els sons de la essa (s, ss, c, ç, z), i paraules agudes, planes i esdrúixoles', 'triant la paraula ben escrita o com és', 'Ortografia i accents'],
+        [['verbs','gramatica'], 'Passat, present i futur, i noms, verbs i adjectius', 'triant entre 3 opcions', 'Verbs i gramàtica'],
+        [['sinonims','antonims','intrus','lectura'], 'Sinònims, contraris, famílies de paraules i definicions', 'triant la paraula que toca', 'Sinònims i contraris'],
+        [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'triant la frase ordenada o la paraula que falta', 'Frases i connectors'],
       ],
       musica: [
-        [['pentagrama'], 'Llegir notes al pentagrama, del do al si', 'mirant, i escoltant com sonen'],
-        [['figures','silencis','compas'], 'Quant duren les figures i els silencis, i omplir compassos', 'sumant temps, ordenant figures o triant la que falta'],
-        [['oida','qualitats'], 'Si la melodia puja o baixa i si la música va més forta o més fluixa', 'escoltant i triant'],
-        [['instruments','cultura'], 'Famílies d\'instruments, veus i grups, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions'],
+        [['pentagrama'], 'Llegir notes al pentagrama, del do al si', 'mirant, i escoltant com sonen', 'El pentagrama'],
+        [['figures','silencis','compas'], 'Quant duren les figures i els silencis, i omplir compassos', 'sumant temps, ordenant figures o triant la que falta', 'Figures i compassos'],
+        [['oida','qualitats'], 'Si la melodia puja o baixa i si la música va més forta o més fluixa', 'escoltant i triant', 'Escoltar'],
+        [['instruments','cultura'], 'Famílies d\'instruments, veus i grups, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions', 'Instruments i cobla'],
       ],
     },
     p5: {
       mates: [
-        [['compara','arrodonir','decimals'], 'Nombres grans i decimals: comparar, sumar, restar i arrodonir', 'triant entre diverses opcions'],
-        [['multiplicacio','divisio','operacions'], 'Multiplicar per una xifra, dividir amb residu i saber què es calcula primer', 'triant entre 4 opcions'],
-        [['multiples'], 'Múltiples i divisors', 'triant o tocant tots els divisors'],
-        [['fraccions','percentatge'], 'Fraccions, percentatges i la relació amb els decimals (1/4 = 0,25 = 25%)', 'triant entre diverses opcions'],
-        [['problema','mesura'], 'Problemes de dues operacions i unitats de temps', 'llegint i triant el resultat'],
-        [['perimetre','coordenades'], 'Àrea del rectangle i del triangle, i situar punts amb coordenades', 'calculant o mirant la quadrícula'],
-        [['mitjana','grafic','probabilitat'], 'La mitjana, gràfics circulars i probabilitat', 'mirant les dades i triant'],
-        [['robot'], 'Repetir instruccions i seguir condicions («si la casella és groga, puja»)', 'seguint el programa d\'un robot'],
+        [['compara','arrodonir','decimals'], 'Nombres grans i decimals: comparar, sumar, restar i arrodonir', 'triant entre diverses opcions', 'Nombres i decimals'],
+        [['multiplicacio','divisio','operacions'], 'Multiplicar per una xifra, dividir amb residu i saber què es calcula primer', 'triant entre 4 opcions', 'Multiplicar i dividir'],
+        [['multiples'], 'Múltiples i divisors', 'triant o tocant tots els divisors', 'Múltiples i divisors'],
+        [['fraccions','percentatge'], 'Fraccions, percentatges i la relació amb els decimals (1/4 = 0,25 = 25%)', 'triant entre diverses opcions', 'Fraccions i percentatges'],
+        [['problema','mesura'], 'Problemes de dues operacions i unitats de temps', 'llegint i triant el resultat', 'Problemes i temps'],
+        [['perimetre','coordenades'], 'Àrea del rectangle i del triangle, i situar punts amb coordenades', 'calculant o mirant la quadrícula', 'Àrees i coordenades'],
+        [['mitjana','grafic','probabilitat'], 'La mitjana, gràfics circulars i probabilitat', 'mirant les dades i triant', 'Dades i atzar'],
+        [['robot'], 'Repetir instruccions i seguir condicions («si la casella és groga, puja»)', 'seguint el programa d\'un robot', 'El robot'],
       ],
       lletres: [
-        [['comprensio'], 'Entendre textos més llargs, deduir el que no diuen i reconèixer quina mena de text són', 'llegint i triant la resposta'],
-        [['ortografia','accents'], 'La g i la j, la x i la ix, la l·l i els accents', 'triant o tocant totes les paraules ben escrites'],
-        [['gramatica','verbs'], 'Noms, verbs i adjectius, temps verbals i pronoms (el, la, els, les)', 'triant la paraula que toca'],
-        [['sinonims','antonims','formacio','lectura','frasesfetes'], 'Sinònims, contraris, definicions, frases fetes i paraules que en formen d\'altres', 'triant el significat o la paraula'],
-        [['frases','connectors'], 'Ordenar frases llargues i lligar idees (per tant, en canvi...)', 'triant la frase ordenada o les paraules que falten'],
+        [['comprensio'], 'Entendre textos més llargs, deduir el que no diuen i reconèixer quina mena de text són', 'llegint i triant la resposta', 'Llegir textos'],
+        [['ortografia','accents'], 'La g i la j, la x i la ix, la l·l i els accents', 'triant o tocant totes les paraules ben escrites', 'Ortografia i accents'],
+        [['gramatica','verbs'], 'Noms, verbs i adjectius, temps verbals i pronoms (el, la, els, les)', 'triant la paraula que toca', 'Verbs i pronoms'],
+        [['sinonims','antonims','formacio','lectura','frasesfetes'], 'Sinònims, contraris, definicions, frases fetes i paraules que en formen d\'altres', 'triant el significat o la paraula', 'El significat'],
+        [['frases','connectors'], 'Ordenar frases llargues i lligar idees (per tant, en canvi...)', 'triant la frase ordenada o les paraules que falten', 'Frases i connectors'],
       ],
       musica: [
-        [['pentagrama','figures','compas'], 'Llegir notes al pentagrama, sumar temps i omplir compassos', 'mirant el dibuix i triant; alguns compassos, escoltant'],
-        [['oida','qualitats'], 'La distància entre dues notes, si una escala desafina, si hi ha acords i si la música creix', 'escoltant i triant'],
-        [['tempo','forma'], 'Paraules de la música (adagio, allegro, piano, forte) i les parts d\'una cançó', 'amb preguntes de 4 opcions'],
-        [['compositors','cultura','instruments'], 'Compositors i compositores, la cobla, veus i agrupacions', 'amb preguntes de 3 o 4 opcions'],
+        [['pentagrama','figures','compas'], 'Llegir notes al pentagrama, sumar temps i omplir compassos', 'mirant el dibuix i triant; alguns compassos, escoltant', 'Pentagrama i compassos'],
+        [['oida','qualitats'], 'La distància entre dues notes, si una escala desafina, si hi ha acords i si la música creix', 'escoltant i triant', 'Escoltar'],
+        [['tempo','forma'], 'Paraules de la música (adagio, allegro, piano, forte) i les parts d\'una cançó', 'amb preguntes de 4 opcions', 'Tempo i forma'],
+        [['compositors','cultura','instruments'], 'Compositors i compositores, la cobla, veus i agrupacions', 'amb preguntes de 3 o 4 opcions', 'Compositors i cobla'],
       ],
     },
     p6: {
       mates: [
-        [['operacions','potencies'], 'Operacions amb parèntesis, potències i arrels quadrades exactes', 'triant entre 4 opcions'],
-        [['decimals','fraccions','percentatge'], 'Operar amb decimals i fraccions, percentatges i descomptes', 'triant entre 4 opcions'],
-        [['problema','proporcio'], 'Problemes de dues operacions, preus proporcionals i escales de mapes', 'llegint i triant el resultat'],
-        [['multiples','temperatura'], 'Múltiples i divisors, i temperatures sota zero', 'triant entre 4 opcions'],
-        [['perimetre','volum','geometria','coordenades'], 'Àrees, volum de capses, radi i diàmetre, i coordenades', 'calculant o mirant el dibuix'],
-        [['mitjana','estadistica'], 'Mitjana, moda, mediana i rang', 'mirant les dades i triant'],
-        [['robot'], 'Seguir un programa amb repeticions i condicions', 'seguint el programa d\'un robot'],
+        [['operacions','potencies'], 'Operacions amb parèntesis, potències i arrels quadrades exactes', 'triant entre 4 opcions', 'Operacions i potències'],
+        [['decimals','fraccions','percentatge'], 'Operar amb decimals i fraccions, percentatges i descomptes', 'triant entre 4 opcions', 'Decimals i percentatges'],
+        [['problema','proporcio'], 'Problemes de dues operacions, preus proporcionals i escales de mapes', 'llegint i triant el resultat', 'Problemes i proporcions'],
+        [['multiples','temperatura'], 'Múltiples i divisors, i temperatures sota zero', 'triant entre 4 opcions', 'Múltiples i temperatures'],
+        [['perimetre','volum','geometria','coordenades'], 'Àrees, volum de capses, radi i diàmetre, i coordenades', 'calculant o mirant el dibuix', 'Àrees, volums i punts'],
+        [['mitjana','estadistica'], 'Mitjana, moda, mediana i rang', 'mirant les dades i triant', 'Estadística'],
+        [['robot'], 'Seguir un programa amb repeticions i condicions', 'seguint el programa d\'un robot', 'El robot'],
       ],
       lletres: [
-        [['comprensio'], 'Entendre textos llargs i deduir el que no diuen', 'llegint i triant la resposta'],
-        [['ortografia','accents'], 'La h, la dièresi, els accents, i la g i la j', 'triant o tocant totes les paraules ben escrites'],
-        [['gramatica','verbs'], 'Noms, verbs i adjectius, conjugar verbs i pronoms (en, hi, ho)', 'triant la paraula que toca'],
-        [['sinonims','antonims','formacio','frasesfetes'], 'Sinònims, contraris, frases fetes i paraules amb dos significats', 'triant el significat o la paraula'],
-        [['frases','connectors','registre'], 'Ordenar frases llargues, lligar idees, i llenguatge formal o informal', 'triant entre diverses opcions'],
+        [['comprensio'], 'Entendre textos llargs i deduir el que no diuen', 'llegint i triant la resposta', 'Llegir textos'],
+        [['ortografia','accents'], 'La h, la dièresi, els accents, i la g i la j', 'triant o tocant totes les paraules ben escrites', 'Ortografia i accents'],
+        [['gramatica','verbs'], 'Noms, verbs i adjectius, conjugar verbs i pronoms (en, hi, ho)', 'triant la paraula que toca', 'Verbs i pronoms'],
+        [['sinonims','antonims','formacio','frasesfetes'], 'Sinònims, contraris, frases fetes i paraules amb dos significats', 'triant el significat o la paraula', 'El significat'],
+        [['frases','connectors','registre'], 'Ordenar frases llargues, lligar idees, i llenguatge formal o informal', 'triant entre diverses opcions', 'Frases i registre'],
       ],
       musica: [
-        [['pentagrama','figures','compas'], 'Llegir notes al pentagrama, sumar temps i omplir compassos', 'mirant el dibuix i triant; algunes notes, escoltant'],
-        [['oida','qualitats'], 'La distància entre dues notes, acords majors i menors, quin so és més agut i si una escala desafina', 'escoltant i triant'],
-        [['tempo','forma'], 'Paraules de la música (adagio, allegro, piano, forte) i les parts d\'una cançó', 'amb preguntes de 4 opcions'],
-        [['compositors','cultura'], 'Compositors i compositores, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions'],
+        [['pentagrama','figures','compas'], 'Llegir notes al pentagrama, sumar temps i omplir compassos', 'mirant el dibuix i triant; algunes notes, escoltant', 'Pentagrama i compassos'],
+        [['oida','qualitats'], 'La distància entre dues notes, acords majors i menors, quin so és més agut i si una escala desafina', 'escoltant i triant', 'Escoltar'],
+        [['tempo','forma'], 'Paraules de la música (adagio, allegro, piano, forte) i les parts d\'una cançó', 'amb preguntes de 4 opcions', 'Tempo i forma'],
+        [['compositors','cultura'], 'Compositors i compositores, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions', 'Compositors i cobla'],
       ],
     },
   };
-  const NOMS_AREES = {mates:'Números 🔢', lletres:'Lletres 📚', musica:'Música 🎵'};
-
-  // El desglossament d'un curs, llest per posar dins de la zona de pares
-  function queEsTreballaHTML(curs){
-    const arees = QUE_ES_TREBALLA[curs];
-    return Object.keys(arees).map(a=>`
-      <div class="parent-area">${NOMS_AREES[a]}</div>
-      <ul class="parent-llista">${arees[a].map(([, que, com])=>`<li>${que} <span>— ${com}</span></li>`).join('')}</ul>`).join('')
-      + (CURSOS[curs].etapa==='infantil' ? '<div class="parent-nota">Les preguntes es llegeixen soles en veu alta.</div>' : '');
+  // El desglossament d'un curs, llest per posar dins de la zona de pares. Si és el curs
+  // del perfil, cada tema diu també com el porta.
+  const ESTATS = { d:'Ja ho domina', p:'Ho està practicant', n:'Encara no ha sortit' };
+  function queEsTreballaHTML(curs, p){
+    return `<div class="temari">${Object.keys(AREES).map(a=>`<div data-de="${a}"><h3>${DIBUIX.ico(ICO_AREA[a])}${AREES[a].nom}</h3><ul>${temesDe(curs, a).map(t=>{
+      const v = p && p.curs===curs ? comVa(p, curs, a, t) : null;
+      return `<li><b>${t.nom}</b><span>${t.que}</span><span class="com">Com: ${t.com}</span>${v ? `<span class="estat e-${v.estat}"><i aria-hidden="true">${v.estat==='d' ? DIBUIX.ico('fet') : ''}</i>${ESTATS[v.estat]}${v.fetes ? ` (${v.encerts} de ${v.fetes})` : ''}</span>` : ''}</li>`;
+    }).join('')}</ul></div>`).join('')}</div>`
+      + (CURSOS[curs].etapa==='infantil' ? '<p class="petit">Les preguntes es llegeixen soles en veu alta.</p>' : '');
   }
 
   const AREES = {
@@ -6436,7 +6521,7 @@ button:disabled{cursor:default}
     return gens || perArea.p1;
   }
   // Només es veu una pantalla alhora
-  const PANTALLES = ['profileScreen','parentPanel','areaScreen','dashboardPanel','gameCard','blockEndPanel'];
+  const PANTALLES = ['profileScreen','parentPanel','areaScreen','quadernPanel','temaPanel','repasPanel','gameCard','blockEndPanel'];
   function mostra(id){
     if('speechSynthesis' in window) window.speechSynthesis.cancel();
     PANTALLES.forEach(p=>{ document.getElementById(p).style.display = p===id ? '' : 'none'; });
@@ -6454,6 +6539,20 @@ button:disabled{cursor:default}
   let bossaGens = [];
 
   function newRound(){
+    if(state.mode!=='normal'){
+      const p = activeProfile;
+      let tipus;
+      if(state.mode==='repas'){
+        const x = state.cua[state.blockAnswered];
+        state.area = x.area;
+        state.level = x.nivell;
+        tipus = [x.tipus];
+        posaLloc();
+      } else tipus = temesDe(p.curs, state.area)[state.tema].tipus;
+      state.current = rondaDe(state.area, p.curs, tipus, state.usos, state.vistes);
+      renderRound();
+      return;
+    }
     if(bossaGens.length===0){ bossaGens = shuffle(currentGenerators().slice()); }
     let gen = bossaGens.shift();
     let round = gen();
@@ -6679,8 +6778,8 @@ button:disabled{cursor:default}
   // El progrés de la ronda: cada pregunta contestada, encertada o no, hi suma un casteller
   function pintaCastell(nou){
     const c = document.getElementById('castell');
-    c.innerHTML = DIBUIX.castellSVG(PREGUNTES_PER_BLOC, state.blockAnswered, LLOC[state.area] || 'cala', nou);
-    c.setAttribute('aria-label', `Pregunta ${Math.min(state.blockAnswered+(nou?0:1), PREGUNTES_PER_BLOC)} de ${PREGUNTES_PER_BLOC}`);
+    c.innerHTML = DIBUIX.castellSVG(state.total, state.blockAnswered, LLOC[state.area] || 'cala', nou);
+    c.setAttribute('aria-label', `Pregunta ${Math.min(state.blockAnswered+(nou?0:1), state.total)} de ${state.total}`);
   }
 
   // En acabar es veu quina era la resposta bona, sigui quin sigui el format
@@ -6699,6 +6798,7 @@ button:disabled{cursor:default}
 
   function handleAnswer(opt, btn){
     const r = state.current;
+    const nivell = state.level; // el de la pregunta, abans que pugi o baixi
     const correct = (opt === r.answer);
     const elapsed = state.roundStartTime ? (Date.now() - state.roundStartTime) : null;
     // Es desactiva tot el que sigui clicable a la zona de resposta, sigui quin
@@ -6733,8 +6833,10 @@ button:disabled{cursor:default}
     }
 
     // Puja de nivell si encerta molt (3 seguides) o si ho fa molt ràpid i bé (2 seguides).
+    // El repàs barreja àrees i nivells: no en fa pujar ni baixar cap.
     let pujaDeNivell = false;
-    if(state.level<3 && (state.streakCorrect>=3 || state.fastStreak>=2)){
+    if(state.mode==='repas'){ /* res */ }
+    else if(state.level<3 && (state.streakCorrect>=3 || state.fastStreak>=2)){
       state.level++;
       state.streakCorrect=0; state.fastStreak=0; state.slowStreak=0;
       fb.textContent += ' I pugem de nivell!';
@@ -6744,12 +6846,13 @@ button:disabled{cursor:default}
       state.level--;
       state.streakWrong=0; state.slowStreak=0; state.fastStreak=0;
     }
-    state.bestLevel = Math.max(state.bestLevel, state.level);
+    if(state.mode!=='repas') state.bestLevel = Math.max(state.bestLevel, state.level);
 
     if(correct){ if(pujaDeNivell){ soNivell(); } else { soEncert(); } }
     else { soErrada(); }
 
-    state.history.push({ level: state.level, correct, elapsedMs: elapsed, type: r.type, area: state.area });
+    state.history.push({ level: state.level, correct, elapsedMs: elapsed, type: r.type, area: state.area, ...(state.mode==='repas' ? {repas:true} : {}) });
+    if(activeProfile) apuntaAlQuadern(r, nivell, correct);
     state.blockAnswered++;
     if(correct) state.blockCorrect++;
     persistProfile();
@@ -6762,10 +6865,21 @@ button:disabled{cursor:default}
     peu.className = correct ? 'peu dit' : 'peu dit quasi';
     peu.style.display = '';
     const nextBtn = document.getElementById('nextBtn');
-    nextBtn.innerHTML = (state.blockAnswered >= PREGUNTES_PER_BLOC ? 'Veure el resultat' : 'Següent') + DIBUIX.ico('fletxa');
+    nextBtn.innerHTML = (state.blockAnswered >= state.total ? 'Veure el resultat' : 'Següent') + DIBUIX.ico('fletxa');
     nextBtn.focus({preventScroll:true});
     const bona = document.querySelector('#optionsGrid .bona');
     if(bona && bona.scrollIntoView) bona.scrollIntoView({block:'nearest'});
+  }
+
+  function apuntaAlQuadern(r, nivell, correct){
+    const p = activeProfile;
+    const tema = apuntaPractica(p, state.area, r.type, correct);
+    if(tema) state.trobades.push(tema);
+    if(state.mode==='repas'){
+      const x = p.repas.find(y=>y.curs===p.curs && y.area===state.area && y.tipus===r.type);
+      if(correct) p.repas = p.repas.filter(y=>y!==x);
+      else if(x) x.nivell = Math.max(1, nivell-1); // la pròxima vegada, una mica més fàcil
+    } else if(!correct) apuntaRepas(p, state.area, r.type, nivell);
   }
 
   function updateStats(){
@@ -6786,7 +6900,7 @@ button:disabled{cursor:default}
     }
   }
 
-  // ---------- ESTADÍSTIQUES (compartides entre el dashboard i la zona de pares) ----------
+  // ---------- ESTADÍSTIQUES (zona de pares) ----------
 
   function computeStats(h){
     const total = h.length;
@@ -6814,33 +6928,16 @@ button:disabled{cursor:default}
     }).join('');
   }
 
-  // ---------- DASHBOARD ----------
-  function renderDashboard(){
-    const h = state.history;
-    const s = computeStats(h);
-
-    document.getElementById('statTotal').textContent = s.total;
-    document.getElementById('statAccuracy').textContent = s.accuracy + '%';
-    document.getElementById('statAvgTime').textContent = s.avgTime.toFixed(1) + 's';
-    document.getElementById('statBestLevel').textContent = state.bestLevel;
-
-    document.getElementById('typeBars').innerHTML = typeBarsHTML(s.byType) ||
-      '<div class="buit-nota">Encara no has jugat cap ronda.</div>';
-    drawEvolutionChart(document.getElementById('evolutionChart'), h);
-  }
-
   function drawEvolutionChart(canvas, h){
     const ctx = canvas.getContext && canvas.getContext('2d');
     if(!ctx) return;
-    const w = canvas.width, hgt = canvas.height;
+    // tants píxels com en té la pantalla, perquè no surti aixafat ni borrós
+    const k = window.devicePixelRatio || 1, w = canvas.clientWidth || 560, hgt = 110;
+    canvas.width = w*k;
+    canvas.height = hgt*k;
+    ctx.scale(k, k);
     ctx.clearRect(0,0,w,hgt);
-    if(h.length===0){
-      ctx.fillStyle = '#45606A';
-      ctx.font = '13px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText("Juga alguna ronda per veure l'evolució", w/2, hgt/2);
-      return;
-    }
+    if(h.length===0) return;
     const padding = 14;
     const maxPoints = 40;
     const points = h.slice(-maxPoints);
@@ -6877,58 +6974,215 @@ button:disabled{cursor:default}
     });
   }
 
-  function openDashboard(){
-    mostra('dashboardPanel');
-    document.getElementById('dashMascota').innerHTML = DIBUIX.mascota(activeProfile.avatar);
-    renderDashboard();
+  // ---------- EL QUADERN: TEMES, TROBALLES I REPÀS ----------
+  // Un «tema» és una línia de QUE_ES_TREBALLA. Cada tema amaga una troballa, que es
+  // guanya practicant-lo PER_TROBALLA cops, encertant o no, i no es perd mai.
+  // p.practica[curs][àrea][tipus] = [fetes, encerts, últimes deu ('1' encert, '0' no)]
+  const PER_TROBALLA = 10;
+  const MAX_REPAS = 12;
+  const TROBALLES = {
+    mates:   [['bandera','Una bandera del cim'],['motxilla','Una motxilla'],['bota','Una bota de muntanya'],['tenda','Una tenda'],['bruixola','Una brúixola'],['flor','Una flor de neu'],['llanterna','Una llanterna'],['cantimplora','Una cantimplora'],['esquella','Una esquella']],
+    lletres: [['fulla','Una fulla'],['gla','Una gla'],['bolet','Un bolet'],['faig','Un faig'],['cargol','Un cargol']],
+    musica:  [['petxina','Una petxina'],['peix','Un peix'],['cranc','Un cranc'],['balena','Una balena']],
+  };
+  const esc = s=> String(s).replace(/[&<>"']/g, c=>'&#'+c.charCodeAt(0)+';');
+
+  function temesDe(curs, area){
+    return QUE_ES_TREBALLA[curs][area].map(([tipus, que, com, nom], i)=>({ tipus, que, com, nom, objecte:TROBALLES[area][i][0], troballa:TROBALLES[area][i][1] }));
+  }
+
+  // El comptador de pràctica. Als perfils d'abans que existís, es comença amb el que
+  // hi ha a l'historial (les últimes 200 respostes) dels temes del curs que fan.
+  function practicaDe(p){
+    if(!p.practica){
+      p.practica = {};
+      (p.history||[]).forEach(x=> sumaPractica(p, x.area||'mates', x.type, x.correct));
+    }
+    return p.practica;
+  }
+  function sumaPractica(p, area, tipus, correct){
+    if(!QUE_ES_TREBALLA[p.curs][area] || !temesDe(p.curs, area).some(t=>t.tipus.includes(tipus))) return;
+    const delCurs = p.practica[p.curs] || (p.practica[p.curs] = {});
+    const deArea = delCurs[area] || (delCurs[area] = {});
+    const c = deArea[tipus] || (deArea[tipus] = [0,0,'']);
+    c[0]++;
+    if(correct) c[1]++;
+    c[2] = (c[2] + (correct?'1':'0')).slice(-10);
+  }
+  // Com va un tema: quantes se n'han fet, quantes encertades i si ja el domina
+  // (deu preguntes o més, i un 80% d'encerts en les últimes de cada tipus)
+  function comVa(p, curs, area, tema){
+    const d = (practicaDe(p)[curs]||{})[area]||{};
+    let fetes = 0, encerts = 0, ultimes = '';
+    tema.tipus.forEach(t=>{ if(d[t]){ fetes += d[t][0]; encerts += d[t][1]; ultimes += d[t][2]; } });
+    const bones = ultimes.split('1').length-1;
+    return { fetes, encerts, trobada: fetes>=PER_TROBALLA,
+      estat: !fetes ? 'n' : fetes>=10 && bones>=.8*ultimes.length ? 'd' : 'p' };
+  }
+
+  // Apunta una resposta. Torna el tema si amb aquesta s'ha fet una troballa nova.
+  function apuntaPractica(p, area, tipus, correct){
+    practicaDe(p);
+    const tema = temesDe(p.curs, area).find(t=>t.tipus.includes(tipus));
+    const abans = tema && comVa(p, p.curs, area, tema).trobada;
+    sumaPractica(p, area, tipus, correct);
+    const set = clauSetmana(0), s = p.setmanes || {};
+    s[set] = (s[set]||0) + 1;
+    p.setmanes = {};
+    [0,1,2,3,4,5].map(clauSetmana).forEach(k=>{ if(s[k]) p.setmanes[k] = s[k]; });
+    return tema && !abans && comVa(p, p.curs, area, tema).trobada ? tema : null;
+  }
+
+  // «Tornem-hi»: no desa la pregunta sinó el tipus i el nivell, i torna amb números nous
+  function repasDe(p){
+    return (p.repas||[]).filter(x=>x.curs===p.curs && QUE_ES_TREBALLA[p.curs][x.area] && temesDe(p.curs, x.area).some(t=>t.tipus.includes(x.tipus)));
+  }
+  function apuntaRepas(p, area, tipus, nivell){
+    p.repas = (p.repas||[]).filter(x=>!(x.curs===p.curs && x.area===area && x.tipus===tipus));
+    p.repas.push({ curs:p.curs, area, tipus, nivell });
+    p.repas = p.repas.slice(-MAX_REPAS);
+  }
+
+  // Una ronda d'uns tipus concrets. Els generadors no diuen de quin tipus són fins que
+  // es criden: es van provant, primer els que menys han sortit, i s'eviten les repetides.
+  function rondaDe(area, curs, tipus, usos, vistes){
+    const gens = GENS_AREA[area][curs];
+    let repetida = null;
+    for(let volta=0; volta<25; volta++){
+      const ordre = shuffle(gens.slice()).sort((a,b)=>(usos.get(a)||0)-(usos.get(b)||0));
+      for(const gen of ordre){
+        const r = gen();
+        if(!tipus.includes(r.type)) continue;
+        const clau = [r.question, r.answer, r.visualHTML, (r.options||r.items||[]).map(String).sort()].join('|');
+        if(vistes.has(clau)){ repetida = repetida || r; continue; }
+        vistes.add(clau);
+        usos.set(gen, (usos.get(gen)||0)+1);
+        return r;
+      }
+    }
+    return repetida;
+  }
+
+  const ICO_AREA = { mates:'nums', lletres:'lletres', musica:'nota' };
+  const capTram = (area, extra)=> `<h2>${DIBUIX.ico(ICO_AREA[area])}${AREES[area].nom}${extra||''}</h2>`;
+  const trams = f=> Object.keys(AREES).map(a=>`<section class="tram" data-area="${LLOC[a]}">${f(a)}</section>`).join('');
+
+  function obreQuadern(){
+    mostra('quadernPanel');
+    const p = activeProfile;
+    document.getElementById('quadernTitol').textContent = `El quadern ${/^[aeiouàèéíòóúh]/i.test(p.name) ? "d'" : 'de '}${p.name}`;
+    document.getElementById('quadernMascota').innerHTML = DIBUIX.mascota(p.avatar);
+    const altres = CURSOS_ORDRE.filter(c=>c!==p.curs).map(c=>{
+      const obj = Object.keys(AREES).flatMap(a=>temesDe(c, a).filter(t=>comVa(p, c, a, t).trobada).map(t=>DIBUIX.obj(t.objecte)));
+      return obj.length ? `<div class="altres"><b>${nomCurs(c)}</b>${obj.join('')}</div>` : '';
+    }).join('');
+    document.getElementById('quadernCos').innerHTML = `<p class="nota">Cada tema amaga una cosa. Quan l'has practicat ${PER_TROBALLA} cops, és teva per sempre. Equivocar-se també compta!</p>
+      <div class="trams">${trams(a=>{
+        const temes = temesDe(p.curs, a).map((t,i)=>({ t, i, v:comVa(p, p.curs, a, t) }));
+        return capTram(a, `<small>${temes.filter(x=>x.v.trobada).length} de ${temes.length}</small>`) + `<ul class="album">${temes.map(({t,i,v})=>`<li><button data-tema="${a}:${i}" class="${v.trobada?'':'falta'}"><span class="cel">${DIBUIX.obj(t.objecte)}</span><b class="nom-tema">${t.nom}</b>${v.trobada
+          ? `<span>${t.troballa}<br>${v.fetes} cops</span>`
+          : `<span><span class="passos" aria-hidden="true"><i style="width:${v.fetes/PER_TROBALLA*100}%"></i></span>${v.fetes} de ${PER_TROBALLA} cops</span>`}</button></li>`).join('')}</ul>`;
+      })}</div>${altres ? `<h2>D'altres cursos</h2>${altres}` : ''}`;
+  }
+
+  function obreTemes(){
+    mostra('temaPanel');
+    document.getElementById('temaCos').innerHTML = trams(a=> capTram(a) +
+      `<ul class="llista">${temesDe(activeProfile.curs, a).map((t,i)=>`<li><button data-tema="${a}:${i}"><span class="nom-tema">${t.nom}</span></button></li>`).join('')}</ul>`);
+  }
+
+  function obreTornemHi(){
+    mostra('repasPanel');
+    const llista = repasDe(activeProfile).slice(0, PREGUNTES_PER_BLOC);
+    document.getElementById('repasMascota').innerHTML = DIBUIX.mascota(activeProfile.avatar, llista.length ? 'pensa' : 'content');
+    document.getElementById('repasCos').innerHTML = llista.length
+      ? `<p class="nota">Aquestes es van resistir. Ara que ja les coneixes, segur que van millor!</p>
+        <ul class="llista">${llista.map(x=>`<li data-area="${LLOC[x.area]}"><div class="fila">${DIBUIX.ico(ICO_AREA[x.area])}<span class="nom-tema">${TYPE_LABELS[x.tipus]}</span></div></li>`).join('')}</ul>
+        <button class="boto" data-comenca-repas>Comencem!</button>`
+      : `<div class="buit-m">${DIBUIX.mascota(activeProfile.avatar, 'content')}<p><b>No hi ha res per repassar.</b><br>Quan una pregunta se't resisteixi, la trobaràs aquí.</p></div>`;
+  }
+
+  // El repàs barreja àrees i nivells, i per això no toca el nivell de cap àrea
+  function comencaRepas(){
+    const cua = repasDe(activeProfile).slice(0, PREGUNTES_PER_BLOC);
+    if(!cua.length){ obreTornemHi(); return; }
+    carregaProgres(activeProfile);
+    state.mode = 'repas';
+    state.cua = cua;
+    state.total = cua.length;
+    state.area = cua[0].area;
+    obrePartida();
   }
 
   // ---------- BLOCS DE 10 PREGUNTES ----------
 
   // Els llocs on s'ha fet una ronda queden amb banderoles fins al final de la setmana
-  function setmanaActual(){
+  function clauSetmana(enrere){
     const d = new Date();
-    d.setDate(d.getDate() - (d.getDay()+6)%7); // el dilluns
+    d.setDate(d.getDate() - (d.getDay()+6)%7 - 7*enrere); // el dilluns
     return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
   }
   function llocsDeFesta(p){
-    return p.festa && p.festa.setmana===setmanaActual() && Array.isArray(p.festa.llocs) ? p.festa.llocs : [];
+    return p.festa && p.festa.setmana===clauSetmana(0) && Array.isArray(p.festa.llocs) ? p.festa.llocs : [];
   }
 
   function openBlockEnd(){
     const encerts = state.blockCorrect;
     const llocs = llocsDeFesta(activeProfile);
-    const nova = !llocs.includes(state.area);
+    const repas = state.mode==='repas', total = state.total;
+    const nova = !repas && !llocs.includes(state.area);
     if(nova){
-      activeProfile.festa = { setmana: setmanaActual(), llocs: llocs.concat(state.area) };
+      activeProfile.festa = { setmana: clauSetmana(0), llocs: llocs.concat(state.area) };
       saveProfiles();
     }
     mostra('blockEndPanel');
     const ar = LLOC[state.area];
     document.getElementById('blockEndPanel').dataset.area = ar;
     document.getElementById('fiTira').innerHTML = DIBUIX.tira(ar) + DIBUIX.poble(ar) + DIBUIX.garlanda(window.innerWidth>700 ? 900 : 400, 'garl', ar);
-    document.getElementById('fiCastell').innerHTML = DIBUIX.castellSVG(PREGUNTES_PER_BLOC, PREGUNTES_PER_BLOC, ar, true);
-    document.getElementById('blockEndScore').textContent = `Has encertat ${encerts} de ${PREGUNTES_PER_BLOC} preguntes!`;
+    document.getElementById('fiCastell').innerHTML = DIBUIX.castellSVG(total, total, ar, true);
+    document.getElementById('fiTitol').textContent = repas ? 'Repàs fet!' : 'Castell a dalt!';
+    pintaTroballes(repas);
+    document.getElementById('blockAgain').style.display = repas && !repasDe(activeProfile).length ? 'none' : '';
+    document.getElementById('blockEndScore').textContent = total===1 ? (encerts ? 'Aquesta ja et surt!' : 'Ja la tornarem a provar!') : `Has encertat ${encerts} de ${total} preguntes!`;
     let missatge;
-    if(encerts >= PREGUNTES_PER_BLOC) missatge = 'PERFECTE! Ho has encertat tot!';
-    else if(encerts >= 7) missatge = 'Molt bé! Quina passada!';
-    else if(encerts >= 5) missatge = 'Bona feina! Cada dia una mica millor!';
+    if(encerts >= total) missatge = 'PERFECTE! Ho has encertat tot!';
+    else if(encerts >= .7*total) missatge = 'Molt bé! Quina passada!';
+    else if(encerts >= .5*total) missatge = 'Bona feina! Cada dia una mica millor!';
     else missatge = 'Molt bé per practicar! En vols fer una altra?';
     document.getElementById('blockEndMsg').textContent = missatge + (nova ? ` Hem penjat banderoles a ${NOM_LLOC[state.area]}.` : '');
-    if(encerts >= 7){ launchConfetti(); soFanfara(); }
+    if(encerts >= .7*total){ launchConfetti(); soFanfara(); }
     else { soEncert(); }
   }
 
-  function obrePartida(){
-    mostra('gameCard');
+  // Al final de la ronda: el que s'ha trobat o, si no, el que és a punt de sortir
+  function pintaTroballes(repas){
+    const p = activeProfile, el = document.getElementById('fiTroballa');
+    if(state.trobades.length){
+      el.innerHTML = state.trobades.map(t=>DIBUIX.obj(t.objecte)).join('') + `<span><b>Mira què has trobat: ${state.trobades.map(t=>t.troballa.toLowerCase()).join(' i ')}!</b><br>Ho tens al teu quadern.</span>`;
+      return;
+    }
+    const aprop = repas ? null : temesDe(p.curs, state.area).map(t=>[PER_TROBALLA-comVa(p, p.curs, state.area, t).fetes, t]).filter(x=>x[0]>0 && x[0]<PER_TROBALLA).sort((a,b)=>a[0]-b[0])[0];
+    el.innerHTML = aprop ? `${DIBUIX.ico('quadern')}<span>${aprop[0]===1 ? 'Et falta 1 pregunta' : `Et falten ${aprop[0]} preguntes`} de «${aprop[1].nom}» per a una troballa nova.</span>` : '';
+  }
+
+  function posaLloc(){
     const ar = LLOC[state.area];
     document.getElementById('gameCard').dataset.area = ar;
     document.getElementById('tira').innerHTML = DIBUIX.tira(ar);
+  }
+
+  function obrePartida(){
+    state.usos = new Map();
+    state.vistes = new Set();
+    state.trobades = [];
+    mostra('gameCard');
+    posaLloc();
     updateStats();
     newRound();
   }
 
   function startBlock(){
+    if(state.mode==='repas'){ comencaRepas(); return; }
     state.blockAnswered = 0;
     state.blockCorrect = 0;
     obrePartida();
@@ -6944,108 +7198,195 @@ button:disabled{cursor:default}
     return `fa ${dies} dies`;
   }
 
-  function openParentZone(){
-    mostra('parentPanel');
-    const wrap = document.getElementById('parentCards');
-    wrap.innerHTML = '';
-    if(profiles.length===0){
-      wrap.innerHTML = '<div class="buit-nota">Encara no hi ha cap perfil creat.</div>';
-    }
-    const feinesGrafics = [];
-    profiles.forEach((p, idx)=>{
-      const h = p.history || [];
-      const s = computeStats(h);
-      const niv = nivellsPerfil(p);
-      const hMates = h.filter(x=>(x.area||'mates')==='mates');
-      const hLletres = h.filter(x=>x.area==='lletres');
-      const hMusica = h.filter(x=>x.area==='musica');
-      const arees = [];
-      if(hMates.length || (!hLletres.length && !hMusica.length)) arees.push(['mates','Números 🔢', hMates]);
-      if(hLletres.length) arees.push(['lletres','Lletres 📚', hLletres]);
-      if(hMusica.length) arees.push(['musica','Música 🎵', hMusica]);
-      // Tipus amb prou intents i pocs encerts: candidats a practicar més
-      const perReforcar = Object.keys(s.byType).filter(t=>{
-        const info = s.byType[t];
-        return info.total>=5 && (100*info.correct/info.total)<60;
-      }).map(t=>TYPE_LABELS[t]||t);
-      const card = document.createElement('div');
-      card.className = 'parent-card';
-      card.innerHTML = `
-        <div class="parent-head">
-          ${DIBUIX.mascota(p.avatar)}
-          <div>
-            <div class="parent-name">${p.name} · ⭐ ${p.stars||0}</div>
-            <div class="parent-sub">Nivells — Números: ${niv.mates.level} · Lletres: ${niv.lletres.level} · Música: ${niv.musica.level}</div>
-            <div class="parent-sub">Última partida: ${tempsRelatiu(p.lastPlayed)}</div>
-            <div class="parent-sub">Curs:
-              <select class="parent-curs" data-idx="${idx}">${CURSOS_ORDRE.map(c=>`<option value="${c}"${c===p.curs?' selected':''}>${CURSOS[c].nom}</option>`).join('')}</select>
-            </div>
-            <div class="parent-sub">Lletra:
-              <select class="parent-curs" data-lletra-de="${idx}">${[['','La del curs'],['pal','De pal (majúscules)'],['lligada','Lligada'],['impremta',"D'impremta"]].map(([v,t])=>`<option value="${v}"${v===(p.lletra||'')?' selected':''}>${t}</option>`).join('')}</select>
-            </div>
-          </div>
-        </div>
-        <div class="stat-grid">
-          <div class="stat-card"><div class="stat-value">${s.total}</div><div class="stat-label">Preguntes</div></div>
-          <div class="stat-card"><div class="stat-value">${s.accuracy}%</div><div class="stat-label">Encerts</div></div>
-          <div class="stat-card"><div class="stat-value">${s.avgTime.toFixed(1)}s</div><div class="stat-label">Temps mitjà</div></div>
-          <div class="stat-card"><div class="stat-value">${p.bestLevel||1}</div><div class="stat-label">Nivell més alt</div></div>
-        </div>
-        <div class="parent-types">${typeBarsHTML(s.byType) || '<div class="buit-nota">Encara no ha jugat cap ronda.</div>'}</div>
-        ${arees.map(([id, titol])=>`<div class="evolution-wrap" style="margin-top:8px;">
-          <div class="stat-label" style="text-align:center;margin-bottom:6px;">Evolució del nivell — ${titol}</div>
-          <canvas id="parentChart${idx}_${id}" width="560" height="110" style="width:100%;height:110px;"></canvas>
-        </div>`).join('')}
-        <details class="parent-details" data-idx="${idx}">
-          <summary>Què es treballa a <span>${nomCurs(p.curs)}</span>?</summary>
-          <div>${queEsTreballaHTML(p.curs)}</div>
-        </details>
-        ${perReforcar.length ? `<div class="parent-tip">Li anirà bé practicar una mica més: <b>${perReforcar.join(', ')}</b></div>` : ''}`;
-      wrap.appendChild(card);
-      arees.forEach(([id, _titol, hist])=>{
-        feinesGrafics.push(['parentChart'+idx+'_'+id, hist]);
-      });
-    });
-    // Consulta de qualsevol curs, sense tocar el de cap perfil
-    const cursInicial = profiles.length ? profiles[0].curs : CURSOS_ORDRE[0];
-    const consulta = document.createElement('div');
-    consulta.className = 'parent-card';
-    consulta.innerHTML = `
-      <div class="parent-name">Què es pregunta a cada curs?</div>
-      <div class="parent-nota">Aquest joc serveix per practicar aquests continguts: no és cap avaluació oficial. Cada curs té tres nivells, que pugen i baixen sols segons com va la partida.</div>
-      <details class="parent-details" id="consultaCursos">
-        <summary>Mira-ho curs per curs</summary>
-        <label class="parent-sub">Curs: <select class="parent-curs">${CURSOS_ORDRE.map(c=>`<option value="${c}"${c===cursInicial?' selected':''}>${CURSOS[c].nom}</option>`).join('')}</select></label>
-        <div id="consultaContingut">${queEsTreballaHTML(cursInicial)}</div>
-      </details>`;
-    wrap.appendChild(consulta);
-    consulta.querySelector('select').onchange = e=>{
-      document.getElementById('consultaContingut').innerHTML = queEsTreballaHTML(e.target.value);
-    };
-    feinesGrafics.forEach(([canvasId, hist])=>{
-      drawEvolutionChart(document.getElementById(canvasId), hist);
-    });
-    // Canviar el tipus de lletra; sense triar-ne cap, és la que toca pel curs
-    wrap.querySelectorAll('[data-lletra-de]').forEach(sel=>{
-      sel.onchange = ()=>{
-        const p = profiles[Number(sel.dataset.lletraDe)];
-        if(sel.value) p.lletra = sel.value; else delete p.lletra;
-        saveProfiles();
-      };
-    });
-    // Canviar el curs d'un perfil (p. ex. quan passa de curs al setembre)
-    wrap.querySelectorAll('.parent-curs[data-idx]').forEach(sel=>{
-      sel.onchange = ()=>{
-        profiles[Number(sel.dataset.idx)].curs = sel.value;
-        saveProfiles();
-        const d = wrap.querySelector(`.parent-details[data-idx="${sel.dataset.idx}"]`);
-        d.querySelector('summary span').textContent = nomCurs(sel.value);
-        d.lastElementChild.innerHTML = queEsTreballaHTML(sel.value);
-      };
-    });
+  let paresTab = 0;     // el perfil que s'està mirant
+  let paresMira = null; // el curs que es consulta, si no és el del perfil
+
+  function avisa(text){
+    const a = document.getElementById('avis');
+    a.textContent = text;
+    clearTimeout(avisa.t);
+    avisa.t = setTimeout(()=>{ a.textContent = ''; }, 4000);
   }
 
-  function closeParentZone(){ mostra('profileScreen'); }
+  // Tipus amb prou intents i pocs encerts: candidats a practicar més
+  function perReforcar(p){
+    const d = practicaDe(p)[p.curs]||{};
+    return Object.keys(d).flatMap(a=>Object.keys(d[a]).map(t=>({ area:a, tipus:t, fetes:d[a][t][0], ultimes:d[a][t][2] })))
+      .filter(x=>x.fetes>=5 && (x.ultimes.split('1').length-1) < .6*x.ultimes.length);
+  }
+
+  const opcioCurs = triat=> CURSOS_ORDRE.map(c=>`<option value="${c}"${c===triat?' selected':''}>${CURSOS[c].nom}</option>`).join('');
+
+  function temariHTML(p){
+    const curs = paresMira || (p ? p.curs : CURSOS_ORDRE[0]);
+    return `<div class="tem-cap"><h2><label for="paresMira">Què es treballa a</label></h2><select id="paresMira">${opcioCurs(curs)}</select></div>
+      <p class="petit">${!p ? 'Tria qualsevol curs per veure què s\'hi pregunta.' : curs===p.curs ? `És el curs de ${esc(p.name)}. Pots mirar-ne d'altres sense canviar-l'hi.` : `Només ho estàs mirant: ${esc(p.name)} continua a ${nomCurs(p.curs)}.`}</p>
+      ${queEsTreballaHTML(curs, p)}
+      <p class="petit">Aquest joc serveix per practicar aquests continguts: no és cap avaluació oficial. Cada curs té tres nivells, que pugen i baixen sols. ${p ? '«Ja ho domina» vol dir deu preguntes o més i, a les últimes, un 80% d\'encerts.' : ''}</p>`;
+  }
+
+  function openParentZone(){
+    mostra('parentPanel');
+    pintaPares();
+  }
+
+  function pintaPares(){
+    if(paresTab>=profiles.length) paresTab = 0;
+    const p = profiles[paresTab];
+    const wrap = document.getElementById('parentCards');
+    const copia = `<button class="boto clar" data-pares="importa">${DIBUIX.ico('puja')}Recuperar una còpia</button><input type="file" id="copiaFitxer" accept="application/json,.json" hidden>`;
+    if(!p){
+      wrap.innerHTML = `<p class="buit-nota">Encara no hi ha cap perfil creat. Si en tens una còpia d'un altre aparell, la pots recuperar aquí.</p><div class="accions">${copia}</div><section id="paresTemari">${temariHTML(null)}</section>`;
+      return;
+    }
+    const h = p.history || [];
+    const s = computeStats(h);
+    const niv = nivellsPerfil(p);
+    let fetes = 0, encerts = 0;
+    Object.values(practicaDe(p)).forEach(c=>Object.values(c).forEach(a=>Object.values(a).forEach(t=>{ fetes += t[0]; encerts += t[1]; })));
+    const fluix = perReforcar(p);
+    const setmanes = [5,4,3,2,1,0].map(k=>(p.setmanes||{})[clauSetmana(k)]||0), max = Math.max(1, ...setmanes);
+    const nomsSetmana = ['fa 5 set.','fa 4','fa 3','fa 2','passada','aquesta'];
+    const grafics = Object.keys(AREES).map(a=>[a, h.filter(x=>(x.area||'mates')===a && !x.repas)]).filter(x=>x[1].length);
+    wrap.innerHTML = `
+      <div class="tabs" role="tablist" aria-label="Perfils">${profiles.map((q,i)=>`<button role="tab" aria-selected="${i===paresTab}" data-tab="${i}">${DIBUIX.mascota(q.avatar)}${esc(q.name)}</button>`).join('')}</div>
+      <section><h2>Com li va a ${esc(p.name)}</h2>
+        <div class="xifres"><p><b>${fetes}</b>preguntes fetes</p><p><b>${fetes ? Math.round(100*encerts/fetes) : 0}%</b>d'encerts</p><p><b>${p.stars||0}</b>estrelles</p><p><b>${s.avgTime.toFixed(0)} s</b>per pregunta</p></div>
+        <p class="petit">Nivell ara, d'1 a 3: Números ${niv.mates.level}, Lletres ${niv.lletres.level}, Música ${niv.musica.level}. Última partida: ${tempsRelatiu(p.lastPlayed)}.</p>
+        ${fluix.length ? `<div class="consell"><b>Li anirà bé practicar una mica més:</b> ${fluix.map(x=>TYPE_LABELS[x.tipus]).join(', ')}.<br><button class="boto no-imp" data-pares="prepara">Posar-ho a «Tornem-hi»</button></div>` : ''}
+      </section>
+      <section id="paresTemari">${temariHTML(p)}</section>
+      <div class="graella"><div>
+        <section><h2>Preguntes per setmana</h2>
+          <div class="columnes" role="img" aria-label="Preguntes per setmana, de la més antiga a l'actual: ${setmanes.join(', ')}">${setmanes.map(n=>`<div>${n}<i style="height:${n/max*96}px"></i></div>`).join('')}</div>
+          <div class="eix" aria-hidden="true">${nomsSetmana.map(n=>`<span>${n}</span>`).join('')}</div>
+        </section>
+        ${h.length ? `<details id="paresDetall"><summary>Repte per repte, a les últimes ${h.length} preguntes</summary>${typeBarsHTML(s.byType)}</details>
+        <details id="paresEvolucio" class="evolucio"><summary>Com ha anat canviant el nivell</summary>${grafics.map(([a])=>`<b>${AREES[a].nom}</b><canvas data-grafic="${a}" height="110"></canvas>`).join('')}</details>` : ''}
+      </div><div class="no-imp">
+        <section><h2>Ajustos de ${esc(p.name)}</h2>
+          <div class="camp"><label for="paresCurs">Curs</label><select id="paresCurs">${opcioCurs(p.curs)}</select></div>
+          <div class="camp"><label for="paresLletra">Lletra</label><select id="paresLletra">${[['','La del curs'],['pal','De pal (majúscules)'],['lligada','Lligada'],['impremta',"D'impremta"]].map(([v,t])=>`<option value="${v}"${v===(p.lletra||'')?' selected':''}>${t}</option>`).join('')}</select></div>
+        </section>
+        <section><h2>Les dades</h2><p class="petit" style="margin:0 0 12px">Tot es desa només en aquest aparell i navegador. Amb una còpia, pots passar el progrés a un altre. Porta els noms dels perfils: guarda-la com una cosa privada.</p>
+          <div class="accions"><button class="boto" data-pares="imprimeix">${DIBUIX.ico('imprimeix')}Imprimir l'informe</button><button class="boto clar" data-pares="exporta">${DIBUIX.ico('baixa')}Desar una còpia</button>${copia}</div>
+          <div class="accions" style="margin-top:26px"><button class="boto perill" data-pares="reinicia">Reiniciar el progrés</button><button class="boto perill" data-pares="esborra">Esborrar el perfil</button></div>
+        </section>
+      </div></div>`;
+    // El gràfic necessita saber l'amplada, i plegat no en té: es pinta en obrir-lo
+    const ev = document.getElementById('paresEvolucio');
+    if(ev) ev.ontoggle = ()=>{ if(ev.open) grafics.forEach(([a, hist])=> drawEvolutionChart(ev.querySelector(`[data-grafic=${a}]`), hist)); };
+  }
+
+  function closeParentZone(){
+    paresMira = null;
+    mostra('profileScreen');
+    renderProfileScreen();
+  }
+
+  // ---------- Còpia del progrés ----------
+  function exportaCopia(){
+    const a = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([JSON.stringify({ joc:'mon-magic', versio:1, perfils:profiles })], {type:'application/json'}));
+    a.href = url;
+    a.download = `mon-magic-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    avisa('Còpia desada a les baixades.');
+  }
+
+  // Un fitxer pot venir tocat o d'un altre lloc: només se n'agafa el que el joc entén.
+  // Torna null si no és una còpia del joc.
+  function llegeixCopia(text){
+    let d;
+    try{ d = JSON.parse(text); }catch(e){ return null; }
+    if(!d || d.joc!=='mon-magic' || !Array.isArray(d.perfils) || !d.perfils.length) return null;
+    const objecte = x=> x && typeof x==='object' && !Array.isArray(x) ? x : {};
+    const enter = x=> Number.isFinite(x) && x>0 ? Math.floor(x) : 0;
+    const nivell = x=> Math.min(3, enter(x)||1);
+    const esArea = a=> Object.prototype.hasOwnProperty.call(AREES, a);
+    const esTipus = t=> typeof t==='string' && Object.prototype.hasOwnProperty.call(TYPE_LABELS, t);
+    const esCurs = c=> CURSOS_ORDRE.includes(c);
+    const perfils = [];
+    for(const q of d.perfils){
+      if(!q || typeof q.name!=='string' || !q.name.trim() || !esCurs(q.curs)) return null;
+      const p = { name:q.name.trim().slice(0,15), avatar:AVATARS.includes(q.avatar)?q.avatar:AVATARS[0], curs:q.curs,
+        stars:enter(q.stars), level:nivell(q.level), bestLevel:nivell(q.bestLevel), nivells:{}, history:[], practica:{}, setmanes:{}, repas:[] };
+      if(q.nivells) Object.keys(AREES).forEach(a=>{ const n = objecte(q.nivells[a]); p.nivells[a] = { level:nivell(n.level), bestLevel:nivell(n.bestLevel) }; });
+      if(Array.isArray(q.history)) p.history = q.history.filter(x=>x && esTipus(x.type) && (x.area===undefined || esArea(x.area))).slice(-200)
+        .map(x=>({ level:nivell(x.level), correct:x.correct===true, elapsedMs:Number.isFinite(x.elapsedMs)?x.elapsedMs:null, type:x.type, area:x.area||'mates', ...(x.repas===true?{repas:true}:{}) }));
+      if(Number.isFinite(q.lastPlayed)) p.lastPlayed = q.lastPlayed;
+      if(['pal','lligada','impremta'].includes(q.lletra)) p.lletra = q.lletra;
+      const f = objecte(q.festa);
+      if(typeof f.setmana==='string' && Array.isArray(f.llocs)) p.festa = { setmana:f.setmana, llocs:Object.keys(AREES).filter(a=>f.llocs.includes(a)) };
+      if(!q.practica) delete p.practica; // còpia d'un perfil d'abans del quadern: es comptarà sola
+      else CURSOS_ORDRE.forEach(c=>Object.keys(AREES).forEach(a=>{
+        const t = objecte(objecte(objecte(q.practica)[c])[a]);
+        Object.keys(t).filter(k=>esTipus(k) && Array.isArray(t[k])).forEach(k=>{
+          const fetes = enter(t[k][0]);
+          if(!p.practica[c]) p.practica[c] = {};
+          if(!p.practica[c][a]) p.practica[c][a] = {};
+          p.practica[c][a][k] = [fetes, Math.min(fetes, enter(t[k][1])), String(t[k][2]||'').replace(/[^01]/g,'').slice(-10)];
+        });
+      }));
+      Object.entries(objecte(q.setmanes)).forEach(([k,n])=>{ if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)) p.setmanes[k] = enter(n); });
+      if(Array.isArray(q.repas)) p.repas = q.repas.filter(x=>x && esCurs(x.curs) && esArea(x.area) && esTipus(x.tipus)).slice(-MAX_REPAS)
+        .map(x=>({ curs:x.curs, area:x.area, tipus:x.tipus, nivell:nivell(x.nivell) }));
+      perfils.push(p);
+    }
+    return perfils;
+  }
+
+  function importaCopia(fitxer){
+    fitxer.text().then(text=>{
+      const nous = llegeixCopia(text);
+      if(!nous){ avisa('Aquest fitxer no és una còpia del Món Màgic.'); return; }
+      const noms = nous.map(p=>p.name).join(', ');
+      if(profiles.length && !confirm(`La còpia té: ${noms}. Substituirà tots els perfils d'aquest aparell (${profiles.map(p=>p.name).join(', ')}). Vols continuar?`)) return;
+      profiles = nous;
+      saveProfiles();
+      paresTab = 0;
+      paresMira = null;
+      pintaPares();
+      avisa(`Còpia recuperada: ${noms}.`);
+    }).catch(()=> avisa('No s\'ha pogut llegir el fitxer.'));
+  }
+
+  const ACCIONS_PARES = {
+    imprimeix(){ window.print(); },
+    exporta: exportaCopia,
+    importa(){ document.getElementById('copiaFitxer').click(); },
+    prepara(p){
+      perReforcar(p).forEach(x=> apuntaRepas(p, x.area, x.tipus, nivellsPerfil(p)[x.area].level));
+      saveProfiles();
+      avisa(`Fet! ${p.name} ho trobarà a «Tornem-hi».`);
+    },
+    reinicia(p){ if(resetProgress(p)) pintaPares(); },
+    esborra(p){
+      if(!confirm(`Segur que vols esborrar el perfil de ${p.name}? Es perdrà tot el seu progrés en aquest aparell.`)) return;
+      profiles.splice(paresTab, 1);
+      saveProfiles();
+      pintaPares();
+    },
+  };
+  document.getElementById('parentCards').addEventListener('click', e=>{
+    const b = e.target.closest('button');
+    if(!b) return;
+    if(b.dataset.tab!==undefined){ paresTab = Number(b.dataset.tab); paresMira = null; pintaPares(); document.querySelector('.tabs [aria-selected=true]').focus(); }
+    else if(b.dataset.pares) ACCIONS_PARES[b.dataset.pares](profiles[paresTab]);
+  });
+  document.getElementById('parentCards').addEventListener('change', e=>{
+    const t = e.target, p = profiles[paresTab];
+    if(t.id==='copiaFitxer'){ if(t.files[0]) importaCopia(t.files[0]); t.value = ''; return; }
+    if(t.id==='paresMira') paresMira = t.value;
+    // Canviar el curs d'un perfil (p. ex. quan passa de curs al setembre)
+    else if(t.id==='paresCurs'){ practicaDe(p); p.curs = t.value; paresMira = null; saveProfiles(); avisa(`${p.name} ara fa ${nomCurs(p.curs)}.`); }
+    // El tipus de lletra; sense triar-ne cap, és la que toca pel curs
+    else if(t.id==='paresLletra'){ if(t.value) p.lletra = t.value; else delete p.lletra; saveProfiles(); avisa('Lletra canviada.'); return; }
+    else return;
+    document.getElementById('paresTemari').innerHTML = temariHTML(p);
+    if(t.id==='paresMira') document.getElementById('paresMira').focus();
+  });
 
   // ---------- GESTIÓ DE PERFILS ----------
 
@@ -7087,10 +7428,12 @@ button:disabled{cursor:default}
   function persistProfile(){
     if(!activeProfile || !state.area) return; // sense àrea no s'ha jugat res: no hi ha res a desar
     activeProfile.stars = state.stars;
-    const niv = nivellsPerfil(activeProfile);
-    niv[state.area] = { level: state.level, bestLevel: state.bestLevel };
-    activeProfile.level = state.level; // per a la targeta de perfil
-    activeProfile.bestLevel = Math.max(niv.mates.bestLevel, niv.lletres.bestLevel, niv.musica.bestLevel);
+    if(state.mode!=='repas'){
+      const niv = nivellsPerfil(activeProfile);
+      niv[state.area] = { level: state.level, bestLevel: state.bestLevel };
+      activeProfile.level = state.level;
+      activeProfile.bestLevel = Math.max(niv.mates.bestLevel, niv.lletres.bestLevel, niv.musica.bestLevel);
+    }
     activeProfile.history = state.history.slice(-200);
     activeProfile.lastPlayed = Date.now();
     saveProfiles();
@@ -7108,19 +7451,6 @@ button:disabled{cursor:default}
       nen.querySelector('.placa').textContent = p.name;
       nen.onclick = ()=> startGame(p);
       card.appendChild(nen);
-      const del = document.createElement('button');
-      del.className = 'treu';
-      del.innerHTML = DIBUIX.ico('tanca');
-      del.title = 'Esborrar perfil';
-      del.setAttribute('aria-label', `Esborrar el perfil de ${p.name}`);
-      del.onclick = ()=>{
-        if(confirm(`Segur que vols esborrar el perfil de ${p.name}? Es perdran les seves estrelles.`)){
-          profiles.splice(idx,1);
-          saveProfiles();
-          renderProfileScreen();
-        }
-      };
-      card.appendChild(del);
       cards.appendChild(card);
     });
     const add = document.createElement('li');
@@ -7202,6 +7532,9 @@ button:disabled{cursor:default}
   // cap àrea desava les estrelles i l'historial de l'última partida al perfil nou.
   function carregaProgres(p){
     state.area = null;
+    state.mode = 'normal';
+    state.total = PREGUNTES_PER_BLOC;
+    state.streakCorrect = state.streakWrong = state.fastStreak = state.slowStreak = 0;
     state.stars = p.stars || 0;
     state.history = (p.history || []).slice();
     state.level = p.level || 1;
@@ -7231,15 +7564,21 @@ button:disabled{cursor:default}
   function pintaMapa(){
     const festa = llocsDeFesta(activeProfile), mon = monActiu();
     document.getElementById('areaTitol').textContent = festa.length===3 ? 'Tot el país fa festa!' : 'A què vols jugar?';
-    const llocs = [['musica','nota','escoltar, notes, cançons'], ['lletres','lletres','llegir, rimes, paraules'], ['mates','nums','comptar, sumar, restar']];
+    const llocs = [['mates','nums','comptar, sumar, restar'], ['lletres','lletres','llegir, rimes, paraules'], ['musica','nota','escoltar, notes, cançons']];
     document.getElementById('bandes').innerHTML = llocs.map(([area, icona, que])=>{
       const ar = LLOC[area];
-      return `<li><button class="banda" data-area="${ar}" data-juga="${area}">${DIBUIX.banda(ar, mon, ar==='eco' ? 'xMidYMid' : 'xMidYMin')}${festa.includes(area) ? DIBUIX.garlanda(window.innerWidth>700 ? 900 : 400, 'garl', ar) : ''}<span class="rotul">${DIBUIX.ico(icona)}<span><b class="lectura">${AREES[area].nom}</b><span>${que}</span></span></span></button></li>`;
+      return `<li><button class="banda" data-area="${ar}" data-juga="${area}">${DIBUIX.banda(ar, mon, ar==='cim' ? 'xMidYMid' : 'xMidYMin')}${festa.includes(area) ? DIBUIX.garlanda(window.innerWidth>700 ? 900 : 400, 'garl', ar) : ''}<span class="rotul">${DIBUIX.ico(icona)}<span><b class="lectura">${AREES[area].nom}</b><span>${que}</span></span></span></button></li>`;
     }).join('');
+    const n = Math.min(repasDe(activeProfile).length, PREGUNTES_PER_BLOC);
+    document.getElementById('repasBtn').innerHTML = `${DIBUIX.ico('repeteix')}Tornem-hi${n ? `<i>${n}<span class="sr"> per repassar</span></i>` : ''}`;
   }
 
-  function triaArea(area){
+  // Sense tema, una ronda de tota l'àrea; amb tema (la posició a temesDe), només d'aquell
+  function triaArea(area, tema){
     state.area = area;
+    state.mode = tema===undefined ? 'normal' : 'tema';
+    state.tema = tema===undefined ? null : tema;
+    state.total = PREGUNTES_PER_BLOC;
     const p = activeProfile;
     const niv = nivellsPerfil(p)[area];
     state.level = niv.level || 1;
@@ -7257,19 +7596,20 @@ button:disabled{cursor:default}
     obrePartida();
   }
 
-  // Reinicia el progrés del perfil actiu (estrelles, nivell i historial),
-  // però conserva el perfil (nom, mascota, edat).
-  function resetProgress(){
-    if(!activeProfile) return;
-    if(!confirm(`Segur que vols reiniciar el progrés de ${activeProfile.name}? Les estrelles i el nivell tornaran a començar de zero.`)) return;
-    activeProfile.stars = 0;
-    activeProfile.level = 1;
-    activeProfile.bestLevel = 1;
-    activeProfile.nivells = { mates:{level:1,bestLevel:1}, lletres:{level:1,bestLevel:1}, musica:{level:1,bestLevel:1} };
-    activeProfile.history = [];
-    delete activeProfile.festa;
+  // Torna a començar de zero un perfil, però en conserva el nom, la mascota, el curs i la lletra
+  function resetProgress(p){
+    if(!confirm(`Segur que vols reiniciar el progrés de ${p.name}? Les estrelles, els nivells i les troballes tornaran a començar de zero.`)) return false;
+    p.stars = 0;
+    p.level = 1;
+    p.bestLevel = 1;
+    p.nivells = { mates:{level:1,bestLevel:1}, lletres:{level:1,bestLevel:1}, musica:{level:1,bestLevel:1} };
+    p.history = [];
+    p.practica = {};
+    p.setmanes = {};
+    p.repas = [];
+    delete p.festa;
     saveProfiles();
-    startGame(activeProfile);
+    return true;
   }
 
   function showProfileScreen(){
@@ -7280,7 +7620,7 @@ button:disabled{cursor:default}
   }
 
   document.getElementById('nextBtn').addEventListener('click', ()=>{
-    if(state.blockAnswered >= PREGUNTES_PER_BLOC){ openBlockEnd(); }
+    if(state.blockAnswered >= state.total){ openBlockEnd(); }
     else { newRound(); }
   });
   document.getElementById('blockAgain').addEventListener('click', startBlock);
@@ -7292,9 +7632,17 @@ button:disabled{cursor:default}
   });
   document.getElementById('exitBtn').addEventListener('click', showAreaScreen);
   document.getElementById('speakBtn').addEventListener('click', ()=>{ if(state.current) speak(state.current.question); });
-  document.getElementById('dashboardBtn').addEventListener('click', openDashboard);
-  document.getElementById('dashboardClose').addEventListener('click', showAreaScreen);
-  document.getElementById('dashboardReset').addEventListener('click', resetProgress);
+  document.getElementById('quadernBtn').addEventListener('click', obreQuadern);
+  document.getElementById('temaBtn').addEventListener('click', obreTemes);
+  document.getElementById('repasBtn').addEventListener('click', obreTornemHi);
+  document.querySelectorAll('[data-al-mapa]').forEach(b=>b.addEventListener('click', showAreaScreen));
+  ['quadernCos','temaCos'].forEach(id=>document.getElementById(id).addEventListener('click', e=>{
+    const b = e.target.closest('[data-tema]');
+    if(!b) return;
+    const [area, i] = b.dataset.tema.split(':');
+    triaArea(area, Number(i));
+  }));
+  document.getElementById('repasCos').addEventListener('click', e=>{ if(e.target.closest('[data-comenca-repas]')) comencaRepas(); });
   document.getElementById('switchBtn').addEventListener('click', showProfileScreen);
   document.getElementById('pfCancel').addEventListener('click', ()=>{
     document.getElementById('profileForm').style.display = 'none';
@@ -7322,8 +7670,11 @@ button:disabled{cursor:default}
       document.getElementById('speakBtn').style.display = 'none';
     }
     actualitzarBotoSo();
-    [['speakBtn','veu'],['exitBtn','tanca'],['dashboardBtn','quadern'],['dashboardClose','enrere'],['parentClose','enrere']]
+    [['speakBtn','veu'],['exitBtn','tanca'],['parentClose','enrere']]
       .forEach(([id, icona])=>{ document.getElementById(id).innerHTML = DIBUIX.ico(icona); });
+    document.querySelectorAll('[data-al-mapa]').forEach(b=>{ b.innerHTML = DIBUIX.ico('enrere'); });
+    document.getElementById('temaBtn').innerHTML = DIBUIX.ico('brúixola') + 'Tria un tema';
+    document.getElementById('quadernBtn').innerHTML = DIBUIX.ico('quadern') + 'El meu quadern';
     document.getElementById('estrellaIco').innerHTML = DIBUIX.estrella;
     document.getElementById('parentBtn').innerHTML = DIBUIX.ico('pares') + 'Zona de pares';
     profiles = loadProfiles();

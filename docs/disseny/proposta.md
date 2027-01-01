@@ -144,7 +144,7 @@ En confirmar amb «Ja està» en els exercicis d'ordenar, caldrà adaptar la pro
 
 ## 6. Què has de decidir
 
-1. **La direcció.** L'1-1-2027 es van comparar tres camins (`alternatives.html`) i van agradar el paisatge i la festa major. `barreja.html` és el prototip sencer que els ajunta, **aprovat i aplicat a `index.html`** el mateix dia (falten el quadern, el repàs, triar tema i la resta de la zona de pares):
+1. **La direcció.** L'1-1-2027 es van comparar tres camins (`alternatives.html`) i van agradar el paisatge i la festa major. `barreja.html` és el prototip sencer que els ajunta, **aprovat i aplicat a `index.html`** el mateix dia, també amb el quadern, el repàs, triar tema i la zona de pares. Després, l'usuari va demanar l'ordre Números, Lletres, Música: al joc, Números és la muntanya i Música, el mar (al prototip és al revés):
 
    ![El país en festes](captures/7-pais-en-festes.png)
 
@@ -154,7 +154,7 @@ En confirmar amb «Ja està» en els exercicis d'ordenar, caldrà adaptar la pro
    - Els llocs on s'ha fet una ronda durant la setmana queden amb banderoles. Amb els tres, tot el país fa festa.
 2. ~~Atles des de 5è, o des de 4t?~~ **Decidit: des de 5è.**
 3. ~~Lletra per defecte~~ **Decidit:** pal a Infantil, lligada de 1r a 3r i impremta de 4t a 6è. Es pot canviar a cada perfil.
-4. **Esborrar i reiniciar només a la zona de pares?** Ho recomano. Ara són a les pantalles de les nenes.
-5. **«Un 80 % en 10 preguntes» per dir «ja ho domina»**, et sembla bé?
+4. ~~Esborrar i reiniciar~~ **Fet:** només a la zona de pares, com al prototip.
+5. **«Un 80 % en 10 preguntes» per dir «ja ho domina»**: aplicat així, es pot canviar.
 6. **Vols el límit de temps?** És l'única funció que limita el joc.
 7. ~~El nom~~ **Decidit:** «El Món Màgic», perquè ja hi ha lletres i música.

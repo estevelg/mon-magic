@@ -62,7 +62,7 @@ function carregaJoc() {
   if (!script.includes(ancora)) throw new Error('index.html ha canviat: no trobo l\'àncora de l\'init');
   const codi = script.replace(
     ancora,
-    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound, MOTS, RIMES, FRASES, soInicial, primeraLletra,\n    genRobotF, genIgualtatF, genBalancaBlocsF, genCoordenadesF, genCompletaCompasF, genValorXifraF, genCanviF, genSectorsF, genAtzarF, genFraccioF, genArrodonirF, genRestaVisualF, genDivF, genMitjanaF, genCalendariF, genSoInicialF, genComptaMotsF, genModaF, genOrdinalF, genOpTeclatF, QUE_ES_TREBALLA, queEsTreballaHTML,\n    startGame, triaArea, showProfileScreen, resetProgress, lletraDe, esLiteral, openBlockEnd};\n' + ancora
+    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound, MOTS, RIMES, FRASES, soInicial, primeraLletra,\n    genRobotF, genIgualtatF, genBalancaBlocsF, genCoordenadesF, genCompletaCompasF, genValorXifraF, genCanviF, genSectorsF, genAtzarF, genFraccioF, genArrodonirF, genRestaVisualF, genDivF, genMitjanaF, genCalendariF, genSoInicialF, genComptaMotsF, genModaF, genOrdinalF, genOpTeclatF, QUE_ES_TREBALLA, queEsTreballaHTML,\n    startGame, triaArea, showProfileScreen, resetProgress, lletraDe, esLiteral, openBlockEnd, handleAnswer, newRound, comencaRepas, temesDe, comVa, practicaDe, repasDe, rondaDe, clauSetmana, llegeixCopia, TROBALLES};\n' + ancora
   );
 
   const elements = new Map();
@@ -484,7 +484,11 @@ describe('el desglossament per als pares', () => {
         for (const gen of mapa[curs]) for (let nivell = 1; nivell <= 3; nivell++) for (const r of rondes(gen, nivell, 60)) surten.add(r.type);
         const descrits = linies.flatMap((l) => l[0]);
         expect([...new Set(descrits)].sort(), `${curs}/${area}`).toEqual([...surten].sort());
-        for (const [, que, com] of linies) {
+        expect(linies.length, `${curs}/${area}: falten troballes per a tants temes`).toBeLessThanOrEqual(joc.TROBALLES[area].length);
+        expect(new Set(linies.map((l) => l[3])).size, `${curs}/${area}: noms de tema repetits`).toBe(linies.length);
+        for (const [, que, com, nom] of linies) {
+          expect(nom.length, que).toBeGreaterThan(3);
+          expect(nom.length, `nom de tema massa llarg: ${nom}`).toBeLessThanOrEqual(26);
           expect(que.length, que).toBeGreaterThan(5);
           expect(que.length, `massa llarg per llegir-ho d'un cop d'ull: ${que}`).toBeLessThanOrEqual(115);
           expect(com.length, que).toBeGreaterThan(5);
@@ -591,7 +595,98 @@ describe('el progrés no es perd ni es barreja entre perfils', () => {
   it('reiniciar el progrés es manté en sortir', () => {
     const j = carregaJoc();
     const a = perfil('A', 73);
-    j.startGame(a); j.triaArea('mates'); j.resetProgress(); j.showProfileScreen();
+    j.startGame(a); j.triaArea('mates'); j.showProfileScreen();
+    j.resetProgress(a);
+    j.startGame(a); j.showProfileScreen();
     expect([a.stars, a.history.length, a.nivells.mates.bestLevel]).toEqual([0, 0, 1]);
+  });
+});
+
+// ---------- El quadern, el repàs i la tria de tema ----------
+describe('el quadern, «Tornem-hi» i «Tria un tema»', () => {
+  const nou = (curs = 'p2') => ({ name: 'Prova', avatar: '🦊', curs, stars: 0, level: 1, bestLevel: 1, history: [] });
+  const respon = (j, be) => { const r = j.state.current; j.handleAnswer(be ? r.answer : '(una altra)', null); return r; };
+
+  it('cada tema de cada curs dona rondes del seu tipus a tots els nivells', () => {
+    for (const curs of CURSOS) for (const area of Object.keys(AREES)) for (const t of joc.temesDe(curs, area)) for (const nivell of [1, 2, 3]) {
+      joc.state.level = nivell;
+      const usos = new Map(), vistes = new Set();
+      for (let i = 0; i < 10; i++) {
+        const r = joc.rondaDe(area, curs, t.tipus, usos, vistes);
+        expect(r, `${curs}/${area} «${t.nom}» nivell ${nivell}`).toBeTruthy();
+        expect(t.tipus).toContain(r.type);
+      }
+      // cap tema pot ser sempre la mateixa pregunta
+      expect(vistes.size, `${curs}/${area} «${t.nom}» nivell ${nivell}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('també cada tipus sol, que és el que demana el repàs', () => {
+    for (const curs of CURSOS) for (const area of Object.keys(AREES)) for (const tipus of joc.temesDe(curs, area).flatMap((t) => t.tipus)) for (const nivell of [1, 2, 3]) {
+      joc.state.level = nivell;
+      expect(joc.rondaDe(area, curs, [tipus], new Map(), new Set())?.type, `${curs}/${area}/${tipus} nivell ${nivell}`).toBe(tipus);
+    }
+  });
+
+  it('la troballa es guanya amb deu preguntes, encertades o no, i no es perd', () => {
+    const j = carregaJoc(), p = nou();
+    j.startGame(p); j.triaArea('mates', 0);
+    const tema = j.temesDe('p2', 'mates')[0];
+    for (let i = 0; i < 10; i++) {
+      expect(j.comVa(p, 'p2', 'mates', tema).trobada).toBe(false);
+      expect(tema.tipus).toContain(respon(j, i % 2 === 0).type);
+      if (i < 9) j.newRound();
+    }
+    expect(j.comVa(p, 'p2', 'mates', tema)).toMatchObject({ fetes: 10, encerts: 5, trobada: true, estat: 'p' });
+    expect(j.state.trobades.map((t) => t.nom)).toEqual([tema.nom]);
+    expect(p.setmanes[j.clauSetmana(0)]).toBe(10);
+    // en canviar de curs, les d'abans hi continuen sent
+    p.curs = 'p3';
+    expect(j.comVa(p, 'p2', 'mates', tema).trobada).toBe(true);
+  });
+
+  it('«ja ho domina» vol deu preguntes i un 80% d\'encerts', () => {
+    const tema = joc.temesDe('p2', 'mates')[3], com = (d) => joc.comVa({ curs: 'p2', practica: { p2: { mates: { rellotge: d } } } }, 'p2', 'mates', tema).estat;
+    expect(com([9, 9, '111111111'])).toBe('p');
+    expect(com([10, 8, '1111111100'])).toBe('d');
+    expect(com([10, 7, '1111111000'])).toBe('p');
+    expect(com([40, 18, '1111111111'])).toBe('d'); // compten les últimes, no els errors del principi
+  });
+
+  it('el que es falla va al repàs, i en surt quan s\'encerta allà', () => {
+    const j = carregaJoc(), p = nou();
+    j.startGame(p); j.triaArea('mates');
+    p.nivells.mates.level = 3; j.triaArea('mates');
+    const fallada = respon(j, false);
+    expect(j.repasDe(p)).toMatchObject([{ curs: 'p2', area: 'mates', tipus: fallada.type, nivell: 3 }]);
+    j.showProfileScreen(); j.startGame(p);
+    const abans = JSON.stringify(p.nivells);
+    j.comencaRepas();
+    expect([j.state.total, j.state.level, j.state.current.type]).toEqual([1, 3, fallada.type]);
+    respon(j, false);
+    expect(j.repasDe(p)[0].nivell, 'si torna a fallar, baixa una mica').toBe(2);
+    j.comencaRepas(); respon(j, true);
+    expect(j.repasDe(p)).toEqual([]);
+    j.showProfileScreen();
+    expect(JSON.stringify(p.nivells), 'el repàs no toca els nivells').toBe(abans);
+    expect(p.stars).toBe(1);
+  });
+
+  it('un perfil d\'abans comença el quadern amb el que té a l\'historial', () => {
+    const p = { ...nou(), history: Array.from({ length: 12 }, () => ({ level: 1, correct: true, type: 'rellotge', area: 'mates' })).concat({ level: 1, correct: true, type: 'volum', area: 'mates' }) };
+    expect(joc.practicaDe(p)).toEqual({ p2: { mates: { rellotge: [12, 12, '1111111111'] } } });
+  });
+
+  it('la còpia es recupera igual, i un fitxer estrany no fa mal', () => {
+    const j = carregaJoc(), p = nou();
+    j.startGame(p); j.triaArea('lletres');
+    for (let i = 0; i < 10; i++) { respon(j, i % 3 > 0); if (i < 9) j.newRound(); }
+    j.openBlockEnd(); j.showProfileScreen();
+    const copia = (perfils) => JSON.stringify({ joc: 'mon-magic', versio: 1, perfils });
+    const net = (x) => JSON.parse(JSON.stringify(x));
+    expect(net(j.llegeixCopia(copia([p])))).toEqual([net(p)]);
+    for (const dolent of ['hola', '[]', '{}', copia([]), copia([null]), copia([{ name: 'X', curs: 'p9' }]), copia([{ name: 7, curs: 'p1' }])]) expect(j.llegeixCopia(dolent), dolent).toBe(null);
+    const rar = net(j.llegeixCopia(copia([{ name: 'Un nom llarguíssim de debò', curs: 'p1', avatar: '<img>', stars: -3, level: 99, lletra: 'x', history: [{ type: '<b>', area: 'mates' }, { type: 'suma', area: 'x' }, 3], practica: { p1: { mates: { suma: [5, 9, 'a1b0'], constructor: [1, 1, '1'] } } }, repas: [{ curs: 'p1', area: 'mates', tipus: 'no' }], setmanes: { '<i>': 3 } }])))[0];
+    expect(rar).toEqual({ name: 'Un nom llarguís', avatar: '🦊', curs: 'p1', stars: 0, level: 3, bestLevel: 1, nivells: {}, history: [], practica: { p1: { mates: { suma: [5, 5, '10'] } } }, setmanes: {}, repas: [] });
   });
 });

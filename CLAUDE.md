@@ -112,32 +112,23 @@ El joc ja té implementat:
    als cursos alts es dona més temps perquè les operacions són més llargues).
 4. **Persistència per perfil**: estrelles, nivell, millor nivell i historial es desen
    a `localStorage` (clau `mates-profiles`). Si `localStorage` no està disponible o les
-   dades són corruptes, el joc arrenca de zero sense petar. Hi ha un botó
-   "🔄 Reiniciar el progrés" al dashboard que reinicia el perfil actiu (conservant nom,
-   mascota i edat), amb confirmació prèvia. *(Reescrit de `window.storage` a
-   `localStorage` el 2026-07-12.)*
+   dades són corruptes, el joc arrenca de zero sense petar. Reiniciar el progrés i
+   esborrar un perfil es fa **només a la zona de pares**, amb confirmació.
 5. **Text-to-speech en català** (botó 🔊), amb workarounds per bugs de Chrome. Es
    detecta si l'entorn permet la veu i, si no, s'amaga el botó.
-6. **Dashboard** d'estadístiques per perfil (encerts, temps mitjà, evolució de nivell).
+6. **El quadern** (substitueix el dashboard des del 2027-01-01): vegeu el punt 19.
 7. **Mascota animada** i **confeti** en encertar (sense confeti a 5è i 6è); reforç sempre
    positiu en fallar.
-8. **Zona de pares** (2026-07-13): enllaç discret ("👨‍👩‍👧 Zona de pares") al peu de la
-   pantalla "Qui juga avui?", **sense PIN** (decisió de l'usuari). Mostra, per a cada
-   perfil: estrelles, nivell actual i màxim, última partida (camp `lastPlayed`,
-   timestamp que s'actualitza a `persistProfile`), preguntes/encerts/temps mitjà,
-   barres per tipus de repte, gràfic d'evolució i un suggeriment "per reforçar"
-   (tipus amb ≥5 respostes i <60% d'encerts). Reutilitza `computeStats`,
-   `typeBarsHTML` i `drawEvolutionChart`, compartits amb el dashboard de les nenes.
-   Des del 2026-07-13 també permet **canviar el curs** de cada perfil amb un
-   selector (pensat per al pas de curs al setembre).
-   Des del 2027-01-01, cada targeta té un desplegable **"Què es treballa a...?"**
-   que segueix el curs del perfil, i al final hi ha una targeta per consultar
-   qualsevol curs sense canviar el de ningú. Els textos són al banc
-   `QUE_ES_TREBALLA` (sota `GENS_MUSICA`): per curs i àrea, línies
-   `[tipus que descriu, QUÈ es pregunta, COM es respon]`. Han de ser certs
-   respecte als generadors: si s'afegeix un repte o es canvia un rang, cal
-   repassar-los. El test falla si un `type` queda sense descriure, però no pot
-   comprovar els rangs que diu el text.
+8. **Zona de pares**: enllaç discret al peu de la portada, **sense PIN** (decisió de
+   l'usuari). Una pestanya per perfil (`pintaPares`) amb: preguntes, encerts, estrelles i
+   nivells; què li convé practicar (i un botó per posar-ho a «Tornem-hi»); **què es treballa
+   al curs**, amb l'estat de cada tema; preguntes per setmana; detall per repte; evolució del
+   nivell; canvi de curs i de lletra; imprimir l'informe; desar i recuperar una còpia.
+   Els textos de «què es treballa» són al banc `QUE_ES_TREBALLA` (sota `GENS_MUSICA`): per
+   curs i àrea, línies `[tipus que descriu, QUÈ es pregunta, COM es respon, nom curt]`. Han
+   de ser certs respecte als generadors: si s'afegeix un repte o es canvia un rang, cal
+   repassar-los. El test falla si un `type` queda sense descriure, però no pot comprovar
+   els rangs que diu el text.
 9. **Navegació**: botó "↩️ Torna enrere" al formulari de perfil nou (visible només
    si ja existeix algun perfil); al mapa, el botó amb la mascota i el nom
    desa i torna a la selecció de jugadora; a la partida, la ✕ torna al mapa.
@@ -309,7 +300,12 @@ El joc ja té implementat:
     `docs/disseny/barreja.html` (la proposta és a `docs/disseny/proposta.md`).
     - **Tres mirades** segons el curs (`monActiu()` → `body[data-mon]`): `paisatge` a
       Infantil, `mapa` de 1r a 4t, `atles` a 5è i 6è. Cada àrea és un lloc (`LLOC`):
-      Números = la cala, Lletres = la fageda, Música = la vall de l'Eco.
+      Números = la muntanya (`cim`), Lletres = la fageda, Música = el mar (`cala`), sempre en
+      aquest ordre, de dalt a baix. Cada paisatge porta detalls de la seva àrea: banderes i
+      senyals amb números, fulles amb lletres, i veles i un far amb música.
+    - **Moviments** petits i lents (`.bressa`, `.oneja`, `.passa`, `.cau`, `.sona`), demanats
+      per l'usuari «sense marejar»: durant les preguntes gairebé tot està quiet, l'atles no
+      es mou, i s'aturen amb `prefers-reduced-motion`.
     - **Lletra** (`lletraDe(p)` → `body[data-lletra]`): de pal a Infantil, lligada de 1r a
       3r i d'impremta de 4t a 6è; es pot canviar per perfil a la zona de pares (`p.lletra`).
       `esLiteral(r)` marca els reptes que s'han de veure sense passar a majúscules ni a
@@ -323,8 +319,21 @@ El joc ja té implementat:
     - `mostra(id)` ensenya una sola pantalla alhora (`PANTALLES`). Si una resposta no hi
       cap, `encaixa()` canvia les columnes; si l'exercici és alt, la franja s'encongeix (`.curt`).
     - A «ordenar» ara es confirma amb «Ja està!» i una peça posada es pot treure.
-    - **Falta la tercera part**: el quadern amb les troballes, «Tornem-hi» (repàs),
-      «Tria un tema» i la resta de funcions noves de la zona de pares.
+19. **Quadern, «Tornem-hi» i «Tria un tema»** (2027-01-01), als tres botons de sota el mapa:
+    - Un **tema** és una línia de `QUE_ES_TREBALLA` (`temesDe(curs, àrea)`), i cada tema amaga
+      una **troballa** (`TROBALLES`, dibuixos a `OBJ`) que es guanya amb 10 preguntes,
+      encertades o no, i no es perd mai. Si un curs té més temes que troballes, cal dibuixar-ne.
+    - `p.practica[curs][àrea][tipus] = [fetes, encerts, últimes deu]`; `comVa()` en treu l'estat.
+      «Ja ho domina» = 10 preguntes o més i un 80% d'encerts a les últimes. Als perfils
+      d'abans, comença amb el que hi ha a l'historial.
+    - `state.mode`: `normal`, `tema` (només els tipus d'un tema, adapta el nivell com sempre) o
+      `repas` (`p.repas`: tipus i nivell del que s'ha fallat, mai la pregunta exacta; màxim 12).
+      El repàs barreja àrees i **no toca cap nivell**; una ronda pot tenir menys de 10 preguntes
+      (`state.total`), i el castell s'hi adapta.
+    - `rondaDe()` tria rondes d'uns tipus concrets evitant repetir preguntes.
+    - `p.setmanes` = preguntes per setmana (les sis últimes). `llegeixCopia()` valida i neteja
+      el fitxer importat: si s'afegeix un camp al perfil, cal que hi passi, o es perdria.
+    - **Pendent de decidir**: límit de temps de joc i jugar sense connexió.
 
 ## Restriccions pedagògiques (NO trencar)
 
@@ -376,7 +385,7 @@ npm test
 
 ## Convencions
 
-- Un sol fitxer per ara (`index.html`, ~7.200 línies i uns 430 KB, 65 dels quals són les
+- Un sol fitxer per ara (`index.html`, ~7.500 línies i uns 455 KB, 65 dels quals són les
   fonts incrustades), més `test/generadors.test.js`. Si es modularitza, documentar-ho aquí.
 - Codi i comentaris en català.
 - Prioritzar sempre la solució més senzilla, més visual i més adequada per a nenes de
