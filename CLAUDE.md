@@ -37,17 +37,22 @@ El joc ja té implementat:
      (subitització) i trens llarg/curt. 2-3 opcions de resposta. Des del
      2026-07-26: on és (dins/fora i a dalt/a baix), quin és igual, toca'ls tots i
      ordena els grups de menys a més.
+     +2027-01-01: dia i nit, i què va primer.
    - **I4**: el conjunt "petits" original (comptar fins a 10, sumes/restes visuals
      petites, formes, colors, patrons, gran/petit, busca el número, problemes ≤10)
      més els reptes de varietat afegits el 2026-07-13: quin és diferent, toca el
      color, el dau i trens llarg/curt. 2-3 opcions. Des del 2026-07-26: on és,
      toca'ls tots, ordenar grups, el nombre d'abans i el de després (≤10) i sumar
      els punts de dos daus.
+     +2027-01-01: primer/segon/últim, la balança (què pesa més) i ordenar una
+     història.
    - **I5**: comptar fins a 20 (també amb distractors barrejats), sumes/restes
      visuals ≤10, ordenar 3 nombres ≤10, seqüències +1, busca el número fins a 15,
      més quin és diferent, toca el color, el dau i trens llarg/curt. Des del
      2026-07-26: abans i després (≤20), quants en falten per arribar al total,
      ordenar 4 nombres tocant-los, toca'ls tots i els dos daus.
+     +2027-01-01: ordinals, mesurar amb blocs, ordenar una història i el robot
+     que segueix fletxes.
    - **1r (`p1`)**: el conjunt "grans" original, **INTACTE** (especificació exacta
      a `docs/prompt-original.md`): sumes/restes ≤20 sense portar, incògnita,
      dobles/meitats, comparar ≤99, seqüències, geometria, rellotge en punt,
@@ -56,6 +61,8 @@ El joc ja té implementat:
      temari de 1r: descomposició en desenes i unitats d'11 a 20 (hi faltava),
      abans i després fins a 99, ordenar nombres tocant-los i sumes/restes amb
      teclat numèric, amb els mateixos rangs per nivell que `genAddition`.
+     El 2027-01-01 s'hi van afegir (també sense tocar els originals) igualtats
+     certes o falses, pesar amb blocs i el robot.
    - **2n**: sumes/restes fins a 200 (sense portar al nivell 1, portant després),
      taules del 2/5/10, dobles/meitats ≤50, parells i senars, comparar/ordenar
      ≤999, seqüències de 2/5/10 en 10, rellotge en punt i la mitja en notació
@@ -66,27 +73,38 @@ El joc ja té implementat:
      de vocal ("Dos quarts d'una", "Dos quarts d'onze"). Des del 2026-07-26:
      gràfics de pictogrames, toca els múltiples de 2/5/10, operacions amb teclat
      i el calendari (dies de la setmana i mesos).
+     +2027-01-01: valor de les xifres, polígons, cossos geomètrics, atzar
+     (segur/potser/impossible), equilibrar una igualtat i el robot (triar el
+     camí). Al nivell 3 també surt la taula del 3.
    - **3r**: sumes/restes ≤999 portant, totes les taules, divisió exacta,
      fraccions (identificar i fracció de quantitat), rellotge digital (quarts i de
      5 en 5 minuts), mesures (m/cm/km/mm), perímetre, problemes de dos passos.
      Des del 2026-07-26: simetria (eix vertical, amb lletres), quanta estona
      passa, gràfics amb diferències i operacions amb teclat.
+     +2027-01-01: valor de les xifres, el canvi d'una compra i el robot amb
+     bucles.
    - **4t**: nombres ≤99.999, multiplicació per una xifra amb factors de 2 xifres,
      divisió amb residu, fraccions (comparar i equivalents), decimals amb dècims,
      angles (recte/agut/obtús), àrea del rectangle, mesures (kg/g, l/ml, h/min).
      Des del 2026-07-26: cossos geomètrics (cub, esfera, cilindre, con,
      piràmide), arrodonir a la desena i a la centena, divisions amb teclat i
      toca els múltiples.
+     +2027-01-01: valor de les xifres, el canvi amb cèntims, la moda, rectes
+     paral·leles i perpendiculars, atzar i el robot amb bucles.
    - **5è**: decimals amb centèsims (comparar/sumar/restar), fraccions (suma amb
      el mateix denominador, de quantitats), múltiples i divisors, percentatges
      (50/25/10/20), operacions combinades (prioritat), mitjana, àrea del rectangle
      i del triangle. Des del 2026-07-26: atzar i probabilitat (segur / possible /
      impossible), arrodonir decimals, unitats de temps i toca els divisors.
+     +2027-01-01: coordenades (primer quadrant), gràfics de sectors,
+     fracció = decimal = percentatge i el robot amb condicions.
    - **6è**: operacions combinades amb parèntesis, decimals ×10/×100 i per enter,
      fraccions amb denominadors diferents senzills, percentatges amb descomptes,
      proporcionalitat, mitjana, temperatures (enters en context), múltiples i
      divisors, àrees. Des del 2026-07-26: volum del cub i de l'ortoedre,
      potències i arrels quadrades exactes, moda i mediana, i escales de plànol.
+     +2027-01-01: coordenades, equivalències fracció/decimal/percentatge, rang,
+     radi i diàmetre, i el robot amb condicions.
 3. **Dificultat adaptativa** (3 nivells dins de cada curs): puja/baixa sola segons
    encerts, errors i velocitat de resposta. Els llindars de temps depenen de
    l'etapa del curs (`TEMPS_ETAPA`: infantil / cicle inicial / mitjà / superior —
@@ -110,6 +128,14 @@ El joc ja té implementat:
    `typeBarsHTML` i `drawEvolutionChart`, compartits amb el dashboard de les nenes.
    Des del 2026-07-13 també permet **canviar el curs** de cada perfil amb un
    selector (pensat per al pas de curs al setembre).
+   Des del 2027-01-01, cada targeta té un desplegable **"Què es treballa a...?"**
+   que segueix el curs del perfil, i al final hi ha una targeta per consultar
+   qualsevol curs sense canviar el de ningú. Els textos són al banc
+   `QUE_ES_TREBALLA` (sota `GENS_MUSICA`): per curs i àrea, línies
+   `[tipus que descriu, QUÈ es pregunta, COM es respon]`. Han de ser certs
+   respecte als generadors: si s'afegeix un repte o es canvia un rang, cal
+   repassar-los. El test falla si un `type` queda sense descriure, però no pot
+   comprovar els rangs que diu el text.
 9. **Navegació**: botó "↩️ Torna enrere" al formulari de perfil nou (visible només
    si ja existeix algun perfil); el botó 👧 desa i torna a la selecció de jugadora.
 10. **Sons** (2026-07-13): efectes generats amb Web Audio (cap fitxer d'àudio):
@@ -132,38 +158,51 @@ El joc ja té implementat:
     - **I3**: vocals (buscar, aparellar maj/min), primera lletra de paraules que
       comencen amb vocal, síl·labes picant de mans (1-2). +2026-07-26: quina
       paraula comença igual, amb quina lletra acaba, toca totes les lletres.
+      +2027-01-01: escolta i toca el dibuix (vocabulari).
     - **I4**: consonants en progressió Ludilletres (P M L S T N), síl·labes,
       primera lletra, rimes. +2026-07-26: comencen igual, toca la lletra i
       formar la paraula ordenant-ne les lletres.
+      +2027-01-01: escolta i toca, i endevinalles.
     - **I5**: tot l'abecedari (al nivell 3, sense mostrar la lletra: cal
       reconèixer-la pel nom), majúscula/minúscula, síl·labes, rimes, primeres
       lectures de mots. +2026-07-26: formar la paraula, comptar les paraules
       d'una frase, toca els mots de tantes síl·labes i l'última lletra.
+      +2027-01-01: endevinalles i quina paraula és més llarga.
     - **1r**: llegir el mot, la lletra amagada (P_MA), síl·labes, rimes,
       article el/la, singular/plural. +2026-07-26: formar la paraula, masculí o
       femení, ordenar la frase tocant paraula per paraula i comptar paraules.
+      +2027-01-01: comprensió de textos d'una o dues frases, majúscula i punt.
     - **2n**: ordenar frases curtes, ordre alfabètic, l'intrús, ortografia
       ca-que-qui/ga-gue-gui. +2026-07-26: ordenar la frase tocant, quin signe de
       puntuació falta, comptar paraules, toca els mots d'un camp i el gènere.
+      +2027-01-01: comprensió inicial, i majúscules també als noms propis.
     - **3r**: sinònims i contraris, b/v i g/j, categoria gramatical
       (nom/verb/adjectiu), ordre alfabètic, ordenar frases. +2026-07-26:
       comprensió lectora, l'apòstrof (el/la/l'), famílies de paraules, ordenar
       la frase tocant i la puntuació.
+      +2027-01-01: connectors bàsics (perquè, però, després...).
     - **4t**: temps verbals (passat/present/futur), s/ss/c/ç/z,
       aguda/plana/esdrúixola, sinònims/contraris. +2026-07-26: comprensió
       lectora, definicions, conjugar un verb i famílies de paraules.
+      +2027-01-01: connectors bàsics i tipus de text.
     - **5è**: g/j, x/ix i l·l, accent gràfic, frases fetes, ordenar frases
       llargues. +2026-07-26: comprensió lectora amb textos llargs, definicions,
       famílies de paraules i toca els mots ben escrits.
+      +2027-01-01: connectors lògics, tipus de text, pronoms el/la/els/les,
+      formació de paraules i lectures d'inferència.
     - **6è**: h i dièresi, accentuació, frases fetes, temps verbals.
       +2026-07-26: comprensió lectora llarga, conjugació, toca els ben escrits i
       registre formal/informal.
-    - **Bancs de paraules curats a mà** (`MOTS` 99 mots, `RIMES` 31 grups,
+      +2027-01-01: connectors lògics, pronoms en/hi/ho, formació de paraules i
+      paraules amb dos significats.
+    - **Bancs de paraules curats a mà** (`MOTS` 99 mots, `RIMES` 32 grups,
       `SINONIMS` 30, `ANTONIMS` 30, `CAMPS` 13, `FRASES` 42, `ORTOGRAFIA` ~110
-      parells en 6 regles, `ACCENTS` 45, `FRASES_FETES` 26, `VERBS_TEMPS` 24,
+      parells en 6 regles, `ACCENTS` 45, `FRASES_FETES` 25, `VERBS_TEMPS` 24,
       `CATEGORIES` 30, i els afegits el 2026-07-26: `COMPRENSIO`, `DEFINICIONS`,
-      `PUNTUACIO`, `FAMILIES`, `VERBS_CONJUGATS`, `REGISTRE`): si s'hi afegeixen
-      entrades, revisar ortografia, síl·labes i apostrofació a mà. A `RIMES`,
+      `PUNTUACIO`, `FAMILIES`, `VERBS_CONJUGATS`, `REGISTRE`;
+      i el 2027-01-01: `COMPRENSIO_INICIAL`, `ENDEVINALLES`, `FRASES_NOMS`,
+      `CONNECTORS`, `TIPUS_TEXT`, `PRONOMS`, `FORMACIO_MOTS` i `POLISEMIA`): si
+      s'hi afegeixen entrades, revisar ortografia, síl·labes i apostrofació a mà. A `RIMES`,
       cada grup ha de tenir una terminació que no rimi amb la de cap altre grup:
       si no, un distractor podria ser una rima igualment vàlida.
     - **Nivell adaptatiu per àrea**: `p.nivells = {mates, lletres}` amb migració
@@ -185,6 +224,7 @@ El joc ja té implementat:
       cançons populars catalanes (reconèixer-les per un vers, llegit amb TTS).
       +2026-07-26: dos sons iguals o diferents, quin animal faria un so així
       d'agut o de greu, i quin dels tres sons era el més agut.
+      +2027-01-01: la música s'atura? (silenci, també a I4, I5 i 1r).
     - **I4-I5**: + agut/greu, la melodia puja o baixa, més notes per comptar,
       instruments bàsics (emoji). +2026-07-26: iguals o diferents, l'animal,
       el més agut, ritmes amb síl·labes rítmiques i ordenar sons de greu a agut.
@@ -193,21 +233,26 @@ El joc ja té implementat:
       percussió; el piano queda fora del joc de famílies expressament).
       +2026-07-26: dues melodies iguals o diferents, ritmes, ordenar sons i
       tocar totes les figures que valen els mateixos temps.
+      +2027-01-01: a 2n, silencis escrits i si la música accelera o frena.
     - **3r-4t**: pentagrama en clau de sol (SVG propi; 3r: do-sol, 4t: do-si),
       corxera, compassos 2/4-3/4-4/4, suma de temps de figures, la sardana i la
       cobla. +2026-07-26: quina nota falta a la sèrie, quina nota sona després
       del do (referència d'altura), quin compàs sona pels accents i ordenar
       figures de curta a llarga.
+      +2027-01-01: silencis escrits, accelera o frena (3r), creix o minva (4t),
+      veus i agrupacions, i omplir el compàs (4t).
     - **5è-6è**: tempo italià (adagio/andante/allegro), dinàmiques (p, f,
       crescendo), pentagrama fluid (fins a mi5), la cobla al detall (tenora,
       tible, flabiol), compositors (Pau Casals, Mozart, Beethoven, Vivaldi).
       +2026-07-26: intervals (2a/3a/5a/8a), acord major o menor, escala afinada
       o desafinada, i forma musical (tornada, estrofa, AABA, cànon).
+      +2027-01-01: omplir el compàs, melodia sola o amb acords, creix o minva i
+      agrupacions (5è), i més compositores.
     - **Ritmes**: `PATRONS_RITME` fa servir les síl·labes rítmiques d'escola
       (ta = negra, ta-a = blanca, ti-ti = dues corxeres).
     - Bancs: `INSTRUMENTS` (13), `FIGURES` (SVG propi, res d'Unicode musical),
       `CANCONS` (18 cançons populars catalanes), `TEMPO_DINAMIQUES` (17),
-      `CULTURA_COBLA` (12), `COMPOSITORS` (16), `FORMES_MUSICALS` i
+      `CULTURA_COBLA` (12), `COMPOSITORS` (19), `VEUS_AGRUPACIONS` (15), `FORMES_MUSICALS` i
       `ANIMALS_SO`. Les notes del pentagrama es dibuixen amb `pentagramaSVG(idx)`
       (índex diatònic 0=do4; sol4 cau a la segona línia, com toca en clau de
       sol). Compte: `NOTES_NOMS` repeteix els noms a la segona octava, així que
@@ -241,12 +286,31 @@ El joc ja té implementat:
     per cada 1.000) i —simulant els tocs— que els tres formats nous es puguin
     respondre de debò. Si es toca l'àncora `// init: carreguem perfils...`
     d'`index.html`, el test ho detecta i falla amb un missatge clar.
+    Des del 2027-01-01 també **torna a calcular la resposta** a partir del que es
+    veu (robot, balança, coordenades, compàs, canvi, igualtats, fraccions...) i
+    comprova la concordança del català i el desglossament per als pares.
+16. **Revisió amb el currículum oficial** (2027-01-01): `docs/curriculum.md` recull
+    la normativa vigent, el contrast per curs i àrea, els desajustos pendents de
+    decisió i **què no s'ha pogut verificar** (cap text oficial es va poder obrir
+    directament). S'hi van corregir errors de reptes existents: concordances,
+    distractors que també eren correctes, arrodoniments amb empat, angles obtusos
+    retallats, frases amb més d'un ordre vàlid i síl·labes mal comptades.
+    El **robot** (`genRobotF`) té quatre modes: `segueix`, `tria`, `bucle` i
+    `condicio`.
+
+17. **Error de progrés corregit** (2027-01-01): `persistProfile()` no desa res si
+    encara no s'ha triat cap àrea (`state.area` és `null`), i `startGame()` carrega
+    les dades del perfil amb `carregaProgres(p)`. Abans, entrar a un perfil i sortir
+    sense jugar li esborrava les estrelles o hi copiava les de l'altra jugadora.
+18. **Esbós de redisseny, pendent d'aprovació** (2027-01-01): `docs/disseny/esbos.html`
+    (prototip) i `docs/disseny/proposta.md`. No està aplicat a `index.html`.
 
 ## Restriccions pedagògiques (NO trencar)
 
 - **Cada curs ha de respectar el seu sostre curricular**: el mapa `GENS`
   d'`index.html` és la font de veritat, i el temari exacte de 1r és a
-  `docs/prompt-original.md` (el conjunt de 1r no es toca sense demanar-ho).
+  `docs/prompt-original.md` (el conjunt de 1r no es toca sense demanar-ho). La
+  relació amb el currículum oficial és a `docs/curriculum.md`.
 - No avançar contingut de cursos posteriors: res de multiplicar abans de 2n, res
   de portar-se abans de 2n, res de fraccions abans de 3r, res de decimals abans
   de 4t, i els nombres negatius només a 6è i en context de temperatura.
@@ -291,8 +355,8 @@ npm test
 
 ## Convencions
 
-- Un sol fitxer per ara (`index.html`, ~5.950 línies després de l'ampliació del
-  2026-07-26), més `test/generadors.test.js`. Si es modularitza, documentar-ho aquí.
+- Un sol fitxer per ara (`index.html`, ~7.400 línies després de l'ampliació del
+  2027-01-01), més `test/generadors.test.js`. Si es modularitza, documentar-ho aquí.
 - Codi i comentaris en català.
 - Prioritzar sempre la solució més senzilla, més visual i més adequada per a nenes de
   4-7 anys. Consultar abans de canviar contingut pedagògic, rangs, textos o colors.

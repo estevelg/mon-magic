@@ -249,6 +249,7 @@
   }
   /* Els formats que no són botons d'opció es pinten en bloc, no en graella */
   .options-grid.lliure{ display:block; }
+  .options-grid.amples{ grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
   .option-btn{
     font-family:inherit;
     font-size:1.25rem;
@@ -546,6 +547,7 @@
   }
   .bill{
     width:80px; height:46px; border-radius:8px;
+    font-size:1.5rem; white-space:nowrap;
     background:linear-gradient(120deg, #dfeee2, #bcd9c4);
     border:3px solid #8fbf9f;
     color:#3e7d5a;
@@ -786,6 +788,13 @@
   .parent-name{ font-weight:bold; font-size:1.05rem; }
   .parent-sub{ font-size:0.78rem; color:#7a7a9a; font-weight:bold; }
   .parent-types{ margin:10px 0; }
+  .parent-details{ margin-top:10px; border-radius:14px; background:#f4f7ff; padding:10px 12px; font-size:0.88rem; }
+  .parent-details summary{ cursor:pointer; font-weight:bold; padding:4px 0; }
+  .parent-area{ font-weight:bold; margin-top:10px; }
+  .parent-llista{ margin:4px 0 0; padding-left:18px; line-height:1.4; }
+  .parent-llista li{ margin-bottom:5px; }
+  .parent-llista span{ color:#7a7a9a; }
+  .parent-nota{ font-size:0.82rem; color:#7a7a9a; margin-top:6px; line-height:1.4; }
   .parent-tip{
     margin-top:10px;
     font-size:0.85rem;
@@ -796,6 +805,9 @@
   }
   @media (max-width:420px){
     .title{font-size:1.1rem;}
+    /* Dues files: si no, el botó de canviar de jugadora quedava fora de la pantalla */
+    .stats{ flex-wrap:wrap; gap:8px; }
+    .stats > *{ white-space:nowrap; }
     .question{font-size:1.1rem;}
     .visual-row{font-size:1.8rem;}
     .type-bar-label{ width:80px; font-size:0.75rem; }
@@ -969,7 +981,7 @@
                          '🍐','🍊','🍒','🐱','🐶','🐰','🦋','🐌','🐦','🌳','🚲','📚','🎁','🍄','🥕','🥚',
                          '🐧','🐑','🍦','🔑'];
   const SHAPE_NAMES = {circle:'Cercle', square:'Quadrat', triangle:'Triangle', rectangle:'Rectangle', star:'Estrella'};
-  const TYPE_LABELS = {suma:'Sumes', resta:'Restes', incognita:'Troba el número', dobles:'Dobles i meitats', compara:'Comparar', sequencia:'Seqüències', geometria:'Formes', rellotge:'Rellotge', comptar:'Comptar', colors:'Colors', mida:'Gran i petit', ordenar:'Ordenar nombres', problema:'Problemes', monedes:'Monedes', reconeixer:'Busca el número', multiplicacio:'Multiplicar', divisio:'Dividir', fraccions:'Fraccions', decimals:'Decimals', percentatge:'Percentatges', mesura:'Mesures', parell:'Parells i senars', operacions:'Operacions combinades', mitjana:'Mitjana', proporcio:'Proporcions', temperatura:'Temperatura', angles:'Angles', perimetre:'Perímetre i àrea', multiples:'Múltiples i divisors', diferent:'Quin és diferent', daus:'El dau', llargada:'Llarg i curt', posicio:'On és', igual:'Quin és igual', descomposicio:'Desenes i unitats', grafic:'Gràfics', calendari:'El calendari', simetria:'Simetria', cossos:'Cossos geomètrics', arrodonir:'Arrodonir', probabilitat:'Atzar i probabilitat', volum:'Volum', potencies:'Potències i arrels', estadistica:'Estadística', comprensio:'Comprensió lectora', registre:'Formal i informal', forma:'Forma musical', lletres:'Les lletres', sillabes:'Síl·labes', rimes:'Rimes', lectura:'Lectura', gramatica:'Gramàtica', frases:'Ordenar frases', intrus:'L\'intrús', sinonims:'Sinònims', antonims:'Contraris', ortografia:'Ortografia', alfabet:'Ordre alfabètic', accents:'Accentuació', frasesfetes:'Frases fetes', verbs:'Els verbs', qualitats:'Qualitats del so', oida:'Educació de l\'oïda', instruments:'Instruments', figures:'Figures musicals', pentagrama:'El pentagrama', compas:'El compàs', cancons:'Cançons', tempo:'Tempo i dinàmica', cultura:'Cultura musical', compositors:'Compositors'};
+  const TYPE_LABELS = {suma:'Sumes', resta:'Restes', incognita:'Troba el número', dobles:'Dobles i meitats', compara:'Comparar', sequencia:'Seqüències', geometria:'Formes', rellotge:'Rellotge', comptar:'Comptar', colors:'Colors', mida:'Gran i petit', ordenar:'Ordenar nombres', problema:'Problemes', monedes:'Monedes', reconeixer:'Busca el número', multiplicacio:'Multiplicar', divisio:'Dividir', fraccions:'Fraccions', decimals:'Decimals', percentatge:'Percentatges', mesura:'Mesures', parell:'Parells i senars', operacions:'Operacions combinades', mitjana:'Mitjana', proporcio:'Proporcions', temperatura:'Temperatura', angles:'Angles', perimetre:'Perímetre i àrea', multiples:'Múltiples i divisors', diferent:'Quin és diferent', daus:'El dau', llargada:'Llarg i curt', posicio:'On és', igual:'Quin és igual', descomposicio:'Desenes i unitats', grafic:'Gràfics', calendari:'El calendari', simetria:'Simetria', cossos:'Cossos geomètrics', arrodonir:'Arrodonir', probabilitat:'Atzar i probabilitat', volum:'Volum', potencies:'Potències i arrels', estadistica:'Estadística', comprensio:'Comprensió lectora', registre:'Formal i informal', forma:'Forma musical', lletres:'Les lletres', sillabes:'Síl·labes', rimes:'Rimes', lectura:'Lectura', gramatica:'Gramàtica', frases:'Ordenar frases', intrus:'L\'intrús', sinonims:'Sinònims', antonims:'Contraris', ortografia:'Ortografia', alfabet:'Ordre alfabètic', accents:'Accentuació', frasesfetes:'Frases fetes', verbs:'Els verbs', qualitats:'Qualitats del so', oida:'Educació de l\'oïda', instruments:'Instruments', figures:'Figures musicals', pentagrama:'El pentagrama', compas:'El compàs', cancons:'Cançons', tempo:'Tempo i dinàmica', cultura:'Cultura musical', compositors:'Compositors', temps:'El pas del temps', ordinals:'Primer, segon, tercer', igualtat:'Igualtats', robot:'El robot', coordenades:'Coordenades', vocabulari:'Vocabulari', connectors:'Connectors', formacio:'Formació de paraules', silencis:'Els silencis'};
 
   function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
   function pick(arr){ return arr[rand(0,arr.length-1)]; }
@@ -1445,6 +1457,15 @@
     };
   }
 
+  // "Quantes en queden?" si són galetes, i "En marxa 1" però "En marxen 3". Només
+  // marxen els animals: les pomes i les pilotes, les traiem.
+  function textResta(a, b, emoji){
+    const nom = emojiName(emoji);
+    const quants = FEMENINS_PLURAL.includes(nom) ? 'Quantes' : 'Quants';
+    const accio = categoriaEmoji(emoji)==='animal' ? (b===1 ? 'En marxa' : 'En marxen') : 'En traiem';
+    return `Hi havia ${a} ${nom}. ${accio} ${b}. ${quants} en queden?`;
+  }
+
   function genSubP(){
     const maxA = state.level===1 ? 5 : (state.level===2 ? 8 : 10);
     const a = rand(2, maxA);
@@ -1456,7 +1477,7 @@
     return {
       type:'resta',
       label:'Restes ➖',
-      question:`Hi havia ${a} ${emojiName(emoji)}. En marxen ${b}. Quants en queden?`,
+      question: textResta(a, b, emoji),
       visualHTML:`<div class="visual-row"><div class="group">${objs}</div></div>`,
       options,
       answer
@@ -1652,6 +1673,9 @@
       const objs = Array.from({length:a}, (_,i)=> i<b ? `<span style="opacity:0.25;text-decoration:line-through;">${emoji}</span>` : emoji).join('');
       visual = `<div class="visual-row"><div class="group">${objs}</div></div>`;
     }
+    // Amb nombres grans (2n i 3r) dibuixar-los tots ompliria pantalles senceres i
+    // no ajudaria a comptar: n'hi ha prou amb un dibuix que ambienti el problema.
+    if(maxSum>20) visual = `<div class="visual-row"><span style="font-size:3.4rem;">${emoji}</span></div>`;
     const options = uniqueOptions(answer, Math.max(0,answer-3), answer+3, nOpcions);
     return {
       type:'problema',
@@ -1903,7 +1927,7 @@
       const objs = Array.from({length:a}, (_,i)=> i<b ? `<span style="opacity:0.25;text-decoration:line-through;">${emoji}</span>` : emoji).join('');
       const answer = a-b;
       return { type:'resta', label:'Restes ➖',
-        question:`Hi havia ${a} ${emojiName(emoji)}. En marxen ${b}. Quants en queden?`,
+        question: textResta(a, b, emoji),
         visualHTML:`<div class="visual-row"><div class="group">${objs}</div></div>`,
         options: uniqueOptions(answer, 0, answer+3, nOpts),
         answer };
@@ -2052,9 +2076,10 @@
       if(ambResidu){
         const r = rand(1, d-1);
         const total = d*q + r;
-        const emoji = pick(OBJECT_EMOJIS);
+        const nom = emojiName(pick(OBJECT_EMOJIS));
+        const quants = FEMENINS_PLURAL.includes(nom) ? 'Quantes' : 'Quants';
         return { type:'divisio', label:'Dividir ➗',
-          question:`Repartim ${total} ${emojiName(emoji)} entre ${d} nens a parts iguals. Quants en sobren?`,
+          question:`Repartim ${total} ${nom} entre ${d} nens a parts iguals. ${quants} en sobren?`,
           visualHTML:`<div class="visual-row"><span class="num-card">${total} ÷ ${d}</span></div>`,
           options: uniqueOptions(r, 0, d-1, Math.min(4, d)),
           answer:r };
@@ -2183,7 +2208,13 @@
   function genFraccioF(modes){
     return function(){
       const mode = lvl(modes);
-      const fracDistractor = ()=>{ const d = rand(2,8); return `${rand(1,d-1)}/${d}`; };
+      // Un distractor no pot valer el mateix que la resposta: si hi ha pintats
+      // 2/4, "1/2" també seria una resposta bona.
+      const fracDistractor = (n0, d0)=>{
+        let n, d;
+        do{ d = rand(2,8); n = rand(1,d-1); } while(n*d0 === n0*d);
+        return `${n}/${d}`;
+      };
       if(mode==='identificar'){
         const den = pick([2,3,4,6,8].slice(0, 2+state.level));
         const num = rand(1, den-1);
@@ -2191,7 +2222,7 @@
         return { type:'fraccions', label:'Fraccions 🍕',
           question:'Quina fracció està pintada?',
           visualHTML: fraccioHTML(num, den),
-          options: opcionsText(answer, fracDistractor, 4),
+          options: opcionsText(answer, ()=>fracDistractor(num, den), 4),
           answer };
       }
       if(mode==='comparar'){
@@ -2212,7 +2243,7 @@
         return { type:'fraccions', label:'Fraccions 🍕',
           question:`Quina fracció és equivalent a ${num}/${den}?`,
           visualHTML: fraccioHTML(num, den),
-          options: opcionsText(answer, fracDistractor, 4),
+          options: opcionsText(answer, ()=>fracDistractor(num, den), 4),
           answer };
       }
       if(mode==='suma'){
@@ -2384,10 +2415,10 @@
 
   function angleSVG(graus){
     const rad = graus*Math.PI/180;
-    const x = 10 + 45*Math.cos(rad), y = 60 - 45*Math.sin(rad);
+    const x = 50 + 45*Math.cos(rad), y = 60 - 45*Math.sin(rad);
     return `<svg viewBox="0 0 100 70" width="150" height="105">
-      <line x1="10" y1="60" x2="90" y2="60" stroke="#5b4bc4" stroke-width="4" stroke-linecap="round"/>
-      <line x1="10" y1="60" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#ff8fab" stroke-width="4" stroke-linecap="round"/>
+      <line x1="50" y1="60" x2="95" y2="60" stroke="#5b4bc4" stroke-width="4" stroke-linecap="round"/>
+      <line x1="50" y1="60" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#ff8fab" stroke-width="4" stroke-linecap="round"/>
     </svg>`;
   }
   function genAngleF(){
@@ -2420,7 +2451,7 @@
   function genMitjanaF(quantsPerLvl){
     return function(){
       const k = lvl(quantsPerLvl);
-      const m = rand(3,9);
+      const m = rand(3, k===3 ? 9 : 8); // són notes: cap valor no pot passar de 10
       const valors = k===3 ? [m-1, m, m+1] : [m-2, m-1, m+1, m+2];
       return { type:'mitjana', label:'La mitjana 📊',
         question:`Aquestes són les notes d'en Roc: ${shuffle(valors).join(', ')}. Quina és la mitjana?`,
@@ -2453,7 +2484,7 @@
       const answer = puja ? t0+delta : t0-Math.max(1,rand(1,5));
       const deltaReal = puja ? delta : t0-answer;
       return { type:'temperatura', label:'Temperatures 🌡️',
-        question:`El termòmetre marcava ${t0} °C i la temperatura ${puja?'puja':'baixa'} ${deltaReal} graus. Quina temperatura marca ara?`,
+        question:`El termòmetre marcava ${t0} °C i la temperatura ${puja?'puja':'baixa'} ${deltaReal} ${deltaReal===1?'grau':'graus'}. Quina temperatura marca ara?`,
         visualHTML:`<div class="visual-row"><span class="num-card">${t0} °C ${puja?'+':'−'} ${deltaReal}</span></div>`,
         options: uniqueOptions(answer, answer-4, answer+4, 4),
         answer };
@@ -2681,13 +2712,14 @@
   }
 
   // Operació amb teclat numèric: la resposta no es tria, s'escriu
-  function genOpTeclatF(ops, maxs){
+  function genOpTeclatF(ops, maxs, portar){ // portar: false al nivell on les sumes encara no en porten
     return function(){
       const op = lvl(ops);
       const max = lvl(maxs);
       let a, b, answer, signe, tipus;
       if(op==='suma'){
-        a = rand(2, max); b = rand(1, Math.max(1, max-a)); answer = a+b; signe = '+'; tipus = 'suma';
+        do{ a = rand(2, max-1); b = rand(1, max-a); } while(portar && !lvl(portar) && a%10+b%10>=10);
+        answer = a+b; signe = '+'; tipus = 'suma';
       } else if(op==='resta'){
         a = rand(3, max); b = rand(1, a-1); answer = a-b; signe = '−'; tipus = 'resta';
       } else if(op==='multiplicacio'){
@@ -2721,7 +2753,7 @@
       const iMax = valors.indexOf(Math.max(...valors));
       if(mode==='mes'){
         return { type:'grafic', label:'Llegim el gràfic 📊',
-          question:'De quin dibuix n\'hi ha més?',
+          question:'De quin dibuix hi ha més?',
           visualHTML,
           options: shuffle(emojis),
           answer: emojis[iMax] };
@@ -2796,6 +2828,8 @@
   // 2n: el calendari
   const DIES_SETMANA = ['dilluns','dimarts','dimecres','dijous','divendres','dissabte','diumenge'];
   const MESOS_ANY = ['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+  // "de gener" però "d'abril", "d'agost", "d'octubre"
+  function deMot(mot){ return /^[aeiouàèéíòóú]/.test(mot) ? `d'${mot}` : `de ${mot}`; }
   function genCalendariF(){
     return function(){
       const tirada = rand(1,4);
@@ -2806,7 +2840,7 @@
         const i = rand(despres ? 0 : 1, despres ? llista.length-2 : llista.length-1);
         const answer = llista[despres ? i+1 : i-1];
         return { type:'calendari', label:'El calendari 📅',
-          question: `Quin ${dies?'dia':'mes'} ve just ${despres?'després':'abans'} de ${llista[i]}?`,
+          question: `Quin ${dies?'dia':'mes'} ve just ${despres?'després':'abans'} ${deMot(llista[i])}?`,
           visualHTML:`<div class="visual-row"><span class="num-card">${llista[i]}</span></div>`,
           options: shuffle([answer, ...shuffle(llista.filter(x=>x!==answer && x!==llista[i])).slice(0,3)]),
           answer };
@@ -2893,7 +2927,10 @@
     return function(){
       const mode = lvl(modes);
       if(mode==='decimal'){
-        const n = rand(10,99)/10;
+        // el cinc queda just al mig ("la més propera" serien totes dues): fora
+        let d;
+        do{ d = rand(11,99); } while(d%10===5 || d%10===0);
+        const n = d/10;
         const answer = Math.round(n);
         return { type:'arrodonir', label:'Arrodonim 🎯',
           question:`Arrodoneix ${fmtDec(n,1)} a la unitat més propera`,
@@ -2902,7 +2939,8 @@
           answer };
       }
       const pas = mode==='centena' ? 100 : 10;
-      const n = mode==='centena' ? rand(120, 980) : rand(12, 98);
+      let n;
+      do{ n = mode==='centena' ? rand(120, 980) : rand(12, 98); } while(n%pas===pas/2 || n%pas===0);
       const answer = Math.round(n/pas)*pas;
       return { type:'arrodonir', label:'Arrodonim 🎯',
         question:`Arrodoneix ${n} a la ${mode==='centena'?'centena':'desena'} més propera`,
@@ -2918,19 +2956,27 @@
       const vermelles = rand(1,6);
       const blaves = rand(1,6);
       const bossa = `<div class="visual-row"><div class="group">${'🔴'.repeat(vermelles)}${'🔵'.repeat(blaves)}</div></div>`;
-      const tirada = rand(1,3);
+      const tirada = rand(1,4);
+      if(tirada===4){
+        const color = pick(['vermella','blava']);
+        return { type:'probabilitat', label:'Atzar 🎲',
+          question:`Si traiem una bola sense mirar, què és treure una bola ${color}?`,
+          visualHTML: bossa,
+          options: shuffle(['impossible','segur','possible, però no segur']),
+          answer:'possible, però no segur' };
+      }
       if(tirada===1){
         return { type:'probabilitat', label:'Atzar 🎲',
           question:'Si traiem una bola sense mirar, què és treure una bola verda?',
           visualHTML: bossa,
-          options: shuffle(['impossible','segur','possible']),
+          options: shuffle(['impossible','segur','possible, però no segur']),
           answer:'impossible' };
       }
       if(tirada===2){
         return { type:'probabilitat', label:'Atzar 🎲',
           question:'Si traiem una bola sense mirar, què és treure una bola vermella o blava?',
           visualHTML: bossa,
-          options: shuffle(['segur','impossible','possible']),
+          options: shuffle(['segur','impossible','possible, però no segur']),
           answer:'segur' };
       }
       const mesProbable = vermelles===blaves ? null : (vermelles>blaves ? 'vermella' : 'blava');
@@ -2975,7 +3021,7 @@
         const c = rand(2,9);
         const answer = c*c*c;
         return { type:'volum', label:'Volum 🧊',
-          question:`Un cub fa ${c} cm de costat. Quin volum té, en cm³?`,
+          question:`Un cub fa ${c} cm d'aresta. Quin volum té, en cm³?`,
           visualHTML:`<div class="visual-row"><span style="font-size:3rem;">🧊</span><span class="num-card">${c} × ${c} × ${c}</span></div>`,
           options: uniqueOptions(answer, Math.max(1,answer-40), answer+40, 4),
           answer };
@@ -3060,6 +3106,631 @@
     };
   }
 
+  // ---------- MATES: REPTES PER COBRIR EL CURRÍCULUM (2027-01-01) ----------
+  // Buits detectats en contrastar els itineraris amb els currículums vigents;
+  // la taula sencera, amb fonts i estat de verificació, és a docs/curriculum.md.
+
+  // I3: de dia o de nit, i què va primer
+  const MOMENTS_DIA = [
+    ['Quan anem a l\'escola?','De dia ☀️'], ['Quan juguem al pati de l\'escola?','De dia ☀️'],
+    ['Quan esmorzem?','De dia ☀️'], ['Quan dinem?','De dia ☀️'],
+    ['Quan brillen les estrelles al cel?','De nit 🌙'], ['Quan ens posem el pijama per anar a dormir?','De nit 🌙'],
+    ['Quan és ben fosc al carrer?','De nit 🌙'], ['Quan surten a volar els mussols?','De nit 🌙'],
+  ];
+  const QUE_VA_PRIMER = [
+    ['Què ens posem primer?','🧦 Els mitjons','👟 Les sabates'],
+    ['Què fem primer?','🛁 Ens banyem','👕 Ens vestim'],
+    ['Què fem primer?','🎁 Obrim el regal','🧸 Hi juguem'],
+    ['Què fem primer?','🍌 Pelem el plàtan','😋 Ens el mengem'],
+    ['Què passa primer?','🌧️ Comença a ploure','☔ Obrim el paraigua'],
+    ['Què fem primer?','🪥 Ens rentem les dents','😴 Ens adormim'],
+    ['Què surt primer?','🌱 La planteta','🌻 La flor'],
+    ['Què hi ha primer?','🥚 L\'ou','🐣 El pollet'],
+  ];
+  function genTempsInfantilF(){
+    return function(){
+      if(Math.random()<0.5){
+        const [question, answer] = pick(MOMENTS_DIA);
+        return { type:'temps', label:'De dia o de nit? 🌗',
+          question,
+          visualHTML:'<div class="visual-row"><span style="font-size:3rem;">☀️ 🌙</span></div>',
+          options:['De dia ☀️','De nit 🌙'],
+          answer };
+      }
+      const [question, primer, despres] = pick(QUE_VA_PRIMER);
+      return { type:'temps', label:'Què va primer? ⏳',
+        question,
+        visualHTML:`<div class="visual-row"><span style="font-size:3rem;">${shuffle([primer, despres]).map(t=>t.split(' ')[0]).join(' ')}</span></div>`,
+        options: shuffle([primer, despres]),
+        answer: primer };
+    };
+  }
+
+  // I4-I5: posar en ordre els moments d'una història (format d'ordenar)
+  const HISTORIES_ORDRE = [
+    {q:'Com creix la flor? Posa els dibuixos en ordre', items:['🌱','🌿','🌻']},
+    {q:'Com creix l\'arbre? Posa els dibuixos en ordre', items:['🌰','🌱','🌳']},
+    {q:'Com creix la gallina? Posa els dibuixos en ordre', items:['🥚','🐣','🐥','🐔']},
+    {q:'Com neix la papallona? Posa els dibuixos en ordre', items:['🥚','🐛','🦋']},
+    {q:'Com passa el dia? Posa els dibuixos en ordre, del matí a la nit', items:['🌅','🌞','🌙']},
+    {q:'Com ens fem grans? Posa els dibuixos en ordre', items:['👶','👧','👩','👵']},
+    {q:'Com ens fem grans? Posa els dibuixos en ordre', items:['👶','👦','👨','👴']},
+    {q:'Què fem al matí? Posa els dibuixos en ordre: llevar-se, esmorzar i anar a l\'escola', items:['🛏️','🥣','🏫']},
+    {q:'Com fem un entrepà? Posa els dibuixos en ordre, des del camp de blat', items:['🌾','🍞','🥪']},
+    {q:'Com fem el pastís? Posa els dibuixos en ordre: agafar l\'ou, barrejar i menjar', items:['🥚','🥣','🎂']},
+  ];
+  function genOrdenaHistoriaF(maxs){
+    return function(){
+      const h = pick(HISTORIES_ORDRE.filter(x=>x.items.length<=lvl(maxs)));
+      return { type:'temps', label:'Què passa primer? 🎬',
+        format:'ordena', items: h.items.slice(), pista:'Toca el que passa primer',
+        question: h.q,
+        visualHTML:'',
+        answer: h.items.join(' ') };
+    };
+  }
+
+  // I4-I5: primer, segon, tercer... (els nombres també serveixen per ordenar)
+  const ORDINALS = ['primer','segon','tercer','quart','cinquè'];
+  const CORREDORS = ['🐌','🐢','🐰','🐶','🐱','🐑','🦆','🐸','🐷','🐭'];
+  function genOrdinalF(quants){
+    return function(){
+      const n = lvl(quants);
+      const fila = shuffle(CORREDORS).slice(0, n);
+      // al nivell 1 només primer i últim; després, qualsevol lloc de la cua
+      const possibles = state.level===1 ? [0, n-1] : fila.map((_,i)=>i);
+      const i = pick(possibles);
+      const lloc = i===n-1 ? 'últim' : ORDINALS[i];
+      return { type:'ordinals', label:'Primer, segon, tercer 🏁',
+        question:`Tots van cap a la bandera! Qui va en ${lloc.toUpperCase()} lloc?`,
+        visualHTML:`<div class="visual-row" style="flex-wrap:nowrap;gap:6px;${n>4?'font-size:1.7rem;':''}">🏁 <span class="op-symbol">←</span> ${fila.map(e=>`<span>${e}</span>`).join('')}</div>`,
+        options: shuffle([fila[i], ...shuffle(fila.filter(e=>e!==fila[i])).slice(0, 2)]),
+        answer: fila[i] };
+    };
+  }
+
+  // Balança dibuixada: inclinada cap al plat que pesa més, o plana si hi ha equilibri
+  function balancaSVG(esquerra, dreta, inclinacio){
+    const plat = (x, contingut)=>{
+      const y = 62 + (x<150 ? -inclinacio : inclinacio)*18;
+      // els blocs s'apilen en files de cinc perquè es puguin comptar
+      const peces = Array.from(contingut);
+      const mida = peces.length>1 ? 16 : 30;
+      const files = [];
+      for(let i=0;i<peces.length;i+=5) files.push(peces.slice(i,i+5).join(''));
+      const textos = files.map((f,i)=>`<text x="${x}" y="${y-6-(files.length-1-i)*(mida+2)}" font-size="${mida}" text-anchor="middle">${f}</text>`).join('');
+      return `${textos}<line x1="${x-48}" y1="${y}" x2="${x+48}" y2="${y}" stroke="#5b4bc4" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${x}" y1="${y}" x2="${x}" y2="${y+20}" stroke="#5b4bc4" stroke-width="4"/>`;
+    };
+    const yE = 82 - inclinacio*18, yD = 82 + inclinacio*18;
+    return `<svg viewBox="0 -16 300 156" width="300" height="156" style="max-width:100%;">
+      ${plat(70, esquerra)}${plat(230, dreta)}
+      <line x1="70" y1="${yE}" x2="230" y2="${yD}" stroke="#5b4bc4" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 82 L128 128 L172 128 Z" fill="#ffd54f" stroke="#e6b93c" stroke-width="3"/>
+    </svg>`;
+  }
+
+  // I4-I5: què pesa més, mirant la balança
+  const PESANTS = ['🐘','🐮','🚗','🐻'];
+  const LLEUGERS = ['🐭','🐦','🍓','🎈','🍪','🔑'];
+  function genBalancaF(){
+    return function(){
+      const pesa = pick(PESANTS), lleuger = pick(LLEUGERS);
+      const pesaEsquerra = Math.random()<0.5;
+      const buscaMes = state.level===1 || Math.random()<0.5;
+      // plat avall = pesa més; inclinacio > 0 vol dir que baixa el de la dreta
+      return { type:'mesura', label:'La balança ⚖️',
+        question: buscaMes ? 'Mira la balança. Què pesa MÉS?' : 'Mira la balança. Què pesa MENYS?',
+        visualHTML:`<div class="visual-row">${balancaSVG(pesaEsquerra?pesa:lleuger, pesaEsquerra?lleuger:pesa, pesaEsquerra?-1:1)}</div>`,
+        options: shuffle([pesa, lleuger]),
+        answer: buscaMes ? pesa : lleuger };
+    };
+  }
+
+  // 1r: la balança en equilibri, mesurada amb blocs (nivells 2 i 3: també n'hi ha
+  // al costat de l'objecte i cal treure'ls)
+  function genBalancaBlocsF(maxs){
+    return function(){
+      const objecte = pick(['🍎','🧸','🍌','📚','⚽','🎁','🐢']);
+      const total = rand(4, lvl(maxs));
+      const alCostat = state.level===1 ? 0 : rand(1, Math.min(4, total-2));
+      const answer = total - alCostat;
+      return { type:'mesura', label:'La balança ⚖️',
+        question: alCostat===0
+          ? 'La balança està equilibrada. Quants blocs pesa l\'objecte?'
+          : `La balança està equilibrada: l'objecte i ${alCostat} ${alCostat===1?'bloc':'blocs'} pesen com ${total} blocs. Quants blocs pesa l'objecte tot sol?`,
+        visualHTML:`<div class="visual-row">${balancaSVG(objecte+'🟦'.repeat(alCostat), '🟦'.repeat(total), 0)}</div>`,
+        options: uniqueOptions(answer, Math.max(1,answer-3), answer+3, 4),
+        answer };
+    };
+  }
+
+  // I5: mesurar amb blocs (unitats no convencionals)
+  function genMesuraBlocsF(maxs){
+    return function(){
+      const max = lvl(maxs);
+      const n = rand(2, max);
+      const total = max+1; // sempre sobren blocs: cal mirar fins on arriba
+      const [nom, color] = pick([['la cinta','#ff8fab'],['el llapis','#ff9e6d'],['el cuc','#81d4a2'],['la corda','#b39ddb']]);
+      const costat = 26;
+      const blocs = Array.from({length:total},(_,i)=>`<rect x="${4+i*costat}" y="42" width="${costat-2}" height="24" rx="4" fill="#4fc3f7"/>`).join('');
+      return { type:'mesura', label:'Mesurem amb blocs 📏',
+        question:`Quants blocs fa de llarg ${nom}?`,
+        visualHTML:`<div class="visual-row"><svg viewBox="0 0 ${total*costat+8} 72" width="${total*costat+8}" height="72" style="max-width:100%;">
+            <rect x="4" y="10" width="${n*costat-2}" height="20" rx="10" fill="${color}"/>${blocs}
+          </svg></div>`,
+        options: uniqueOptions(n, 1, max+1, 3),
+        answer:n };
+    };
+  }
+
+  // 1r-2n: l'igual vol dir "val el mateix", no pas "aquí hi va el resultat"
+  function genIgualtatF(mode, maxs){
+    return function(){
+      const total = rand(5, lvl(maxs));
+      const a = rand(1, total-1), b = total-a;
+      let c;
+      do{ c = rand(1, total-1); } while(c===a);
+      const d = total-c;
+      const carta = t=>`<div class="visual-row"><span class="num-card">${t}</span></div>`;
+      if(mode==='certa'){
+        const certa = Math.random()<0.5;
+        const d2 = certa ? d : (d>2 && Math.random()<0.5 ? d-rand(1,2) : d+rand(1,2));
+        return { type:'igualtat', label:'Val el mateix? 🟰',
+          question:'Hi ha el mateix a cada banda de l\'igual?',
+          visualHTML: carta(`${a} + ${b} = ${c} + ${d2}`),
+          options:['Sí, val el mateix','No, no val el mateix'],
+          answer: certa ? 'Sí, val el mateix' : 'No, no val el mateix' };
+      }
+      const distractors = ()=> pick([total, d+rand(1,4), Math.max(1,d-rand(1,4)), d+10]); // total: l'error clàssic
+      return { type:'igualtat', label:'Equilibrem l\'igual 🟰',
+        question:'Quin nombre falta perquè les dues bandes valguin el mateix?',
+        visualHTML: carta(`${a} + ${b} = ${c} + ?`),
+        options: opcionsText(d, distractors, 4).map(Number),
+        answer: d };
+    };
+  }
+
+  // Pensament computacional: el robot que segueix instruccions en una quadrícula.
+  // Coordenades: (0,0) a baix a l'esquerra; ➡️ suma columna i ⬆️ suma fila.
+  const PASSOS_ROBOT = {'➡️':[1,0], '⬅️':[-1,0], '⬆️':[0,1], '⬇️':[0,-1]};
+  const CONTRARIS_ROBOT = {'➡️':'⬅️', '⬅️':'➡️', '⬆️':'⬇️', '⬇️':'⬆️'};
+
+  // Segueix la llista de fletxes; torna totes les caselles trepitjades, o null si
+  // el robot sortiria de la quadrícula.
+  function camiRobot(inici, fletxes, mida){
+    const cami = [inici];
+    let [c, f] = inici;
+    for(const fl of fletxes){
+      c += PASSOS_ROBOT[fl][0]; f += PASSOS_ROBOT[fl][1];
+      if(c<0 || f<0 || c>=mida || f>=mida) return null;
+      cami.push([c,f]);
+    }
+    return cami;
+  }
+  const mateixaCasella = (a,b)=> a[0]===b[0] && a[1]===b[1];
+
+  function quadriculaRobot(mida, inici, marques, grogues){
+    const q = 42;
+    let s = '';
+    for(let f=0;f<mida;f++) for(let c=0;c<mida;c++){
+      const groga = (grogues||[]).some(g=>mateixaCasella(g,[c,f]));
+      s += `<rect x="${2+c*q}" y="${2+(mida-1-f)*q}" width="${q}" height="${q}" fill="${groga?'#ffd54f':'white'}" stroke="#b9cdf0" stroke-width="2"${groga?` data-groga="${c},${f}"`:''}/>`;
+    }
+    const text = ([c,f], mides)=>`<text x="${2+c*q+q/2}" y="${2+(mida-1-f)*q+q/2+mides*0.36}" font-size="${mides}" font-weight="bold" fill="#5b4bc4" text-anchor="middle"`;
+    s += `${text(inici, 26)} data-robot="${inici}">🤖</text>`;
+    marques.forEach(m=>{ s += `${text(m.on, 24)} data-marca="${m.on}">${m.text}</text>`; });
+    return `<svg viewBox="0 0 ${mida*q+4} ${mida*q+4}" width="${mida*q+4}" height="${mida*q+4}" style="max-width:100%;">${s}</svg>`;
+  }
+
+  // Marca amb lletres el final i uns quants finals equivocats, com més a prop millor
+  function marquesRobot(mida, inici, final, quantes){
+    const caselles = [];
+    for(let c=0;c<mida;c++) for(let f=0;f<mida;f++){
+      if(!mateixaCasella([c,f],inici) && !mateixaCasella([c,f],final)) caselles.push([c,f]);
+    }
+    const dist = ([c,f])=> Math.abs(c-final[0])+Math.abs(f-final[1]);
+    const dolentes = shuffle(caselles).sort((a,b)=>dist(a)-dist(b)).slice(0, quantes+1);
+    const triades = shuffle([final, ...shuffle(dolentes).slice(0, quantes-1)]);
+    return triades.map((on,i)=>({on, text:'ABCD'[i]}));
+  }
+
+  function fletxesAtzar(quantes){
+    const llista = [];
+    while(llista.length<quantes){
+      const f = pick(Object.keys(PASSOS_ROBOT));
+      if(llista.length && CONTRARIS_ROBOT[f]===llista[llista.length-1]) continue;
+      llista.push(f);
+    }
+    return llista;
+  }
+
+  // modes: 'segueix' (on arriba), 'tria' (quines fletxes hi porten),
+  //        'bucle' (repeteix), 'condicio' (repeteix i, si..., fes...)
+  function genRobotF(modes, passos, nOpts){
+    return function(){
+      const mode = pick([].concat(lvl(modes)));
+      const ronda = (question, programa, dibuix, options, answer)=>({
+        type:'robot', label:'El robot 🤖', question,
+        visualHTML:`<div class="visual-row" style="flex-direction:column;">${dibuix}${programa ? `<span class="num-card" style="font-size:1.3rem;line-height:1.5;">${programa}</span>` : ''}</div>`,
+        options, answer });
+
+      if(mode==='tria'){
+        const mida = 4;
+        let inici, bo, cami;
+        do{
+          inici = [rand(0,mida-1), rand(0,mida-1)];
+          bo = fletxesAtzar(lvl(passos));
+          cami = camiRobot(inici, bo, mida);
+        } while(!cami || cami.slice(0,-1).some(p=>mateixaCasella(p, cami[cami.length-1])));
+        const meta = cami[cami.length-1];
+        // cap distractor no pot passar per l'estrella, ni de camí cap a fora
+        const passaPerMeta = fl=>{
+          let [c,f] = inici;
+          return fl.some(x=>{ c += PASSOS_ROBOT[x][0]; f += PASSOS_ROBOT[x][1]; return mateixaCasella([c,f], meta); });
+        };
+        const options = new Set([bo.join('')]);
+        while(options.size<Math.min(3,nOpts)){
+          const fl = fletxesAtzar(bo.length);
+          if(!passaPerMeta(fl)) options.add(fl.join(''));
+        }
+        return ronda('Quines fletxes porten el robot fins a l\'estrella?', '',
+          quadriculaRobot(mida, inici, [{on:meta, text:'⭐'}]), shuffle(Array.from(options)), bo.join(''));
+      }
+
+      if(mode==='condicio'){
+        const mida = 6, voltes = lvl(passos);
+        let inici, grogues, final;
+        do{
+          inici = [0, rand(0,2)];
+          // una casella groga en unes quantes columnes, prop del camí
+          grogues = shuffle([1,2,3,4,5]).slice(0,3).map(c=>[c, rand(inici[1], Math.min(mida-2, inici[1]+2))]);
+          let [c,f] = inici, pujades = 0;
+          for(let i=0;i<voltes;i++){
+            c++;
+            if(grogues.some(g=>mateixaCasella(g,[c,f]))){ f++; pujades++; }
+          }
+          final = pujades>0 ? [c,f] : null;
+        } while(!final || final[1]>=mida);
+        const marques = marquesRobot(mida, inici, final, nOpts);
+        // una lletra damunt d'una casella groga es llegeix igual de bé
+        return ronda('El robot segueix aquest programa. A quina lletra s\'atura?',
+          `🔁 Repeteix ${voltes} vegades:<br>1. Avança ➡️<br>2. Si ets en una casella groga 🟨, puja ⬆️`,
+          quadriculaRobot(mida, inici, marques, grogues), marques.map(m=>m.text),
+          marques.find(m=>mateixaCasella(m.on, final)).text);
+      }
+
+      const bucle = mode==='bucle';
+      const mida = bucle ? 6 : 4;
+      let inici, bloc, voltes, cami;
+      do{
+        inici = [rand(0,mida-1), rand(0,mida-1)];
+        bloc = fletxesAtzar(bucle ? 2 : lvl(passos));
+        voltes = bucle ? lvl(passos) : 1;
+        cami = camiRobot(inici, Array(voltes).fill(bloc).flat(), mida);
+      } while(!cami || mateixaCasella(cami[cami.length-1], inici));
+      const final = cami[cami.length-1];
+      const marques = marquesRobot(mida, inici, final, nOpts);
+      return ronda(
+        bucle ? 'El robot repeteix les fletxes unes quantes vegades. A quina lletra arriba?'
+              : 'El robot fa un pas per cada fletxa. A quina lletra arriba?',
+        bucle ? `🔁 Repeteix ${voltes} vegades: ${bloc.join(' ')}` : bloc.join(' '),
+        quadriculaRobot(mida, inici, marques), marques.map(m=>m.text),
+        marques.find(m=>mateixaCasella(m.on, final)).text);
+    };
+  }
+
+  // 2n-4t: el valor de cada xifra (composició i descomposició)
+  function genValorXifraF(xifresPerLvl){
+    return function(){
+      const quantes = lvl(xifresPerLvl);
+      const xifres = shuffle([1,2,3,4,5,6,7,8,9]).slice(0, quantes); // totes diferents
+      const n = Number(xifres.join(''));
+      const parts = xifres.map((x,i)=> x*Math.pow(10, quantes-1-i));
+      if(Math.random()<0.5){
+        const i = rand(0, quantes-1);
+        const valors = [1,10,100,1000,10000].slice(0, Math.max(4, quantes)).map(p=>p*xifres[i]);
+        return { type:'descomposicio', label:'El valor de les xifres 🔢',
+          question:`En el nombre ${n}, quant val la xifra ${xifres[i]}?`,
+          visualHTML: placeValueHTML(n),
+          options: shuffle([parts[i], ...shuffle(valors.filter(v=>v!==parts[i])).slice(0,3)]),
+          answer: parts[i] };
+      }
+      return { type:'descomposicio', label:'Componem nombres 🧱',
+        question:'Quin nombre surt si ho ajuntem tot?',
+        visualHTML:`<div class="visual-row"><span class="num-card">${shuffle(parts).join(' + ')}</span></div>`,
+        options: opcionsText(n, ()=> quantes===2
+          ? pick([Number(xifres.slice().reverse().join('')), n+10, n-1, parts[0]*10+parts[1]])
+          : shuffle(xifres).join(''), 4).map(Number),
+        answer: n };
+    };
+  }
+
+  // 2n: polígons, pel nom o comptant-ne els vèrtexs
+  const POLIGONS = {3:'Triangle', 4:'Quadrat', 5:'Pentàgon', 6:'Hexàgon', 8:'Octàgon'};
+  function genPoligonF(costatsPerLvl){
+    return function(){
+      const possibles = lvl(costatsPerLvl);
+      const n = pick(possibles);
+      const punts = Array.from({length:n}, (_,i)=>{
+        const ang = -Math.PI/2 + (n%2===0 ? Math.PI/n : 0) + i*2*Math.PI/n;
+        return `${(60+50*Math.cos(ang)).toFixed(1)},${(60+50*Math.sin(ang)).toFixed(1)}`;
+      }).join(' ');
+      const visualHTML = `<div class="visual-row"><svg viewBox="0 0 120 120" width="130" height="130"><polygon points="${punts}" fill="${pick(COLORS)}" stroke="#5b4bc4" stroke-width="3" stroke-linejoin="round"/></svg></div>`;
+      if(Math.random()<0.5){
+        const vertexs = Math.random()<0.5;
+        return { type:'geometria', label:'Polígons 🔷',
+          question: vertexs ? 'Quants vèrtexs (puntes) té aquest polígon?' : 'Quants costats té aquest polígon?',
+          visualHTML, options: uniqueOptions(n, 3, 8, 4), answer: n };
+      }
+      const altres = shuffle(Object.keys(POLIGONS).map(Number).filter(k=>k!==n)).slice(0,3);
+      return { type:'geometria', label:'Polígons 🔷',
+        question:'Com es diu aquest polígon?',
+        visualHTML, options: shuffle([n, ...altres].map(k=>POLIGONS[k])), answer: POLIGONS[n] };
+    };
+  }
+
+  // 2n i 4t: segur, possible o impossible, i quina bossa ho posa més fàcil
+  const SUCCESSOS_DAU = [
+    ['Tirem un dau. Sortirà un 7?','imp'], ['Tirem un dau. Sortirà un nombre més petit que 7?','seg'],
+    ['Tirem un dau. Sortirà un 3?','pot'], ['Tirem un dau. Sortirà un nombre parell?','pot'],
+    ['Tirem un dau. Sortirà un nombre més gran que 10?','imp'], ['Tirem un dau. Sortirà un 6?','pot'],
+    ['Tirem un dau. Sortirà un 0?','imp'], ['Tirem un dau. Sortirà un nombre de l\'1 al 6?','seg'],
+  ];
+  function genAtzarF(){
+    return function(){
+      const RESPOSTES = {seg:'Segur que sí', pot:'Potser sí, potser no', imp:'És impossible'};
+      const options = Object.values(RESPOSTES);
+      const boles = (v,b)=>`<div class="group">${shuffle([...Array(v).fill('🔴'), ...Array(b).fill('🔵')]).map(e=>`<span>${e}</span>`).join('')}</div>`;
+      if(state.level>=2 && Math.random()<0.5){
+        // mateix nombre de boles a cada bossa: només cal comparar les vermelles
+        const total = rand(4,8);
+        const vA = rand(0,total);
+        let vB;
+        do{ vB = rand(0,total); } while(vB===vA);
+        const bossa = (nom,v)=>`<div style="text-align:center;">${boles(v,total-v)}<div style="margin-top:6px;font-weight:bold;font-size:1.2rem;">${nom}</div></div>`;
+        return { type:'probabilitat', label:'Quina bossa tries? 🎒',
+          question:'Volem treure una bola VERMELLA sense mirar. Amb quina bossa és més fàcil?',
+          visualHTML:`<div class="visual-row">${bossa('A',vA)}${bossa('B',vB)}</div>`,
+          options:['A','B'], answer: vA>vB ? 'A' : 'B' };
+      }
+      if(Math.random()<0.5){
+        const [question, clau] = pick(SUCCESSOS_DAU);
+        return { type:'probabilitat', label:'Atzar 🎲', question,
+          visualHTML:'<div class="visual-row"><span style="font-size:3.4rem;">🎲</span></div>',
+          options: options.slice(), answer: RESPOSTES[clau] };
+      }
+      const clau = pick(['seg','pot','imp']);
+      const v = clau==='imp' ? 0 : rand(2,6);
+      const b = clau==='seg' ? 0 : rand(2,6);
+      return { type:'probabilitat', label:'Atzar 🎲',
+        question:'Traiem una bola sense mirar. Serà vermella?',
+        visualHTML:`<div class="visual-row">${boles(v,b)}</div>`,
+        options: options.slice(), answer: RESPOSTES[clau] };
+    };
+  }
+
+  // 3r-4t: comprar i calcular el canvi
+  const BOTIGA = [['un conte','📖'],['una pilota','⚽'],['un osset','🧸'],['un barret','🎩'],['unes flors','💐'],
+                  ['un pastís','🎂'],['una motxilla','🎒'],['una samarreta','👕'],['un trencaclosques','🧩'],['uns patins','🛼']];
+  function genCanviF(bitllets, ambCentims){
+    return function(){
+      const bitllet = pick(lvl(bitllets));
+      const [cosa, emoji] = pick(BOTIGA);
+      const costa = /^un(e?)s /.test(cosa) ? 'costen' : 'costa';
+      let preu, answer, options;
+      if(ambCentims){
+        // tot en cèntims sencers i dit amb paraules, sense decimals
+        const pas = state.level===1 ? 50 : 10;
+        const cent = pas*rand(1, 100/pas-1);
+        const preuCent = rand(Math.max(1, Math.floor(bitllet*0.3)), bitllet-2)*100 + cent;
+        const fmt = c=>`${Math.floor(c/100)} €${c%100 ? ` i ${c%100} cèntims` : ''}`;
+        const canvi = bitllet*100 - preuCent;
+        preu = fmt(preuCent);
+        answer = fmt(canvi);
+        // +1 €: l'error de no comptar que els cèntims ja omplen un euro
+        options = opcionsText(answer, ()=> fmt(Math.max(100, canvi + pick([100,-100,200,pas,-pas,100+pas]))), 4);
+      } else {
+        const p = rand(Math.max(1, Math.floor(bitllet*0.2)), bitllet-1);
+        preu = `${p} €`;
+        answer = `${bitllet-p} €`;
+        options = uniqueOptions(bitllet-p, Math.max(1,bitllet-p-6), bitllet-p+6, 4).map(n=>`${n} €`);
+      }
+      return { type:'monedes', label:'El canvi 🛍️',
+        question:`Comprem ${cosa} que ${costa} ${preu} i paguem amb un bitllet de ${bitllet} €. Quant ens han de tornar?`,
+        visualHTML:`<div class="visual-row"><span style="font-size:3rem;">${emoji}</span><span class="num-card">${preu}</span><div class="bill">${bitllet} €</div></div>`,
+        options, answer };
+    };
+  }
+
+  // 4t: la moda en una enquesta de classe
+  const ENQUESTES = [
+    ['l\'esport preferit',['futbol','bàsquet','natació','tennis']],
+    ['la fruita preferida',['poma','plàtan','maduixa','pera']],
+    ['el color preferit',['blau','verd','vermell','groc']],
+    ['la mascota preferida',['gat','gos','conill','peix']],
+    ['l\'estació preferida',['primavera','estiu','tardor','hivern']],
+    ['l\'instrument preferit',['guitarra','piano','tambor','flauta']],
+  ];
+  function genModaF(){
+    return function(){
+      const [tema, valors] = pick(ENQUESTES);
+      const [moda, ...altres] = shuffle(valors);
+      const max = state.level+2; // 3, 4 o 5 vots per a la moda
+      const vots = [...Array(max).fill(moda), ...altres.flatMap(v=>Array(rand(1,max-1)).fill(v))];
+      return { type:'estadistica', label:'La moda 📈',
+        question:`Hem preguntat a la classe ${tema}. Quina és la moda, és a dir, la resposta que es repeteix més?`,
+        visualHTML:`<div class="visual-row"><span class="num-card" style="font-size:1.15rem;line-height:1.6;max-width:360px;">${shuffle(vots).join(', ')}</span></div>`,
+        options: shuffle(valors), answer: moda };
+    };
+  }
+
+  // 4t: posició de dues rectes
+  function genRectesF(){
+    return function(){
+      const NOMS = {par:'Paral·leles', per:'Perpendiculars', obl:'Es tallen, però no fan angle recte'};
+      const clau = pick(['par','per','obl']);
+      const gir = state.level===1 ? pick([0,90]) : rand(0,35)*5;
+      const angle = clau==='per' ? 90 : pick([35,45,55,125,135]);
+      const linia = (dy, rot, color)=>`<line x1="15" y1="${60+dy}" x2="105" y2="${60+dy}" stroke="${color}" stroke-width="4" stroke-linecap="round" transform="rotate(${rot} 60 60)"/>`;
+      const dibuix = clau==='par'
+        ? linia(-14, gir, '#5b4bc4')+linia(14, gir, '#ff8fab')
+        : linia(0, gir, '#5b4bc4')+linia(0, gir+angle, '#ff8fab');
+      return { type:'geometria', label:'Rectes 📐',
+        question:'Com són aquestes dues rectes?',
+        visualHTML:`<div class="visual-row"><svg viewBox="0 0 120 120" width="140" height="140" data-rectes="${clau}">${dibuix}</svg></div>`,
+        options: shuffle(Object.values(NOMS)), answer: NOMS[clau] };
+    };
+  }
+
+  // 5è-6è: coordenades al primer quadrant
+  function quadrantSVG(punts, mida){
+    const q = 30, o = 24, alt = mida*q;
+    let s = '';
+    for(let i=0;i<=mida;i++){
+      const eix = i===0;
+      s += `<line x1="${o+i*q}" y1="10" x2="${o+i*q}" y2="${10+alt}" stroke="${eix?'#5b4bc4':'#d7e3ff'}" stroke-width="${eix?3:2}"/>
+            <line x1="${o}" y1="${10+alt-i*q}" x2="${o+alt}" y2="${10+alt-i*q}" stroke="${eix?'#5b4bc4':'#d7e3ff'}" stroke-width="${eix?3:2}"/>
+            <text x="${o+i*q}" y="${10+alt+17}" font-size="13" font-weight="bold" fill="#3a3a5c" text-anchor="middle">${i}</text>
+            ${i ? `<text x="${o-9}" y="${14+alt-i*q}" font-size="13" font-weight="bold" fill="#3a3a5c" text-anchor="middle">${i}</text>` : ''}`;
+    }
+    punts.forEach(p=>{ s += `<text x="${o+p.x*q}" y="${10+alt-p.y*q+7}" font-size="20" text-anchor="middle" data-punt="${p.x},${p.y}">${p.e}</text>`; });
+    return `<svg viewBox="0 0 ${o+alt+16} ${alt+34}" width="${o+alt+16}" height="${alt+34}" style="background:white;border-radius:12px;max-width:100%;">${s}</svg>`;
+  }
+  function genCoordenadesF(){
+    return function(){
+      const mida = 6;
+      const fmt = (x,y)=>`(${x}, ${y})`;
+      const punt = ()=>{ let x,y; do{ x = rand(0,mida); y = rand(0,mida); } while(x===y); return {x,y}; };
+      const mode = state.level===1 ? 'llegir' : (state.level===2 ? pick(['llegir','buscar']) : pick(['buscar','moure']));
+      const base = {type:'coordenades', label:'Coordenades 🗺️'};
+      if(mode==='buscar'){
+        // un dels distractors és sempre el punt amb les coordenades girades
+        const bo = punt();
+        const punts = [bo, {x:bo.y, y:bo.x}];
+        while(punts.length<4){ const p = punt(); if(!punts.some(t=>t.x===p.x && t.y===p.y)) punts.push(p); }
+        const dibuixos = shuffle(['🐱','🌳','🏠','🎁','⚽','🐢']);
+        punts.forEach((p,i)=>{ p.e = dibuixos[i]; });
+        return { ...base, question:`Què hi ha al punt ${fmt(bo.x,bo.y)}?`,
+          visualHTML:`<div class="visual-row">${quadrantSVG(punts, mida)}</div>`,
+          options: shuffle(punts.map(p=>p.e)), answer: bo.e };
+      }
+      if(mode==='moure'){
+        const x = rand(0,3), y = rand(0,3), dx = rand(1,3), dy = rand(1,3);
+        const answer = fmt(x+dx, y+dy);
+        return { ...base,
+          question:`El gat surt del punt ${fmt(x,y)}, avança ${dx} cap a la dreta i puja ${dy}. A quin punt arriba?`,
+          visualHTML:`<div class="visual-row">${quadrantSVG([{x,y,e:'🐱'}], mida)}</div>`,
+          options: opcionsText(answer, ()=>pick([fmt(x+dy,y+dx), fmt(x+dx,y), fmt(x,y+dy), fmt(y+dy,x+dx), fmt(x+dx+1,y+dy)]), 4),
+          answer };
+      }
+      const {x,y} = punt();
+      const answer = fmt(x,y);
+      return { ...base, question:'En quin punt és l\'estrella? Primer l\'eix horitzontal i després el vertical.',
+        visualHTML:`<div class="visual-row">${quadrantSVG([{x,y,e:'⭐'}], mida)}</div>`,
+        options: shuffle([answer, fmt(y,x), ...shuffle([fmt(x+1,y), fmt(x,y+1), fmt(x+1,y+1)].filter(t=>t!==fmt(y,x))).slice(0,2)]),
+        answer };
+    };
+  }
+
+  // 5è: gràfic de sectors amb quarts i meitats
+  function sectorsSVG(parts){
+    let ang = -90, s = '';
+    parts.forEach(p=>{
+      const fi = ang + p.pct*3.6, rad = a=>a*Math.PI/180;
+      const pt = (a,r)=>`${(70+r*Math.cos(rad(a))).toFixed(1)} ${(70+r*Math.sin(rad(a))).toFixed(1)}`;
+      s += `<path d="M70 70 L${pt(ang,62)} A62 62 0 ${p.pct>50?1:0} 1 ${pt(fi,62)} Z" fill="${p.color}" stroke="white" stroke-width="3"/>`;
+      const [tx,ty] = pt((ang+fi)/2, 38).split(' ');
+      s += `<text x="${tx}" y="${Number(ty)+8}" font-size="22" text-anchor="middle" data-pct="${p.pct}">${p.e}</text>`;
+      ang = fi;
+    });
+    return `<svg viewBox="0 0 140 140" width="170" height="170">${s}</svg>`;
+  }
+  function genSectorsF(){
+    return function(){
+      const emojis = shuffle(['🍎','🍌','🍓','🍐','🍊']);
+      const pcts = pick([[50,25,25],[25,25,25,25],[50,50],[25,50,25]]);
+      const parts = pcts.map((pct,i)=>({pct, e:emojis[i], color:['#4fc3f7','#ffd54f','#ff8fab','#81d4a2'][i]}));
+      const p = pick(parts);
+      const nom = emojiName(p.e);
+      const article = FEMENINS_PLURAL.includes(nom) ? 'les' : 'els';
+      const visualHTML = `<div class="visual-row">${sectorsSVG(parts)}</div>`;
+      if(state.level===1 || Math.random()<0.4){
+        return { type:'grafic', label:'Gràfic de sectors 🥧',
+          question:`El gràfic mostra la fruita preferida d'una escola. Quina part dels vots tenen ${article} ${nom}?`,
+          visualHTML, options: shuffle(['25%','50%','75%','10%']), answer:`${p.pct}%` };
+      }
+      const total = 4*rand(3, state.level===2 ? 10 : 25);
+      const answer = total*p.pct/100;
+      return { type:'grafic', label:'Gràfic de sectors 🥧',
+        question:`Han votat ${total} persones la seva fruita preferida. Quantes han triat ${article} ${nom}?`,
+        visualHTML,
+        options: opcionsText(answer, ()=>pick([total/2, total/4, total/4*3, total, answer+2, answer-1]), 4).map(Number),
+        answer };
+    };
+  }
+
+  // 5è-6è: el mateix valor en fracció, decimal i percentatge
+  const EQUIVALENCIES = [
+    ['1/2','0,5','50%'], ['1/4','0,25','25%'], ['1/10','0,1','10%'], ['1/5','0,2','20%'],
+    ['3/4','0,75','75%'], ['2/5','0,4','40%'], ['3/10','0,3','30%'], ['7/10','0,7','70%'], ['4/5','0,8','80%'], ['1/100','0,01','1%'],
+  ];
+  function genEquivalenciesF(quantesPerLvl){
+    return function(){
+      const files = EQUIVALENCIES.slice(0, lvl(quantesPerLvl));
+      const fila = pick(files);
+      const [de, a] = shuffle([0,1,2]).slice(0,2);
+      const noms = ['Quina fracció','Quin nombre decimal','Quin percentatge'];
+      return { type:'percentatge', label:'Tres maneres de dir-ho 🔀',
+        question:`${noms[a]} val el mateix que ${fila[de]}?`,
+        visualHTML:`<div class="visual-row"><span class="num-card num-gran">${fila[de]}</span></div>`,
+        options: shuffle([fila[a], ...shuffle(EQUIVALENCIES.slice(0, Math.max(4, files.length)).filter(f=>f!==fila)).slice(0,3).map(f=>f[a])]),
+        answer: fila[a] };
+    };
+  }
+
+  // 6è: el rang, com a mesura de dispersió
+  function genRangF(){
+    return function(){
+      const quants = state.level+3;
+      const dades = new Set();
+      while(dades.size<quants) dades.add(rand(2, state.level===3 ? 40 : 20));
+      const valors = shuffle(Array.from(dades));
+      const max = Math.max(...valors), answer = max - Math.min(...valors);
+      return { type:'estadistica', label:'El rang 📈',
+        question:'El rang és la diferència entre el valor més gran i el més petit. Quin és el rang d\'aquestes dades?',
+        visualHTML:`<div class="visual-row"><span class="num-card">${valors.join(', ')}</span></div>`,
+        options: opcionsText(answer, ()=>pick([max, answer+rand(1,4), Math.max(1,answer-rand(1,4))]), 4).map(Number),
+        answer };
+    };
+  }
+
+  // 6è: el cercle, amb el radi i el diàmetre
+  function genCercleF(){
+    return function(){
+      const esRadi = Math.random()<0.5;
+      const linia = esRadi ? '<line x1="60" y1="60" x2="110" y2="60"' : '<line x1="10" y1="60" x2="110" y2="60"';
+      const dibuix = `<div class="visual-row"><svg viewBox="0 0 120 120" width="140" height="140">
+          <circle cx="60" cy="60" r="50" fill="#eaf6ff" stroke="#4fc3f7" stroke-width="4"/>
+          ${linia} stroke="#e4638a" stroke-width="4"/><circle cx="60" cy="60" r="4" fill="#5b4bc4"/></svg></div>`;
+      if(state.level===1 && Math.random()<0.5){
+        return { type:'geometria', label:'El cercle ⭕',
+          question:'Com es diu el segment de color rosa?',
+          visualHTML: dibuix,
+          options: shuffle(['El radi','El diàmetre','La circumferència','El centre']),
+          answer: esRadi ? 'El radi' : 'El diàmetre' };
+      }
+      const r = rand(2, [10,25,60][state.level-1]);
+      const answer = esRadi ? r*2 : r;
+      const dada = esRadi ? r : r*2;
+      return { type:'geometria', label:'El cercle ⭕',
+        question: esRadi ? `El radi d'un cercle fa ${dada} cm. Quants centímetres fa el diàmetre?` : `El diàmetre d'un cercle fa ${dada} cm. Quants centímetres fa el radi?`,
+        visualHTML: dibuix,
+        options: opcionsText(answer, ()=>pick([dada, esRadi ? dada*3 : dada*2, answer+rand(1,4), Math.max(1,answer-rand(1,4))]), 4).map(Number),
+        answer };
+    };
+  }
+
   // ---------- ÀREA DE LLETRES: BANCS DE PARAULES ----------
   // Curats a mà. Si s'hi afegeixen mots, revisar ortografia i síl·labes!
 
@@ -3111,7 +3782,7 @@
     {mot:'pop', emoji:'🐙', sil:1, art:'el', plural:'pops'},
     {mot:'mico', emoji:'🐵', sil:2, art:'el', plural:'micos'},
     {mot:'guineu', emoji:'🦊', sil:2, art:'la', plural:'guineus'},
-    {mot:'pingüí', emoji:'🐧', sil:3, art:'el', plural:'pingüins'},
+    {mot:'pingüí', emoji:'🐧', sil:2, art:'el', plural:'pingüins'},
     {mot:'conill', emoji:'🐰', sil:2, art:'el', plural:'conills'},
     {mot:'aranya', emoji:'🕷️', sil:3, art:'l\'', plural:'aranyes'},
     {mot:'ocell', emoji:'🐦', sil:2, art:'l\'', plural:'ocells'},
@@ -3174,7 +3845,7 @@
   // Grups de rima neta (cada grup té una terminació tònica diferent)
   const RIMES = [
     ['gat','plat','rat'],
-    ['gos','tros','arròs'],
+    ['cos','tros','arròs'],
     ['sol','cargol','mussol'],
     ['pa','mà','germà'],
     ['flor','cor','tresor'],
@@ -3187,7 +3858,7 @@
     // Cada grup ha de tenir una terminació que no rimi amb la de cap altre grup:
     // si no, un distractor d'un altre grup podria ser una rima bona i vàlida.
     ['cançó','avió','camió'],
-    ['pilota','granota','gota'],
+    ['pilota','granota','nota'],
     ['sabata','corbata','mata'],
     ['formatge','viatge','paisatge'],
     ['cavall','ball','estrall'],
@@ -3281,16 +3952,16 @@
     ],
     llargues: [
       ['El','meu','germà','juga','a','futbol'],
-      ['Demà','anirem','tots','junts','a','la','platja'],
+      ['El','despertador','sona','a','les','set','en','punt'],
       ['La','mestra','explica','un','conte','molt','divertit'],
-      ['A','l\'hivern','sempre','porto','bufanda','i','guants'],
+      ['La','meva','tieta','condueix','un','autobús','escolar'],
       ['Els','dissabtes','anem','al','mercat','del','poble'],
-      ['La','meva','germana','toca','molt','bé','la','guitarra'],
-      ['Al','matí','esmorzo','llet','amb','galetes'],
+      ['Les','formigues','porten','molles','de','pa','fresc'],
+      ['La','nostra','classe','cuida','un','hort','ecològic'],
       ['Aquesta','tarda','farem','un','pastís','de','xocolata'],
-      ['Els','ocells','fan','el','niu','a','l\'arbre'],
-      ['El','meu','cosí','viu','en','un','poble','petit'],
-      ['Cada','estiu','anem','a','la','muntanya','amb','tenda'],
+      ['Les','orenetes','fan','el','niu','de','fang'],
+      ['El','meu','cosí','viu','al','costat','del','riu'],
+      ['Aquest','llibre','explica','la','història','d\'una','guineu'],
       ['La','bicicleta','nova','és','de','color','vermell'],
     ],
   };
@@ -3473,6 +4144,25 @@
     {text:'Els llibres de la biblioteca estan ordenats per temes i, dins de cada tema, per ordre alfabètic del cognom de qui els ha escrit.',
      pregunta:'Com s\'ordenen els llibres dins de cada tema?', resposta:'Per ordre alfabètic del cognom', llarg:true,
      dolentes:['Per mida','Per data','Pel color de la tapa']},
+    // Les que venen ara demanen deduir una cosa que el text no diu amb totes les lletres
+    {text:'Quan l\'Ona va obrir la porta, tenia els cabells xops i les botes plenes de fang. Va deixar el paraigua al racó i va córrer cap a l\'estufa.',
+     pregunta:'Quin temps feia al carrer?', resposta:'Plovia', llarg:true,
+     dolentes:['Feia molta calor','Feia sol','Era un dia sec i ventós']},
+    {text:'En Nil va mirar el rellotge, va agafar l\'entrepà amb una mà i la motxilla amb l\'altra, i va sortir corrents sense ni cordar-se les sabates.',
+     pregunta:'Què li passava, a en Nil?', resposta:'Que feia tard', llarg:true,
+     dolentes:['Que tenia son','Que estava avorrit','Que tenia fred']},
+    {text:'Les abelles pol·linitzen les flors quan van de l\'una a l\'altra. Sense elles, moltes plantes no farien fruit i tindríem menys aliments. Per això és tan important protegir-les.',
+     pregunta:'Quina és la idea principal del text?', resposta:'Cal protegir les abelles perquè són molt útils', llarg:true,
+     dolentes:['Les abelles són perilloses','Les flors fan bona olor','La mel és molt dolça']},
+    {text:'La Martina va desar el violí a la funda i va respirar fondo. El públic encara aplaudia. Feia mesos que assajava per a aquell dia.',
+     pregunta:'Què acabava de fer la Martina?', resposta:'Un concert', llarg:true,
+     dolentes:['Un examen de mates','Una cursa','Una obra de teatre']},
+    {text:'Al poble ja no hi quedava cap botiga. Els veïns es van organitzar i en van obrir una entre tots: cadascú hi treballa unes hores i els guanys serveixen per arreglar la plaça.',
+     pregunta:'De qui és la botiga?', resposta:'De tots els veïns', llarg:true,
+     dolentes:['De l\'alcalde','D\'una empresa de fora','De ningú']},
+    {text:'El ratpenat no és cap ocell, encara que voli. És un mamífer: té pèl i alimenta les cries amb llet. De nit s\'orienta amb l\'eco dels seus crits.',
+     pregunta:'Per què el ratpenat no és un ocell?', resposta:'Perquè té pèl i dona llet a les cries', llarg:true,
+     dolentes:['Perquè no sap volar','Perquè només surt de dia','Perquè pon ous']},
   ];
 
   // Definicions senzilles: la definició porta al mot (cicle mitjà i superior)
@@ -3501,7 +4191,7 @@
   const PUNTUACIO = [
     ['Com et dius', '?'], ['Que bonic que és', '!'], ['Avui he anat a l\'escola', '.'],
     ['Quants anys tens', '?'], ['Quina sort que has tingut', '!'], ['El gat dorm al sofà', '.'],
-    ['On és la meva motxilla', '?'], ['Vigila, que cau', '!'], ['Demà anirem al mercat', '.'],
+    ['On és la meva motxilla', '?'], ['Quina gana que tinc', '!'], ['Demà anirem al mercat', '.'],
     ['Què vols per berenar', '?'], ['Quin fred que fa', '!'], ['La Berta toca la guitarra', '.'],
     ['Qui ha obert la finestra', '?'], ['Ai, m\'he fet mal', '!'], ['Els ocells fan el niu a l\'arbre', '.'],
   ];
@@ -3554,7 +4244,159 @@
     ['Atentament, el vostre alumne.', 'Formal'],
     ['Nen, deixa\'m lloc que no hi cabo.', 'Informal'],
     ['Em plau presentar-vos la nova mestra de música.', 'Formal'],
-    ['Què hi fem, aquesta tarda?', 'Informal'],
+    ['Ep, que vens a jugar una estona?', 'Informal'],
+  ];
+
+  // Lectures curtes de cicle inicial: una o dues frases i una pregunta literal
+  const COMPRENSIO_INICIAL = [
+    {text:'La Nina té un gos. El gos es diu Tro.', pregunta:'Com es diu el gos?', resposta:'Tro', dolentes:['Nina','Nil','Nuc']},
+    {text:'En Jan menja una pera. La Lia menja una poma.', pregunta:'Què menja la Lia?', resposta:'Una poma', dolentes:['Una pera','Un plàtan','Un pa']},
+    {text:'El gat és dalt de la taula. El ratolí és sota el llit.', pregunta:'On és el ratolí?', resposta:'Sota el llit', dolentes:['Dalt de la taula','Dins la caixa','Sota la taula']},
+    {text:'Avui fa fred. La Mar es posa la bufanda vermella.', pregunta:'De quin color és la bufanda?', resposta:'Vermella', dolentes:['Blava','Groga','Verda']},
+    {text:'En Pol té sis anys. La seva germana en té tres.', pregunta:'Quants anys té la germana?', resposta:'Tres', dolentes:['Sis','Dos','Nou']},
+    {text:'La tortuga camina a poc a poc. El conill corre molt.', pregunta:'Qui corre molt?', resposta:'El conill', dolentes:['La tortuga','El gat','El cavall']},
+    {text:'L\'àvia fa sopa. L\'avi para la taula.', pregunta:'Què fa l\'avi?', resposta:'Para la taula', dolentes:['Fa sopa','Renta els plats','Mira la tele']},
+    {text:'Dissabte anem al bosc. Hi busquem bolets.', pregunta:'Què busquem al bosc?', resposta:'Bolets', dolentes:['Flors','Pinyes','Cargols']},
+    {text:'L\'Ona ha perdut una dent. La posa sota el coixí.', pregunta:'On posa la dent?', resposta:'Sota el coixí', dolentes:['Dins un got','A la butxaca','A la motxilla']},
+    {text:'El tren surt a les nou. L\'autobús surt a les deu.', pregunta:'Què surt a les deu?', resposta:'L\'autobús', dolentes:['El tren','L\'avió','El vaixell']},
+    {text:'En Nil té por dels trons. Quan hi ha tempesta, abraça el seu osset.', pregunta:'Què li fa por, a en Nil?', resposta:'Els trons', dolentes:['L\'osset','Els gossos','La pluja']},
+    {text:'Plou i la Berta no pot sortir al pati. Juga a cartes a la classe.', pregunta:'Per què no surt al pati?', resposta:'Perquè plou', dolentes:['Perquè té son','Perquè està malalta','Perquè és de nit']},
+    {text:'L\'Aina planta una llavor al test. Cada dia la rega i espera que creixi.', pregunta:'Què fa l\'Aina cada dia?', resposta:'Rega la llavor', dolentes:['Planta un arbre','Cull flors','Trenca el test']},
+    {text:'El pagès té vaques i gallines. Al matí recull els ous.', pregunta:'Quan recull els ous?', resposta:'Al matí', dolentes:['A la tarda','A la nit','Al migdia']},
+    {text:'La Júlia fa anys. Els amics li regalen un conte de pirates.', pregunta:'De què va el conte?', resposta:'De pirates', dolentes:['De fades','D\'animals','De robots']},
+    {text:'Hem anat a la platja amb tren. La Laia ha fet un castell de sorra molt alt.', pregunta:'Com hem anat a la platja?', resposta:'Amb tren', dolentes:['Amb cotxe','Amb bicicleta','A peu']},
+  ];
+
+  // Endevinalles d'animals i coses de cada dia. Cada pista només pot ser d'un dels
+  // dibuixos del banc: si se n'afegeix cap, cal repassar-les totes.
+  const ENDEVINALLES = [
+    ['Té bigotis i fa «mèu»','🐱'], ['Mou la cua i fa «bub-bub»','🐶'], ['Viu a l\'aigua i no en surt mai','🐟'],
+    ['Vola de flor en flor i fa mel','🐝'], ['És molt gran i té una trompa llarga','🐘'], ['Dona llet i fa «mu»','🐮'],
+    ['Porta la casa a l\'esquena i camina molt a poc a poc','🐌'], ['És verda, fa salts i diu «rac-rac»','🐸'],
+    ['Pon ous i fa «coc-coc»','🐔'], ['És groc i l\'hem de pelar per menjar-nos-el','🍌'],
+    ['És dolç, molt fred i es fon','🍦'], ['Té dues rodes i pedals','🚲'], ['Va per la via i fa «xu-xu»','🚂'],
+    ['L\'obrim quan plou','☂️'], ['Surt al cel de nit i de vegades és ben rodona','🌙'],
+    ['Ens diu quina hora és','⏰'], ['Serveix per obrir la porta','🔑'], ['Hi dormim cada nit','🛏️'],
+    ['Ens els posem als peus, a sota de les sabates','🧦'],
+  ];
+
+  // Frases amb noms propis, per a les majúscules
+  const FRASES_NOMS = [
+    'La Júlia viu a Girona.', 'El meu gos es diu Tro.', 'En Pau i la Laia juguen al parc.',
+    'Anem a Lleida amb tren.', 'La Berta té una cosina a París.', 'El riu Ebre passa per Tortosa.',
+    'En Biel va a l\'escola a peu.', 'L\'estiu passat vam anar a Menorca.', 'La Nora toca el piano.',
+    'El Pirineu és ple de neu.', 'La Martina ha nascut a Reus.', 'L\'avi Joan fa un pastís.',
+    'Demà ve la tieta Rosa.', 'La gata Nina dorm al sofà.',
+  ];
+
+  // Connectors: [frase, connector, distractors]. Cap distractor no pot donar una
+  // frase amb sentit: s'han de llegir totes quatre abans d'afegir-ne cap.
+  const CONNECTORS = {
+    basics: [
+      ['Primer ens rentem les mans i ___ seiem a taula.','després',['abans','ahir','però']],
+      ['Vam anar a dormir ___ estàvem molt cansats.','perquè',['o','abans','fins que']],
+      ['M\'agrada molt nedar, ___ avui l\'aigua és massa freda.','però',['o','abans','fins que']],
+      ['___ plou, agafem el paraigua.','Quan',['Però','O','Fins']],
+      ['Què vols per berenar, una pera ___ un plàtan?','o',['però','perquè','quan']],
+      ['Renta\'t les mans ___ de dinar.','abans',['perquè','quan','o']],
+      ['Batem els ous, hi posem la farina i, ___, ho enfornem tot.','finalment',['ahir','però','abans']],
+      ['La Berta té gana ___ no ha esmorzat.','perquè',['o','fins que','abans']],
+      ['Volia sortir al pati, ___ plovia molt.','però',['o','fins que','abans']],
+      ['Espera\'t aquí ___ torni la mestra.','fins que',['però','o','perquè no']],
+      ['He agafat l\'abric ___ fa molt de fred.','perquè',['o','abans','fins que']],
+      ['Això no és un gat, ___ un gos petit.','sinó',['abans','quan','fins que']],
+    ],
+    logics: [
+      ['Ha plogut tota la nit; ___, el camí és ple de fang.','per tant',['en canvi','tanmateix','per exemple']],
+      ['Al nord hi fa molt de fred; ___, al sud hi fa calor.','en canvi',['per tant','per exemple','és a dir']],
+      ['M\'agraden molts esports; ___, el bàsquet i la natació.','per exemple',['per tant','en canvi','tanmateix']],
+      ['És un animal herbívor, ___, menja plantes.','és a dir',['en canvi','tanmateix','si no']],
+      ['Va estudiar molt; ___, l\'examen li va anar malament.','tanmateix',['per tant','és a dir','per exemple']],
+      ['Anirem d\'excursió ___ plogui una mica.','encara que',['per tant','ja que','és a dir']],
+      ['No vam poder entrar ___ havíem perdut les claus.','ja que',['per tant','és a dir','en canvi']],
+      ['Afanya\'t; ___, perdrem el tren.','si no',['per exemple','ja que','és a dir']],
+      ['En primer lloc parlarem dels volcans i, ___, dels terratrèmols.','en segon lloc',['per tant','és a dir','ja que']],
+      ['Tothom va venir a la festa, ___ els avis, que viuen molt lluny.','fins i tot',['ja que','per tant','tanmateix']],
+      ['Té al·lèrgia als gats; ___, no en pot tenir cap a casa.','per això',['en canvi','per exemple','tanmateix']],
+      ['Podem anar-hi a peu o, ___, agafar l\'autobús.','si ho prefereixes',['per tant','és a dir','ja que']],
+    ],
+  };
+
+  // Tipus de text: [text, tipus]
+  const TIPUS_TEXT = [
+    ['Hi havia una vegada una princesa que vivia en un castell de vidre. Un dia, un drac va trucar a la porta.','Un conte'],
+    ['Fa molts i molts anys, en un bosc encantat, hi vivia un follet que no sabia riure.','Un conte'],
+    ['Vet aquí que una vegada un llop i una guineu es van fer amics. I conte contat, ja s\'ha acabat.','Un conte'],
+    ['Ahir al matí un grup de veïns va rescatar una balena a la platja de Roses. L\'alcaldessa els ha felicitat.','Una notícia'],
+    ['L\'equip del poble guanya el torneig comarcal. El partit, jugat dissabte, va acabar 3 a 2.','Una notícia'],
+    ['La biblioteca municipal va reobrir ahir després de dos anys d\'obres. Hi van assistir més de cent persones.','Una notícia'],
+    ['Ingredients: 3 ous, 200 g de farina i un iogurt. Barregeu-ho tot i enforneu-ho 40 minuts.','Una recepta'],
+    ['Talleu els tomàquets a daus, afegiu-hi oli i sal, i serviu-ho ben fred.','Una recepta'],
+    ['Estimada àvia: Com estàs? Nosaltres tornarem diumenge. Una abraçada molt forta, Laia.','Una carta'],
+    ['Hola, Marc! T\'escric des de Menorca. Aquí fa molt de sol. Records a tothom! Ona','Una carta'],
+    ['La lluna, la pruna, / vestida de dol, / son pare la crida, / sa mare la vol.','Un poema'],
+    ['Plou i fa sol, / canta el rossinyol / dalt de la teulada / tot esperant l\'albada.','Un poema'],
+    ['Els mamífers són animals que alimenten les cries amb llet. La majoria tenen el cos cobert de pèl.','Un text informatiu'],
+    ['Els volcans són obertures de l\'escorça terrestre per on surten lava, cendra i gasos.','Un text informatiu'],
+  ];
+
+  // Pronoms febles: [frase sencera, frase amb el forat, pronom]. Els verbs comencen
+  // amb consonant a posta: així el pronom no s'ha d'apostrofar.
+  const PRONOMS = {
+    determinats: [
+      ['En Pau llegeix el conte.','En Pau ___ llegeix.','el'], ['La Berta pinta la paret.','La Berta ___ pinta.','la'],
+      ['La mestra corregeix els treballs.','La mestra ___ corregeix.','els'], ['El gat mira els ocells.','El gat ___ mira.','els'],
+      ['La Júlia tanca la finestra.','La Júlia ___ tanca.','la'], ['En Biel renta les pomes.','En Biel ___ renta.','les'],
+      ['El pastisser decora el pastís.','El pastisser ___ decora.','el'], ['La Laia busca les claus.','La Laia ___ busca.','les'],
+      ['En Nil saluda la veïna.','En Nil ___ saluda.','la'], ['L\'avi planta els enciams.','L\'avi ___ planta.','els'],
+      ['La Mar dibuixa el vaixell.','La Mar ___ dibuixa.','el'], ['Els nens recullen les joguines.','Els nens ___ recullen.','les'],
+    ],
+    enHiHo: [
+      ['Cada dia vaig a l\'escola.','Cada dia ___ vaig.','hi'], ['L\'Ona parla de música.','L\'Ona ___ parla.','en'],
+      ['En Pol diu que plourà.','En Pol ___ diu.','ho'], ['Sempre penso en les vacances.','Sempre ___ penso.','hi'],
+      ['Ara vinc de la platja.','Ara ___ vinc.','en'], ['La Nora compra pomes.','La Nora ___ compra.','en'],
+      ['Jo no sé què ha passat.','Jo no ___ sé.','ho'], ['La Mar juga a escacs.','La Mar ___ juga.','hi'],
+      ['En Guim beu aigua.','En Guim ___ beu.','en'], ['La Júlia viu a Girona.','La Júlia ___ viu.','hi'],
+      ['En Jan creu que guanyarem.','En Jan ___ creu.','ho'], ['L\'avi planta tomaqueres.','L\'avi ___ planta.','en'],
+    ],
+  };
+
+  // Formació de paraules amb prefixos, sufixos i composició
+  const FORMACIO_MOTS = [
+    ['tornar a fer una cosa','refer',['desfer','satisfer','fer']],
+    ['tornar a llegir un text','rellegir',['llegir','llegible','lectura']],
+    ['que no és possible','impossible',['possible','possiblement','possibilitat']],
+    ['que no és legal','il·legal',['legal','legalment','legalitat']],
+    ['que no és regular','irregular',['regular','regularment','regularitat']],
+    ['que no és feliç','infeliç',['feliç','feliçment','felicitat']],
+    ['desfer el que s\'havia cosit','descosir',['cosir','cosidor','cosit']],
+    ['el temps anterior a la història escrita','prehistòria',['història','historiador','històric']],
+    ['una casa petita','caseta',['casalot','casament','casolà']],
+    ['un gos petit','gosset',['gossot','gossera','gosses']],
+    ['un home molt gran','homenàs',['homenet','humanitat','humà']],
+    ['una persona que juga a futbol','futbolista',['futbol','futbolí','futbolístic']],
+    ['una persona que toca el piano','pianista',['piano','futbolista','dentista']],
+    ['que es pot menjar','menjable',['menjador','menjada','desmenjat']],
+    ['un estri per trencar nous','trencanous',['obrellaunes','llevataps','gratacel']],
+    ['un estri per obrir llaunes','obrellaunes',['trencanous','llevataps','paraigua']],
+    ['un edifici molt i molt alt','gratacel',['parallamps','paraigua','trencaclosques']],
+    ['allò que fem servir per no mullar-nos quan plou','paraigua',['parallamps','llevaneus','gratacel']],
+  ];
+
+  // Mots amb dos significats
+  const POLISEMIA = [
+    ['banc','Seient llarg d\'un parc','Lloc on es guarden diners'],
+    ['cua','Part del darrere de molts animals','Fila de gent que s\'espera'],
+    ['ratolí','Animal petit que rosega','Aparell per moure la fletxa de l\'ordinador'],
+    ['clau','Peça per obrir un pany','Signe que va al principi del pentagrama'],
+    ['nota','So musical escrit en una partitura','Paper amb un missatge curt'],
+    ['llengua','Part del cos que tenim dins la boca','Idioma'],
+    ['planta','Ésser viu amb arrels i fulles','Cada pis d\'un edifici'],
+    ['cor','Òrgan que fa circular la sang','Grup de persones que canten juntes'],
+    ['gat','Animal que miola','Eina per aixecar cotxes'],
+    ['estació','Lloc on s\'aturen els trens','Cada una de les quatre parts de l\'any'],
+    ['copa','Got amb un peu llarg','Trofeu que guanya qui queda primer'],
+    ['peu','Part del cos amb què caminem','Part més baixa d\'una muntanya'],
   ];
 
   const VOCALS = ['A','E','I','O','U'];
@@ -3697,7 +4539,7 @@
       }
       const opcions = [m.plural, ...dolents.filter(d=>d!==m.plural)].slice(0, nOpts);
       return { type:'gramatica', label:'Un o molts 👯',
-        question:`${un} ${m.mot}... i quan n'hi ha molts?`,
+        question:`${un} ${m.mot}... i quan n'hi ha ${m.art==='la'?'moltes':'molts'}?`,
         visualHTML:`<div class="visual-row"><span style="font-size:2.6rem;">${m.emoji.repeat(3)}</span></div>`,
         options: shuffle(opcions),
         answer: m.plural };
@@ -3743,7 +4585,9 @@
         const cand = (state.level>=3 && distractors.size===0)
           ? pick(pick(SINONIMS.filter(p=>!p.includes(a) && !p.includes(b))))
           : pick(MOTS).mot;
-        if(cand!==a && cand!==b) distractors.add(cand);
+        // "nena" també valdria com a sinònim d'"infant"
+        const massaSemblant = cand==='nena' && (a==='infant' || b==='infant');
+        if(cand!==a && cand!==b && !massaSemblant) distractors.add(cand);
         guard++;
       }
       return { type:'sinonims', label:'Sinònims 🟰',
@@ -3850,15 +4694,30 @@
 
   // ---------- LLETRES: REPTES DE VARIETAT ----------
 
-  // Quina paraula comença igual (mateix so inicial)
+  // So amb què comença un mot. No és el mateix que la lletra: "casa" i "cirera"
+  // comparteixen la C però no el so, i "serp" i "cirera" al revés.
+  function soInicial(mot){
+    const lletra = primeraLletra(mot);
+    const suau = /^.[eèéií]/.test(mot);
+    if(mot.startsWith('ll')) return 'LL';
+    if(lletra==='C') return suau ? 'S' : 'K';
+    if(lletra==='Q') return 'K';
+    if(lletra==='G') return suau ? 'J' : 'G';
+    if(lletra==='V') return 'B'; // a bona part de Catalunya, b i v sonen igual
+    return lletra;
+  }
+
+  // Quina paraula comença igual (mateixa lletra i mateix so inicial). Els
+  // distractors no comparteixen ni la lletra ni el so: la pregunta se sent en veu
+  // alta i els més petits la resolen d'oïda.
   function genSoInicialF(nOpts){
     return function(){
       const model = pick(MOTS);
-      const inicial = primeraLletra(model.mot);
-      const companys = MOTS.filter(m=>m.mot!==model.mot && primeraLletra(m.mot)===inicial);
+      const inicial = primeraLletra(model.mot), so = soInicial(model.mot);
+      const companys = MOTS.filter(m=>m.mot!==model.mot && primeraLletra(m.mot)===inicial && soInicial(m.mot)===so);
       if(companys.length===0) return genPrimeraLletraF(false, nOpts)();
       const bo = pick(companys);
-      const dolents = shuffle(MOTS.filter(m=>primeraLletra(m.mot)!==inicial)).slice(0, nOpts-1);
+      const dolents = shuffle(MOTS.filter(m=>primeraLletra(m.mot)!==inicial && soInicial(m.mot)!==so)).slice(0, nOpts-1);
       return { type:'lletres', label:'Comencen igual 🔤',
         question:`Quina paraula comença igual que ${model.mot.toUpperCase()}?`,
         visualHTML:`<div class="visual-row"><span style="font-size:3rem;">${model.emoji}</span><span class="num-card">${model.mot.toUpperCase()}</span></div>`,
@@ -3921,7 +4780,8 @@
   // Quantes paraules té la frase
   function genComptaMotsF(tiers){
     return function(){
-      const frase = pick(FRASES[lvl(tiers)]);
+      // "l'arbre" són dues paraules que s'escriuen juntes: aquí faria discutir
+      const frase = pick(FRASES[lvl(tiers)].filter(f=>!f.some(w=>w.includes('\''))));
       const answer = frase.length;
       return { type:'frases', label:'Compta les paraules 🔢',
         question:'Quantes paraules té aquesta frase?',
@@ -4099,6 +4959,147 @@
     };
   }
 
+  // ---------- LLETRES: REPTES PER COBRIR EL CURRÍCULUM (2027-01-01) ----------
+
+  // I3: comprensió oral i vocabulari. La pregunta se sent sola i es respon tocant
+  // un dibuix. Fora els dibuixos que es confondrien amb un altre mot del banc.
+  const MOTS_MAL_DIBUIXATS = ['riu','platja','escola','cor','pluja','neu','nen','pop'];
+  function genEscoltaTocaF(nOptsPerLvl){
+    return function(){
+      const tria = shuffle(MOTS.filter(m=>!MOTS_MAL_DIBUIXATS.includes(m.mot))).slice(0, lvl(nOptsPerLvl));
+      const m = tria[0];
+      const de = m.art==='el' ? 'del ' : (m.art==='la' ? 'de la ' : 'de l\'');
+      return { type:'vocabulari', label:'Escolta i toca 👂',
+        question:`Toca el dibuix ${de}${m.mot.toUpperCase()}!`,
+        visualHTML:'',
+        options: shuffle(tria.map(x=>x.emoji)),
+        answer: m.emoji };
+    };
+  }
+
+  // I4-I5: endevinalles (comprensió oral)
+  function genEndevinallaF(nOpts){
+    return function(){
+      const [pista, emoji] = pick(ENDEVINALLES);
+      const altres = shuffle(ENDEVINALLES.filter(e=>e[1]!==emoji)).slice(0, nOpts-1).map(e=>e[1]);
+      return { type:'vocabulari', label:'Endevina, endevinalla 🔮',
+        question:`${pista}. Què és?`,
+        visualHTML:'<div class="visual-row"><span style="font-size:3rem;">❓</span></div>',
+        options: shuffle([emoji, ...altres]),
+        answer: emoji };
+    };
+  }
+
+  // I5: quin mot escrit és més llarg (sense confondre'l amb la mida de la cosa)
+  function genMotLlargF(){
+    return function(){
+      const buscaLlarg = state.level===1 || Math.random()<0.5;
+      const bo = pick(MOTS.filter(m=> buscaLlarg ? m.mot.length>=6 : m.mot.length<=4));
+      const altres = shuffle(MOTS.filter(m=> buscaLlarg ? m.mot.length<=bo.mot.length-2 : m.mot.length>=bo.mot.length+2)).slice(0,2);
+      return { type:'lectura', label:'Paraules llargues i curtes 📏',
+        question: buscaLlarg ? 'Quina paraula té MÉS lletres?' : 'Quina paraula té MENYS lletres?',
+        visualHTML:'',
+        options: shuffle([bo, ...altres].map(m=>m.mot.toUpperCase())),
+        answer: bo.mot.toUpperCase() };
+    };
+  }
+
+  // 1r-2n: majúscula a l'inici, punt al final i, si cal, als noms propis
+  function genMajusculesF(ambNoms){
+    return function(){
+      const noms = ambNoms && (state.level>1 || Math.random()<0.5);
+      const bona = noms ? pick(FRASES_NOMS) : pick(FRASES[state.level===1?'curtes':'mitjanes'].filter(f=>f[1]!=='Laia' && f[1]!=='Berta')).join(' ')+'.';
+      const minuscula = bona[0].toLowerCase()+bona.slice(1);
+      const dolentes = [minuscula, bona.slice(0,-1)];
+      // amb noms propis, la trampa és escriure'ls en minúscula
+      dolentes.push(noms ? bona[0]+bona.slice(1).toLowerCase() : minuscula.slice(0,-1));
+      return { type:'ortografia', label:'Majúscules i punts 🔠',
+        question: noms ? 'Quina frase està ben escrita? Fixa\'t en els noms propis!' : 'Quina frase està ben escrita? Fixa\'t en la majúscula i el punt!',
+        visualHTML:'',
+        options: shuffle([bona, ...dolentes]),
+        answer: bona };
+    };
+  }
+
+  // Text curt dins d'un requadre, com el de la comprensió lectora
+  function textHTML(text){
+    return `<div class="visual-row"><div style="background:white;border:3px solid #dbe9ff;border-radius:18px;padding:14px 16px;font-size:1.15rem;line-height:1.5;text-align:left;max-width:460px;">${text}</div></div>`;
+  }
+
+  // 1r-2n: llegir una o dues frases i entendre-les
+  function genComprensioInicialF(nOpts){
+    return function(){
+      const c = pick(COMPRENSIO_INICIAL);
+      return { type:'comprensio', label:'Llegim i entenem 📖',
+        question: c.pregunta,
+        visualHTML: textHTML(c.text),
+        options: shuffle([c.resposta, ...c.dolentes.slice(0, nOpts-1)]),
+        answer: c.resposta };
+    };
+  }
+
+  // 3r-6è: el connector que lliga les idees
+  function genConnectorF(grup){
+    return function(){
+      const [frase, answer, dolents] = pick(CONNECTORS[grup]);
+      return { type:'connectors', label:'Lliguem idees 🔗',
+        question:'Què hi falta, per lligar bé la frase?',
+        visualHTML: textHTML(frase),
+        options: shuffle([answer, ...dolents]),
+        answer };
+    };
+  }
+
+  // 4t-6è: quina mena de text és
+  function genTipusTextF(){
+    return function(){
+      const [text, answer] = pick(TIPUS_TEXT);
+      const tipus = Array.from(new Set(TIPUS_TEXT.map(t=>t[1])));
+      return { type:'comprensio', label:'Quina mena de text és? 📰',
+        question:'Quina mena de text és aquest?',
+        visualHTML: textHTML(text.replace(/ \/ /g,'<br>')),
+        options: shuffle([answer, ...shuffle(tipus.filter(t=>t!==answer)).slice(0,3)]),
+        answer };
+    };
+  }
+
+  // 5è-6è: substituir per un pronom per no repetir
+  function genPronomF(grupsPerLvl){
+    return function(){
+      const grup = pick(lvl(grupsPerLvl));
+      const [sencera, forat, answer] = pick(PRONOMS[grup]);
+      return { type:'gramatica', label:'No ho repetim! 🔄',
+        question:'Quin pronom hi va, per no repetir?',
+        visualHTML: textHTML(`${sencera}<br>→ <b>${forat}</b>`),
+        options: shuffle(grup==='determinats' ? ['el','la','els','les'] : ['en','hi','ho']),
+        answer };
+    };
+  }
+
+  // 5è-6è: prefixos, sufixos i mots compostos
+  function genFormacioMotsF(){
+    return function(){
+      const [significat, answer, dolentes] = pick(FORMACIO_MOTS);
+      return { type:'formacio', label:'Fem paraules noves 🧱',
+        question:`Quina paraula vol dir «${significat}»?`,
+        visualHTML:'',
+        options: shuffle([answer, ...dolentes]),
+        answer };
+    };
+  }
+
+  // 6è: una paraula, dos significats
+  function genPolisemiaF(){
+    return function(){
+      const [answer, a, b] = pick(POLISEMIA);
+      return { type:'formacio', label:'Una paraula, dos significats 🎭',
+        question:'Quina paraula té aquests dos significats?',
+        visualHTML: textHTML(`1. ${a}<br>2. ${b}`),
+        options: shuffle([answer, ...shuffle(POLISEMIA.filter(p=>p[0]!==answer)).slice(0,3).map(p=>p[0])]),
+        answer };
+    };
+  }
+
   // ---------- ÀREA DE MÚSICA: ÀUDIO ----------
   // Context d'àudio per als exercicis d'oïda: NO depèn del botó 🔕 (que només
   // silencia els efectes d'encert/errada), perquè sense so no es pot resoldre.
@@ -4220,8 +5221,12 @@
     ['Quin compositor barroc alemany va escriure moltíssima música per a orgue?','Bach',['Mozart','Beethoven','Verdi']],
     ['Qui va compondre la Simfonia núm. 9, amb l\'Himne a l\'alegria?','Beethoven',['Mozart','Vivaldi','Bach']],
     ['Quin instrument tocava sobretot Chopin?','El piano',['El violí','La flauta','El tambor']],
-    ['Quina pianista i compositora alemanya estava casada amb Robert Schumann?','Clara Schumann',['Fanny Mendelssohn','Nadia Boulanger','Alma Mahler']],
+    ['Com es deia la pianista i compositora alemanya que es va casar amb Robert Schumann?','Clara',['Fanny','Nadia','Alma']],
     ['Qui va compondre el ballet «El llac dels cignes»?','Txaikovski',['Vivaldi','Bach','Mozart']],
+    ['Quina compositora medieval va ser també abadessa i va escriure cants religiosos?','Hildegarda de Bingen',['Clara Schumann','Fanny Mendelssohn','Nadia Boulanger']],
+    ['Com es deia la germana gran de Felix Mendelssohn, que també era compositora?','Fanny',['Clara','Hildegarda','Nadia']],
+    ['Com es deia la germana de Mozart, que de petita també feia concerts de teclat?','Nannerl',['Clara','Fanny','Hildegarda']],
+    ['Quina compositora catalana va escriure cançons per a infants?','Narcisa Freixas',['Clara Schumann','Fanny Mendelssohn','Hildegarda de Bingen']],
     ['De quin país era Mozart?','D\'Àustria',['De França','D\'Itàlia','D\'Anglaterra']],
   ];
 
@@ -4743,17 +5748,154 @@
   function genEscalaMajorF(){
     return function(){
       const beAfinada = Math.random()<0.5;
-      const inici = rand(0, 7);
-      const idx = [0,1,2,3,4,5,6,7].map(i=>inici+i).filter(i=>i<NOTES_FREQ.length);
+      // Sempre de do a do, transportada uns quants semitons: si comencéssim per
+      // qualsevol tecla blanca no seria una escala major i sonaria estranya.
+      const to = Math.pow(2, rand(-3,8)/12);
+      const idx = [0,1,2,3,4,5,6,7];
       const desafinada = rand(1, idx.length-2);
       const sons = idx.map((ix,i)=>({
-        f: (!beAfinada && i===desafinada) ? NOTES_FREQ[ix]*1.045 : NOTES_FREQ[ix],
+        f: NOTES_FREQ[ix] * to * ((!beAfinada && i===desafinada) ? 1.045 : 1),
         t: 0.1+i*0.35, d: 0.3 }));
       return { type:'oida', label:'Sona bé? 🎯',
         question:'Escolta l\'escala sencera. Sona tota bé o hi ha una nota desafinada?',
         visualHTML:'',
         options:['Sona tota bé','Hi ha una nota desafinada'],
         answer: beAfinada ? 'Sona tota bé' : 'Hi ha una nota desafinada',
+        reproduir: ()=> tocaSons(sons) };
+    };
+  }
+
+  // ---------- MÚSICA: REPTES PER COBRIR EL CURRÍCULUM (2027-01-01) ----------
+
+  // Infantil i 1r: el silenci també és música
+  function genSilenciOidaF(){
+    return function(){
+      const ambSilenci = Math.random()<0.5;
+      const pausa = lvl([1.8, 1.4, 1.0]);
+      const tall = rand(2,4); // després de quina nota ve el silenci
+      const sons = Array.from({length:6}, (_,i)=>({
+        f: NOTES_FREQ[[4,5,4,6,5,4][i]],
+        t: 0.1 + i*0.4 + (ambSilenci && i>=tall ? pausa : 0), d:0.32 }));
+      return { type:'silencis', label:'Hi ha un silenci? 🤫',
+        question:'Escolta la música. Sona tota seguida o s\'atura una estona al mig?',
+        visualHTML:'',
+        options:['Tota seguida 🎶','S\'atura al mig 🤫'],
+        answer: ambSilenci ? 'S\'atura al mig 🤫' : 'Tota seguida 🎶',
+        reproduir: ()=> tocaSons(sons) };
+    };
+  }
+
+  // 2n-4t: els silencis escrits. El de rodona penja de la línia i el de blanca hi seu.
+  const SILENCIS = [
+    {nom:'de negra',  temps:1}, {nom:'de blanca', temps:2}, {nom:'de rodona', temps:4},
+  ];
+  function silenciSVG(s){
+    const linies = [0,1,2,3,4].map(i=>`<line x1="5" y1="${20+i*12}" x2="95" y2="${20+i*12}" stroke="#9aa8c7" stroke-width="1.5"/>`).join('');
+    const dibuix = {
+      1:'<path d="M46 22 L56 36 Q46 43 55 55 Q42 50 47 64" fill="none" stroke="#3a3a5c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>',
+      2:'<rect x="38" y="37.5" width="24" height="6.5" fill="#3a3a5c"/>', // assegut a la tercera línia
+      4:'<rect x="38" y="32" width="24" height="6.5" fill="#3a3a5c"/>',   // penjat de la quarta línia
+    }[s.temps];
+    return `<svg viewBox="0 0 100 88" width="130" height="114" style="background:white;border-radius:12px;" data-silenci="${s.temps}">${linies}${dibuix}</svg>`;
+  }
+  function genSilenciEscritF(noms){
+    return function(){
+      const s = pick(SILENCIS.filter(x=>noms.includes(x.nom)));
+      const preguntaTemps = state.level>=2 && Math.random()<0.5;
+      if(preguntaTemps){
+        return { type:'silencis', label:'Els silencis 🤫',
+          question:`Aquest és el silenci ${s.nom}. Quants temps hem de callar?`,
+          visualHTML:`<div class="visual-row">${silenciSVG(s)}</div>`,
+          options: ['1 temps','2 temps','3 temps','4 temps'],
+          answer: `${s.temps} temps` };
+      }
+      return { type:'silencis', label:'Els silencis 🤫',
+        question:'Com es diu aquest silenci?',
+        visualHTML:`<div class="visual-row">${silenciSVG(s)}</div>`,
+        options: shuffle(SILENCIS.map(x=>`Silenci ${x.nom}`)),
+        answer: `Silenci ${s.nom}` };
+    };
+  }
+
+  // 2n-5è: la velocitat o la força canvien a poc a poc
+  function genCanviMusicaF(que){
+    return function(){
+      const canvi = pick([1,-1,0]);
+      const n = 9;
+      let t = 0.1;
+      const sons = Array.from({length:n}, (_,i)=>{
+        const x = canvi*(i/(n-1)*2-1); // va de -1 a 1 (o a l'inrevés)
+        const pas = que==='tempo' ? 0.38*Math.pow(2, -x) : 0.34;
+        const so = { f: NOTES_FREQ[i%2 ? 4 : 7], t, d: Math.min(0.3, pas*0.8),
+                     v: que==='volum' ? 0.16*Math.pow(3.2, x) : 0.25 };
+        t += pas;
+        return so;
+      });
+      const [mes, menys] = que==='tempo' ? ['Cada cop més ràpida','Cada cop més lenta'] : ['Cada cop més forta','Cada cop més fluixa'];
+      return { type: que==='tempo' ? 'tempo' : 'qualitats', label: que==='tempo' ? 'Accelera o frena? 🚦' : 'Creix o minva? 📢',
+        question:'Escolta la música fins al final. Com va?',
+        visualHTML:'',
+        options:[mes, menys, 'Sempre igual'],
+        answer: canvi===1 ? mes : (canvi===-1 ? menys : 'Sempre igual'),
+        reproduir: ()=> tocaSons(sons) };
+    };
+  }
+
+  // 3r-5è: les veus i les agrupacions
+  const VEUS_AGRUPACIONS = [
+    ['Com es diu la veu de dona més aguda d\'un cor?','Soprano',['Contralt','Tenor','Baix']],
+    ['Com es diu la veu d\'home més greu d\'un cor?','Baix',['Tenor','Soprano','Contralt']],
+    ['En un cor de quatre veus, com es diu la veu de dona més greu?','Contralt',['Soprano','Tenor','Baix']],
+    ['En un cor de quatre veus, com es diu la veu d\'home més aguda?','Tenor',['Baix','Soprano','Contralt']],
+    ['Quants músics toquen en un duet?','Dos',['Tres','Quatre','Cinc']],
+    ['Quants músics toquen en un trio?','Tres',['Dos','Quatre','Sis']],
+    ['Quants músics toquen en un quartet?','Quatre',['Dos','Tres','Cinc']],
+    ['Quin grup gran té molts instruments de corda, a més de vent i percussió?','L\'orquestra simfònica',['La banda','El duet','El cor']],
+    ['Quin grup d\'instruments de vent i percussió sol tocar tot desfilant pel carrer?','La banda',['El quartet de corda','El trio de piano','El cor']],
+    ['Quins instruments formen un quartet de corda?','Dos violins, una viola i un violoncel',['Quatre guitarres','Dos pianos i dues flautes','Quatre trompetes']],
+    ['Com es diu cantar sense cap instrument que acompanyi?','A cappella',['A quatre mans','En cànon','A contratemps']],
+    ['Qui marca el tempo i les entrades a l\'orquestra?','El director o la directora',['El públic','Qui toca el triangle','Qui canta']],
+    ['Quin és l\'instrument de corda fregada més greu de l\'orquestra?','El contrabaix',['El violí','La viola','El violoncel']],
+    ['De quin grup d\'instruments és la trompeta?','De vent metall',['De vent fusta','De corda','De percussió']],
+    ['De quin grup d\'instruments és el clarinet?','De vent fusta',['De vent metall','De corda','De percussió']],
+  ];
+
+  // 4t-6è: quina figura falta per omplir el compàs
+  function genCompletaCompasF(){
+    return function(){
+      const temps = pick(state.level===1 ? [2,3] : [2,3,4]);
+      const perTemps = t=> FIGURES.find(f=>f.temps===t);
+      const falta = pick((state.level===3 ? [0.5,1,2] : [1,2]).filter(t=>t<temps));
+      let resta = temps - falta;
+      const posades = [];
+      if(resta%1){ posades.push(perTemps(0.5)); resta -= 0.5; }
+      while(resta>0){
+        const t = pick([1,2].filter(x=>x<=resta));
+        posades.push(perTemps(t)); resta -= t;
+      }
+      return { type:'compas', label:'Omplim el compàs 🧩',
+        question:`En un compàs de ${temps}/4 hi caben ${temps} temps. Quina figura falta?`,
+        visualHTML:`<div class="visual-row"><span class="num-card">${temps}/4</span>${shuffle(posades).map(figuraSVG).join('')}<span class="num-card" style="background:#fff3cd;border-color:#e8c25a;border-style:dashed;">?</span></div>`,
+        options: shuffle(FIGURES.map(f=>f.nom)),
+        answer: perTemps(falta).nom };
+    };
+  }
+
+  // 5è-6è: la textura (una melodia tota sola o amb acords a sota)
+  function genTexturaF(){
+    return function(){
+      const ambAcords = Math.random()<0.5;
+      const melodia = pick([[7,8,9,8,7],[9,8,7,8,9],[7,9,11,9,7],[11,10,9,8,7]]);
+      const sons = melodia.map((ix,i)=>({f:NOTES_FREQ[ix], t:0.1+i*0.5, d:0.45, v:0.22}));
+      if(ambAcords){
+        // do major a sota, al primer, al tercer i al cinquè cop
+        [0,2,4].forEach(i=> [0,2,4].forEach(ix=> sons.push({f:NOTES_FREQ[ix], t:0.1+i*0.5, d:0.8, v:0.12})));
+      }
+      return { type:'oida', label:'Sola o acompanyada? 🎼',
+        question:'Escolta la melodia. Sona tota sola o hi ha acords que l\'acompanyen?',
+        visualHTML:'',
+        options:['Sona sola','Hi ha acords'],
+        answer: ambAcords ? 'Hi ha acords' : 'Sona sola',
         reproduir: ()=> tocaSons(sons) };
     };
   }
@@ -4773,6 +5915,7 @@
       genIgualF(3),
       genTocaTotsF([3,3,4]),
       genOrdenaQuantitatF([4,5,6], 3),
+      genTempsInfantilF(),
     ],
     // I4 (4-5 anys): el conjunt "petits" original + reptes de varietat (2026-07-13)
     i4: [
@@ -4788,6 +5931,9 @@
       genOrdenaQuantitatF([5,6,8], 3),
       genAbansDespresF([6,8,10]),
       genSumaDauF([6,8,10]),
+      genOrdinalF([3,4,4]),
+      genBalancaF(),
+      genOrdenaHistoriaF([3,3,4]),
     ],
     i5: [
       genComptarF([10,15,20],3),
@@ -4808,6 +5954,10 @@
       genOrdenaNumF([10,15,20], 4),
       genTocaTotsF([4,5,6]),
       genSumaDauF([8,10,12]),
+      genOrdinalF([3,4,5]),
+      genMesuraBlocsF([5,8,10]),
+      genOrdenaHistoriaF([3,4,4]),
+      genRobotF(['segueix','segueix','segueix'], [2,3,4], 3),
     ],
     // 1r: el conjunt "grans" original, sense tocar-lo (espec. a docs/prompt-original.md).
     // Els reptes de sota només s'hi AFEGEIXEN, i tots són temari de 1r: nombres
@@ -4818,6 +5968,9 @@
       genAbansDespresF([20,50,99]),
       genOrdenaNumF([20,50,99], 4),
       genOpTeclatF(['suma','suma','resta'], [10,15,20]),
+      genIgualtatF('certa', [10,15,18]),
+      genBalancaBlocsF([8,12,16]),
+      genRobotF(['segueix','segueix','segueix'], [3,4,5], 4),
     ],
     p2: [
       genSumaGranF([50,99,200],[false,true,true]),
@@ -4833,8 +5986,14 @@
       genProblemaF([20,50,100],4),
       genGraficBarresF(['mes','mes','total']),
       genTocaMultiplesF([2,5,10]),
-      genOpTeclatF(['suma','resta','suma'], [50,99,200]),
+      genOpTeclatF(['suma','resta','suma'], [50,99,200], [false,true,true]),
       genCalendariF(),
+      genValorXifraF([2,3,3]),
+      genPoligonF([[3,4,5],[3,4,5,6],[3,4,5,6,8]]),
+      genCosGeometricF(),
+      genAtzarF(),
+      genIgualtatF('falta', [20,50,100]),
+      genRobotF(['segueix','tria','tria'], [5,3,4], 4),
     ],
     p3: [
       genSumaGranF([200,500,999],[true,true,true]),
@@ -4853,6 +6012,9 @@
       genTempsTranscorregutF([[15,30],[15,30,45],[30,45,60,90]]),
       genGraficBarresF(['total','diferencia','diferencia']),
       genOpTeclatF(['suma','resta','multiplicacio'], [200,500,999]),
+      genValorXifraF([3,4,4]),
+      genCanviF([[10],[20],[20,50]], false),
+      genRobotF(['tria','bucle','bucle'], [4,2,3], 4),
     ],
     p4: [
       genSumaGranF([999,5000,9999],[true,true,true]),
@@ -4871,6 +6033,12 @@
       genArrodonirF(['desena','desena','centena']),
       genOpTeclatF(['multiplicacio','divisio','divisio'], [999,5000,9999]),
       genTocaMultiplesF([3,4,6]),
+      genValorXifraF([4,5,5]),
+      genCanviF([[5],[10,20],[20,50]], true),
+      genModaF(),
+      genRectesF(),
+      genAtzarF(),
+      genRobotF(['bucle','bucle',['bucle','condicio']], [2,3,4], 4),
     ],
     p5: [
       genDecimalsF(['comparar','sumar','restar'],2),
@@ -4888,6 +6056,10 @@
       genArrodonirF(['centena','decimal','decimal']),
       genUnitatsTempsF(),
       genTocaDivisorsF(),
+      genCoordenadesF(),
+      genSectorsF(),
+      genEquivalenciesF([2,4,4]),
+      genRobotF(['bucle','condicio','condicio'], [3,4,5], 4),
     ],
     p6: [
       genOpsCombF(2),
@@ -4904,6 +6076,11 @@
       genPotenciesF(),
       genEstadisticaF(),
       genEscalaF(),
+      genCoordenadesF(),
+      genEquivalenciesF([4,7,10]),
+      genRangF(),
+      genCercleF(),
+      genRobotF(['condicio','condicio','condicio'], [3,4,5], 4),
     ],
   };
 
@@ -4924,6 +6101,7 @@
       genSoInicialF(2),
       genLletraFinalF(2),
       genTocaLletraF([VOCALS, VOCALS, VOCALS]),
+      genEscoltaTocaF([2,3,4]),
     ],
     i4: [
       genBuscaLletraF([CONSONANTS_I4_N1, CONSONANTS_I4_N2, CONSONANTS_I4_N3], 3, false),
@@ -4935,6 +6113,8 @@
       genSoInicialF(3),
       genTocaLletraF([CONSONANTS_I4_N1, CONSONANTS_I4_N2, CONSONANTS_I4_N3]),
       genOrdenaLletresF([3,3,4]),
+      genEscoltaTocaF([3,4,4]),
+      genEndevinallaF(3),
     ],
     i5: [
       genBuscaLletraF([ABECEDARI,ABECEDARI,ABECEDARI], 3, true),
@@ -4947,6 +6127,8 @@
       genComptaMotsF(['curtes','curtes','mitjanes']),
       genTocaSillabesF(),
       genLletraFinalF(3),
+      genEndevinallaF(4),
+      genMotLlargF(),
     ],
     p1: [
       genLlegirMotF(4),
@@ -4961,6 +6143,8 @@
       genGenereF(),
       genOrdenaFraseTocantF(['curtes','curtes','mitjanes']),
       genComptaMotsF(['curtes','mitjanes','mitjanes']),
+      genComprensioInicialF(3),
+      genMajusculesF(false),
     ],
     p2: [
       genOrdenaFraseF(['curtes','curtes','mitjanes']),
@@ -4975,6 +6159,8 @@
       genComptaMotsF(['mitjanes','mitjanes','llargues']),
       genTocaCampF(),
       genGenereF(),
+      genComprensioInicialF(4),
+      genMajusculesF(true),
     ],
     p3: [
       genSinonimsF(4),
@@ -4989,6 +6175,7 @@
       genDerivatsF(),
       genOrdenaFraseTocantF(['mitjanes','mitjanes','llargues']),
       genPuntuacioF(),
+      genConnectorF('basics'),
     ],
     p4: [
       genTempsVerbalF(),
@@ -5003,6 +6190,8 @@
       genDefinicioF(),
       genConjugacioF(),
       genDerivatsF(),
+      genConnectorF('basics'),
+      genTipusTextF(),
     ],
     p5: [
       genOrtografiaF([['gjx'],['gjx','accents'],['gjx','accents']]),
@@ -5017,6 +6206,10 @@
       genDefinicioF(),
       genDerivatsF(),
       genTocaOrtografiaF([['gjx'],['gjx','accents'],['gjx','accents','sc']]),
+      genConnectorF('logics'),
+      genTipusTextF(),
+      genPronomF([['determinats'],['determinats'],['determinats']]),
+      genFormacioMotsF(),
     ],
     p6: [
       genOrtografiaF([['hd'],['hd','accents'],['hd','accents','gjx']]),
@@ -5031,6 +6224,10 @@
       genConjugacioF(),
       genTocaOrtografiaF([['hd'],['hd','accents'],['hd','accents','gjx']]),
       genRegistreF(),
+      genConnectorF('logics'),
+      genPronomF([['determinats','enHiHo'],['enHiHo'],['enHiHo']]),
+      genFormacioMotsF(),
+      genPolisemiaF(),
     ],
   };
 
@@ -5052,6 +6249,7 @@
       genIgualDiferentF([[7,8],[6,7],[5,6]]),
       genSoAnimalF(),
       genMesAgutF(),
+      genSilenciOidaF(),
     ],
     i4: [
       genFortFluixF(),
@@ -5066,6 +6264,7 @@
       genSoAnimalF(),
       genMesAgutF(),
       genRitmeF(),
+      genSilenciOidaF(),
     ],
     i5: [
       genAgutGreuF([[6,7],[5,6],[4,5]]),
@@ -5080,6 +6279,7 @@
       genRitmeF(),
       genOrdenaSonsF(),
       genSoAnimalF(),
+      genSilenciOidaF(),
     ],
     p1: [
       genAgutGreuF([[5,6],[4,5],[3,4]]),
@@ -5094,6 +6294,7 @@
       genOrdenaSonsF(),
       genMelodiaIgualF(),
       genIgualDiferentF([[4,5],[3,4],[2,3]]),
+      genSilenciOidaF(),
     ],
     p2: [
       genFamiliaF(),
@@ -5107,6 +6308,8 @@
       genTocaFiguresF(),
       genRitmeF(),
       genMesAgutF(),
+      genSilenciEscritF(['de negra','de blanca']),
+      genCanviMusicaF('tempo'),
     ],
     p3: [
       genPentagramaF([4,4,5]),
@@ -5120,6 +6323,9 @@
       genPentagramaSoF([4,4,5]),
       genTocaFiguresF(),
       genRitmeF(),
+      genSilenciEscritF(['de negra','de blanca','de rodona']),
+      genCanviMusicaF('tempo'),
+      genQuizMusicaF(VEUS_AGRUPACIONS, 'Veus i agrupacions 🎤', 'instruments'),
     ],
     p4: [
       genPentagramaF([5,6,6]),
@@ -5133,6 +6339,10 @@
       genCompasEscoltatF(),
       genNotaFaltaF([5,6,6]),
       genEscriuRitmeF(),
+      genSilenciEscritF(['de negra','de blanca','de rodona']),
+      genCanviMusicaF('volum'),
+      genQuizMusicaF(VEUS_AGRUPACIONS, 'Veus i agrupacions 🎤', 'instruments'),
+      genCompletaCompasF(),
     ],
     p5: [
       genPentagramaF([6,8,9]),
@@ -5146,6 +6356,10 @@
       genCompasEscoltatF(),
       genEscalaMajorF(),
       genQuizMusicaF(FORMES_MUSICALS, 'Forma musical 🧩', 'forma'),
+      genCanviMusicaF('volum'),
+      genQuizMusicaF(VEUS_AGRUPACIONS, 'Veus i agrupacions 🎤', 'instruments'),
+      genCompletaCompasF(),
+      genTexturaF(),
     ],
     p6: [
       genPentagramaF([7,9,9]),
@@ -5160,8 +6374,237 @@
       genEscalaMajorF(),
       genQuizMusicaF(FORMES_MUSICALS, 'Forma musical 🧩', 'forma'),
       genPentagramaSoF([7,9,9]),
+      genCompletaCompasF(),
+      genTexturaF(),
     ],
   };
+
+  // ---------- QUÈ ES TREBALLA A CADA CURS (zona de pares) ----------
+  // Per a cada curs i àrea, unes quantes línies: [tipus de repte que descriu, QUÈ
+  // es pregunta, COM es respon]. Els textos descriuen els generadors i els rangs
+  // dels tres mapes de sobre: si s'hi afegeix o s'hi canvia res, cal repassar-los.
+  // El test comprova que cada `type` que surt en un curs és a alguna línia.
+  const QUE_ES_TREBALLA = {
+    i3: {
+      mates: [
+        [['comptar','reconeixer','daus'], 'Comptar fins a 5, buscar un número i reconèixer els punts del dau', 'triant la resposta o tocant tots els dibuixos iguals'],
+        [['compara','ordenar','mida','llargada'], 'On n\'hi ha més o menys, gran i petit, llarg i curt', 'triant un dibuix o ordenant grups de menys a més'],
+        [['colors','geometria','posicio'], 'Colors, formes senzilles i posicions (dins i fora, a dalt i a baix)', 'mirant i tocant'],
+        [['igual','diferent','sequencia'], 'Quin és igual, quin és diferent i què ve després en una sèrie de dibuixos', 'mirant i tocant'],
+        [['temps'], 'Què passa primer i què fem de dia o de nit', 'triant entre 2 dibuixos'],
+      ],
+      lletres: [
+        [['lletres'], 'Les vocals: reconèixer-les, en majúscula i en minúscula, i sentir amb quin so comencen les paraules', 'escoltant la pregunta i tocant la lletra o el dibuix'],
+        [['sillabes'], 'Quantes síl·labes té una paraula', 'picant de mans i triant el número'],
+        [['vocabulari'], 'Entendre paraules de cada dia', 'escoltant la paraula i tocant-ne el dibuix'],
+      ],
+      musica: [
+        [['qualitats'], 'Sons forts i fluixos, llargs i curts, ràpids i lents, aguts i greus', 'escoltant i triant'],
+        [['oida','silencis'], 'Quantes notes han sonat, si són iguals i si la música s\'atura', 'escoltant i triant'],
+        [['cancons'], 'Cançons populars catalanes', 'reconeixent-les per un vers'],
+      ],
+    },
+    i4: {
+      mates: [
+        [['comptar','reconeixer','daus'], 'Comptar fins a 10, buscar un número i reconèixer els punts del dau', 'triant la resposta o tocant tots els dibuixos iguals'],
+        [['suma','resta','problema'], 'Primeres sumes i restes fins a 10, i petits problemes', 'amb dibuixos o daus per comptar'],
+        [['compara','ordenar','mida','llargada','mesura'], 'On n\'hi ha més, gran i petit, llarg i curt, què pesa més', 'triant un dibuix o ordenant grups de menys a més'],
+        [['sequencia','ordinals','temps'], 'Què ve abans i després, qui va primer o últim, i ordenar una història', 'triant o tocant els dibuixos en ordre'],
+        [['geometria','colors','posicio','diferent'], 'Formes, colors, posicions i quin és diferent', 'mirant i tocant'],
+      ],
+      lletres: [
+        [['lletres'], 'Les vocals i les primeres consonants (P, M, L, S, T, N)', 'escoltant la pregunta i tocant la lletra'],
+        [['sillabes','rimes'], 'Comptar síl·labes i trobar paraules que rimen', 'escoltant i triant'],
+        [['lectura'], 'Formar paraules curtes, de 3 o 4 lletres', 'tocant les lletres en ordre'],
+        [['vocabulari'], 'Vocabulari i endevinalles', 'escoltant i tocant el dibuix'],
+      ],
+      musica: [
+        [['qualitats'], 'Sons forts i fluixos, llargs i curts, ràpids i lents, aguts i greus', 'escoltant i triant'],
+        [['oida','silencis'], 'Si la melodia puja o baixa, quantes notes sonen i si hi ha un silenci', 'escoltant i triant'],
+        [['figures'], 'Ritmes senzills amb ta i ti-ti', 'escoltant i triant el ritme que ha sonat'],
+        [['instruments','cancons'], 'Instruments coneguts i cançons populars', 'mirant el dibuix o escoltant un vers'],
+      ],
+    },
+    i5: {
+      mates: [
+        [['comptar','reconeixer','daus'], 'Comptar fins a 20 i reconèixer números fins a 15', 'triant la resposta o tocant tots els dibuixos iguals'],
+        [['suma','resta','problema'], 'Sumes i restes fins a 10 (amb daus, fins a 12), quants en falten i petits problemes', 'amb dibuixos per comptar'],
+        [['ordenar','sequencia','compara','ordinals'], 'Ordenar nombres fins a 20, el d\'abans i el de després, i primer, segon, tercer...', 'triant o tocant els nombres en ordre'],
+        [['mesura','llargada','temps'], 'Mesurar amb blocs, llarg i curt, i ordenar una història', 'comptant blocs o tocant els dibuixos en ordre'],
+        [['geometria','colors','diferent'], 'Formes, colors i quin és diferent', 'mirant i tocant'],
+        [['robot'], 'Seguir instruccions pas a pas', 'fent avançar un robot amb fletxes'],
+      ],
+      lletres: [
+        [['lletres'], 'Tot l\'abecedari, en majúscula i minúscula, i la primera i l\'última lletra de les paraules', 'escoltant i tocant la lletra'],
+        [['sillabes','rimes'], 'Comptar síl·labes i trobar rimes', 'triant o tocant totes les paraules que toquen'],
+        [['lectura'], 'Llegir les primeres paraules, formar-ne i veure quina és més llarga', 'triant o tocant les lletres en ordre'],
+        [['frases'], 'Quantes paraules té una frase', 'llegint i comptant'],
+        [['vocabulari'], 'Endevinalles', 'escoltant i tocant el dibuix'],
+      ],
+      musica: [
+        [['qualitats'], 'Sons aguts i greus, forts i fluixos, llargs i curts, ràpids i lents', 'escoltant i triant'],
+        [['oida','silencis'], 'Si la melodia puja o baixa, quantes notes sonen i si hi ha un silenci', 'escoltant i triant, o ordenant sons de greu a agut'],
+        [['figures'], 'Ritmes amb ta i ti-ti', 'escoltant i triant el ritme que ha sonat'],
+        [['instruments','cancons'], 'Instruments i cançons populars', 'mirant el dibuix o escoltant un vers'],
+      ],
+    },
+    p1: {
+      mates: [
+        [['suma','resta','incognita','dobles'], 'Sumes i restes fins a 20, el número que falta, i dobles i meitats', 'triant entre 4 opcions o escrivint el resultat amb el teclat'],
+        [['compara','ordenar','sequencia','descomposicio'], 'Comparar i ordenar nombres fins a 99, sèries, i desenes i unitats fins a 20', 'triant o tocant els nombres en ordre'],
+        [['problema','monedes'], 'Problemes d\'una sola operació i comptar euros', 'llegint i triant el resultat'],
+        [['rellotge','geometria','mesura'], 'Les hores en punt, les formes i els seus costats, i pesar amb blocs', 'mirant el dibuix i triant'],
+        [['igualtat','robot'], 'Si dues sumes valen el mateix, i seguir instruccions pas a pas', 'dient sí o no, i movent un robot amb fletxes'],
+      ],
+      lletres: [
+        [['lectura','comprensio'], 'Llegir paraules i entendre textos d\'una o dues frases', 'triant la resposta o formant la paraula lletra a lletra'],
+        [['lletres','sillabes','rimes'], 'Majúscules i minúscules, síl·labes i rimes', 'triant entre diverses opcions'],
+        [['gramatica'], 'El o la, singular i plural, masculí i femení', 'triant la paraula correcta'],
+        [['frases','ortografia'], 'Ordenar una frase, comptar-ne les paraules, i la majúscula i el punt', 'tocant les paraules en ordre o triant la frase ben escrita'],
+      ],
+      musica: [
+        [['qualitats'], 'Comparar sons: agut o greu, fort o fluix, llarg o curt, ràpid o lent', 'escoltant i triant'],
+        [['oida','silencis'], 'Si la melodia puja o baixa, si dues melodies són iguals i si hi ha un silenci', 'escoltant i triant, o ordenant sons de greu a agut'],
+        [['figures'], 'La negra i la blanca, i reconèixer ritmes', 'mirant la figura o escoltant'],
+        [['instruments','cancons'], 'Instruments i cançons populars', 'mirant el dibuix o llegint un vers'],
+      ],
+    },
+    p2: {
+      mates: [
+        [['suma','resta','dobles','igualtat'], 'Sumes i restes fins a 200, portant a partir del nivell 2, i dobles i meitats fins a 50', 'triant entre 4 opcions o escrivint el resultat amb el teclat'],
+        [['multiplicacio','multiples'], 'Les taules del 2, el 5 i el 10 (i la del 3 al nivell més alt)', 'triant el resultat o tocant tots els nombres de la taula'],
+        [['compara','ordenar','sequencia','parell','descomposicio'], 'Nombres fins a 999: comparar, ordenar, parells i senars, i quant val cada xifra', 'triant entre diverses opcions'],
+        [['problema','monedes'], 'Problemes d\'una operació i comptar diners amb bitllets i monedes', 'llegint i triant el resultat'],
+        [['rellotge','calendari'], 'Les hores en punt i els dos quarts, els dies i els mesos', 'mirant el rellotge i triant'],
+        [['geometria','cossos'], 'Polígons i cossos com el cub, l\'esfera o el con', 'mirant el dibuix i triant'],
+        [['grafic','probabilitat'], 'Llegir un gràfic senzill i dir si una cosa és segura, possible o impossible', 'mirant el dibuix i triant'],
+        [['robot'], 'Seguir instruccions i trobar el camí correcte', 'movent un robot amb fletxes'],
+      ],
+      lletres: [
+        [['comprensio','lectura'], 'Entendre textos curts i completar paraules', 'llegint i triant la resposta'],
+        [['ortografia'], 'Quan va ca, que o qui, ga, gue o gui; majúscules, punts i interrogants', 'triant la paraula o la frase ben escrita'],
+        [['frases'], 'Ordenar frases i comptar-ne les paraules', 'tocant les paraules en ordre o triant'],
+        [['gramatica','intrus','rimes'], 'Singular i plural, masculí i femení, paraules del mateix tema i rimes', 'triant o tocant totes les que toquen'],
+        [['alfabet'], 'L\'ordre alfabètic', 'triant quina paraula va primer'],
+      ],
+      musica: [
+        [['qualitats','oida','tempo'], 'Comparar sons i melodies, i notar si la música s\'accelera o frena', 'escoltant i triant'],
+        [['figures','silencis'], 'La negra, la blanca i la rodona, els silencis i quant duren', 'mirant el dibuix, o escoltant un ritme'],
+        [['instruments'], 'Instruments de corda, de vent i de percussió', 'mirant el dibuix i triant'],
+        [['cancons'], 'Cançons populars catalanes', 'reconeixent-les per un vers'],
+      ],
+    },
+    p3: {
+      mates: [
+        [['suma','resta'], 'Sumes i restes portant, fins a 999', 'triant entre 4 opcions o escrivint el resultat amb el teclat'],
+        [['multiplicacio','divisio'], 'Totes les taules i divisions exactes', 'triant o escrivint el resultat'],
+        [['ordenar','sequencia','descomposicio'], 'Nombres fins a 9.999: ordenar-los, seguir sèries i saber quant val cada xifra', 'triant entre 4 opcions'],
+        [['problema','monedes'], 'Problemes d\'una i de dues operacions, i calcular el canvi d\'una compra', 'llegint i triant el resultat'],
+        [['fraccions'], 'Quina fracció està pintada i la fracció d\'una quantitat', 'mirant el dibuix i triant'],
+        [['rellotge','mesura'], 'El rellotge fins als 5 minuts, quanta estona passa, i metres, centímetres i quilòmetres', 'triant entre 4 opcions'],
+        [['perimetre','simetria','grafic'], 'Perímetre del rectangle, simetria i lectura de gràfics', 'mirant el dibuix i triant'],
+        [['robot'], 'Trobar camins i repetir instruccions', 'movent un robot amb fletxes'],
+      ],
+      lletres: [
+        [['comprensio'], 'Entendre un text curt', 'llegint i triant la resposta'],
+        [['ortografia'], 'La b i la v, ca, que i qui, i els signes de puntuació', 'triant la paraula ben escrita o el signe que falta'],
+        [['gramatica'], 'Noms, verbs i adjectius, i l\'apòstrof (el, la o l\')', 'triant entre 3 opcions'],
+        [['sinonims','antonims','intrus','alfabet'], 'Sinònims, contraris, famílies de paraules i ordre alfabètic', 'triant la paraula que toca'],
+        [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'tocant les paraules en ordre o completant la frase'],
+      ],
+      musica: [
+        [['pentagrama'], 'Llegir notes al pentagrama, del do al sol (i el la, al nivell 3)', 'mirant, i escoltant com sonen'],
+        [['figures','silencis','compas'], 'Figures, silencis i compassos de 2, 3 i 4 temps', 'mirant el dibuix i triant, o escoltant un ritme'],
+        [['oida','qualitats','tempo'], 'Agut i greu, si la melodia puja o baixa i si la música s\'accelera o frena', 'escoltant i triant'],
+        [['instruments','cultura'], 'Famílies d\'instruments, veus i grups, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions'],
+      ],
+    },
+    p4: {
+      mates: [
+        [['suma','resta'], 'Sumes i restes fins a 9.999', 'triant entre 4 opcions'],
+        [['multiplicacio','divisio','multiples'], 'Multiplicar per una xifra, dividir amb residu i múltiples', 'triant, escrivint el resultat o tocant tots els múltiples'],
+        [['compara','descomposicio','arrodonir'], 'Comparar nombres fins a 99.999, saber quant val cada xifra i arrodonir', 'triant entre diverses opcions'],
+        [['fraccions','decimals'], 'Comparar fraccions, fraccions equivalents i els primers decimals', 'triant entre diverses opcions'],
+        [['problema','monedes'], 'Problemes de dues operacions i calcular el canvi amb cèntims', 'llegint i triant el resultat'],
+        [['angles','geometria','cossos','perimetre'], 'Angles, rectes, cossos geomètrics, perímetre i àrea del rectangle', 'mirant el dibuix i triant'],
+        [['rellotge','mesura'], 'El rellotge fins als 5 minuts, i mesures de longitud, pes, capacitat i temps', 'triant entre 4 opcions'],
+        [['estadistica','probabilitat'], 'La resposta que més es repeteix (la moda) i què és més fàcil que passi', 'mirant les dades i triant'],
+        [['robot'], 'Repetir instruccions, i amb una condició al nivell més alt', 'movent un robot amb fletxes'],
+      ],
+      lletres: [
+        [['comprensio'], 'Entendre un text i dir si és un conte, una notícia, una recepta...', 'llegint i triant la resposta'],
+        [['ortografia','accents'], 'La b i la v, els sons de la essa (s, ss, c, ç, z), i paraules agudes, planes i esdrúixoles', 'triant la paraula ben escrita o com és'],
+        [['verbs','gramatica'], 'Passat, present i futur, i noms, verbs i adjectius', 'triant entre 3 opcions'],
+        [['sinonims','antonims','intrus','lectura'], 'Sinònims, contraris, famílies de paraules i definicions', 'triant la paraula que toca'],
+        [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'triant la frase ordenada o la paraula que falta'],
+      ],
+      musica: [
+        [['pentagrama'], 'Llegir notes al pentagrama, del do al si', 'mirant, i escoltant com sonen'],
+        [['figures','silencis','compas'], 'Quant duren les figures i els silencis, i omplir compassos', 'sumant temps, ordenant figures o triant la que falta'],
+        [['oida','qualitats'], 'Si la melodia puja o baixa i si la música va més forta o més fluixa', 'escoltant i triant'],
+        [['instruments','cultura'], 'Famílies d\'instruments, veus i grups, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions'],
+      ],
+    },
+    p5: {
+      mates: [
+        [['compara','arrodonir','decimals'], 'Nombres grans i decimals: comparar, sumar, restar i arrodonir', 'triant entre diverses opcions'],
+        [['multiplicacio','divisio','operacions'], 'Multiplicar per una xifra, dividir amb residu i saber què es calcula primer', 'triant entre 4 opcions'],
+        [['multiples'], 'Múltiples i divisors', 'triant o tocant tots els divisors'],
+        [['fraccions','percentatge'], 'Fraccions, percentatges i la relació amb els decimals (1/4 = 0,25 = 25%)', 'triant entre diverses opcions'],
+        [['problema','mesura'], 'Problemes de dues operacions i unitats de temps', 'llegint i triant el resultat'],
+        [['perimetre','coordenades'], 'Àrea del rectangle i del triangle, i situar punts amb coordenades', 'calculant o mirant la quadrícula'],
+        [['mitjana','grafic','probabilitat'], 'La mitjana, gràfics circulars i probabilitat', 'mirant les dades i triant'],
+        [['robot'], 'Repetir instruccions i seguir condicions («si la casella és groga, puja»)', 'seguint el programa d\'un robot'],
+      ],
+      lletres: [
+        [['comprensio'], 'Entendre textos més llargs, deduir el que no diuen i reconèixer quina mena de text són', 'llegint i triant la resposta'],
+        [['ortografia','accents'], 'La g i la j, la x i la ix, la l·l i els accents', 'triant o tocant totes les paraules ben escrites'],
+        [['gramatica','verbs'], 'Noms, verbs i adjectius, temps verbals i pronoms (el, la, els, les)', 'triant la paraula que toca'],
+        [['sinonims','antonims','formacio','lectura','frasesfetes'], 'Sinònims, contraris, definicions, frases fetes i paraules que en formen d\'altres', 'triant el significat o la paraula'],
+        [['frases','connectors'], 'Ordenar frases llargues i lligar idees (per tant, en canvi...)', 'triant la frase ordenada o les paraules que falten'],
+      ],
+      musica: [
+        [['pentagrama','figures','compas'], 'Llegir notes al pentagrama, sumar temps i omplir compassos', 'mirant el dibuix i triant; alguns compassos, escoltant'],
+        [['oida','qualitats'], 'La distància entre dues notes, si una escala desafina, si hi ha acords i si la música creix', 'escoltant i triant'],
+        [['tempo','forma'], 'Paraules de la música (adagio, allegro, piano, forte) i les parts d\'una cançó', 'amb preguntes de 4 opcions'],
+        [['compositors','cultura','instruments'], 'Compositors i compositores, la cobla, veus i agrupacions', 'amb preguntes de 3 o 4 opcions'],
+      ],
+    },
+    p6: {
+      mates: [
+        [['operacions','potencies'], 'Operacions amb parèntesis, potències i arrels quadrades exactes', 'triant entre 4 opcions'],
+        [['decimals','fraccions','percentatge'], 'Operar amb decimals i fraccions, percentatges i descomptes', 'triant entre 4 opcions'],
+        [['problema','proporcio'], 'Problemes de dues operacions, preus proporcionals i escales de mapes', 'llegint i triant el resultat'],
+        [['multiples','temperatura'], 'Múltiples i divisors, i temperatures sota zero', 'triant entre 4 opcions'],
+        [['perimetre','volum','geometria','coordenades'], 'Àrees, volum de capses, radi i diàmetre, i coordenades', 'calculant o mirant el dibuix'],
+        [['mitjana','estadistica'], 'Mitjana, moda, mediana i rang', 'mirant les dades i triant'],
+        [['robot'], 'Seguir un programa amb repeticions i condicions', 'seguint el programa d\'un robot'],
+      ],
+      lletres: [
+        [['comprensio'], 'Entendre textos llargs i deduir el que no diuen', 'llegint i triant la resposta'],
+        [['ortografia','accents'], 'La h, la dièresi, els accents, i la g i la j', 'triant o tocant totes les paraules ben escrites'],
+        [['gramatica','verbs'], 'Noms, verbs i adjectius, conjugar verbs i pronoms (en, hi, ho)', 'triant la paraula que toca'],
+        [['sinonims','antonims','formacio','frasesfetes'], 'Sinònims, contraris, frases fetes i paraules amb dos significats', 'triant el significat o la paraula'],
+        [['frases','connectors','registre'], 'Ordenar frases llargues, lligar idees, i llenguatge formal o informal', 'triant entre diverses opcions'],
+      ],
+      musica: [
+        [['pentagrama','figures','compas'], 'Llegir notes al pentagrama, sumar temps i omplir compassos', 'mirant el dibuix i triant; algunes notes, escoltant'],
+        [['oida','qualitats'], 'La distància entre dues notes, acords majors i menors, quin so és més agut i si una escala desafina', 'escoltant i triant'],
+        [['tempo','forma'], 'Paraules de la música (adagio, allegro, piano, forte) i les parts d\'una cançó', 'amb preguntes de 4 opcions'],
+        [['compositors','cultura'], 'Compositors i compositores, la sardana i la cobla', 'amb preguntes de 3 o 4 opcions'],
+      ],
+    },
+  };
+  const NOMS_AREES = {mates:'Números 🔢', lletres:'Lletres 📚', musica:'Música 🎵'};
+
+  // El desglossament d'un curs, llest per posar dins de la zona de pares
+  function queEsTreballaHTML(curs){
+    const arees = QUE_ES_TREBALLA[curs];
+    return Object.keys(arees).map(a=>`
+      <div class="parent-area">${NOMS_AREES[a]}</div>
+      <ul class="parent-llista">${arees[a].map(([, que, com])=>`<li>${que} <span>— ${com}</span></li>`).join('')}</ul>`).join('')
+      + (CURSOS[curs].etapa==='infantil' ? '<div class="parent-nota">A Lletres i a Música, les preguntes es llegeixen soles en veu alta.</div>' : '');
+  }
 
   const AREES = {
     mates:   { nom:'Números', emoji:'🔢' },
@@ -5208,6 +6651,9 @@
   // l'historial i el nivell funcionen exactament igual que amb els botons de sempre.
 
   function renderOpcions(r, grid){
+    // amb paraules llargues, botons més amples: en un mòbil sortirien de la vora
+    const esLlarga = p=> p.length>=9 || (p.length===8 && p===p.toUpperCase());
+    if(r.options.some(o=>String(o).split(' ').some(esLlarga))) grid.className = 'options-grid amples';
     r.options.forEach(opt=>{
       const btn = document.createElement('button');
       btn.className = 'option-btn';
@@ -5665,20 +7111,43 @@
           <div class="stat-label" style="text-align:center;margin-bottom:6px;">Evolució del nivell — ${titol}</div>
           <canvas id="parentChart${idx}_${id}" width="560" height="110" style="width:100%;height:110px;"></canvas>
         </div>`).join('')}
+        <details class="parent-details" data-idx="${idx}">
+          <summary>Què es treballa a <span>${nomCurs(p.curs)}</span>?</summary>
+          <div>${queEsTreballaHTML(p.curs)}</div>
+        </details>
         ${perReforcar.length ? `<div class="parent-tip">💡 Li anirà bé practicar una mica més: <b>${perReforcar.join(', ')}</b></div>` : ''}`;
       wrap.appendChild(card);
       arees.forEach(([id, _titol, hist])=>{
         feinesGrafics.push(['parentChart'+idx+'_'+id, hist]);
       });
     });
+    // Consulta de qualsevol curs, sense tocar el de cap perfil
+    const cursInicial = profiles.length ? profiles[0].curs : CURSOS_ORDRE[0];
+    const consulta = document.createElement('div');
+    consulta.className = 'parent-card';
+    consulta.innerHTML = `
+      <div class="parent-name">Què es pregunta a cada curs? 🔎</div>
+      <div class="parent-nota">Aquest joc serveix per practicar aquests continguts: no és cap avaluació oficial. Cada curs té tres nivells, que pugen i baixen sols segons com va la partida.</div>
+      <details class="parent-details" id="consultaCursos">
+        <summary>Mira-ho curs per curs</summary>
+        <label class="parent-sub">Curs: <select class="parent-curs">${CURSOS_ORDRE.map(c=>`<option value="${c}"${c===cursInicial?' selected':''}>${CURSOS[c].nom}</option>`).join('')}</select></label>
+        <div id="consultaContingut">${queEsTreballaHTML(cursInicial)}</div>
+      </details>`;
+    wrap.appendChild(consulta);
+    consulta.querySelector('select').onchange = e=>{
+      document.getElementById('consultaContingut').innerHTML = queEsTreballaHTML(e.target.value);
+    };
     feinesGrafics.forEach(([canvasId, hist])=>{
       drawEvolutionChart(document.getElementById(canvasId), hist);
     });
     // Canviar el curs d'un perfil (p. ex. quan passa de curs al setembre)
-    wrap.querySelectorAll('.parent-curs').forEach(sel=>{
+    wrap.querySelectorAll('.parent-curs[data-idx]').forEach(sel=>{
       sel.onchange = ()=>{
         profiles[Number(sel.dataset.idx)].curs = sel.value;
         saveProfiles();
+        const d = wrap.querySelector(`.parent-details[data-idx="${sel.dataset.idx}"]`);
+        d.querySelector('summary span').textContent = nomCurs(sel.value);
+        d.lastElementChild.innerHTML = queEsTreballaHTML(sel.value);
       };
     });
   }
@@ -5726,7 +7195,7 @@
   }
 
   function persistProfile(){
-    if(!activeProfile) return;
+    if(!activeProfile || !state.area) return; // sense àrea no s'ha jugat res: no hi ha res a desar
     activeProfile.stars = state.stars;
     const niv = nivellsPerfil(activeProfile);
     niv[state.area] = { level: state.level, bestLevel: state.bestLevel };
@@ -5849,8 +7318,22 @@
     return p.nivells;
   }
 
+  // Posa a l'estat les dades del perfil que entra. Sense això, sortir abans de triar
+  // cap àrea desava les estrelles i l'historial de l'última partida al perfil nou.
+  function carregaProgres(p){
+    state.area = null;
+    state.stars = p.stars || 0;
+    state.history = (p.history || []).slice();
+    state.level = p.level || 1;
+    state.bestLevel = p.bestLevel || 1;
+    state.blockAnswered = 0;
+    state.blockCorrect = 0;
+  }
+
   function startGame(p){
     activeProfile = p;
+    carregaProgres(p);
+    updateStats();
     document.getElementById('mascot').textContent = p.avatar;
     document.getElementById('playerChip').textContent = `${p.avatar} ${p.name}`;
     showAreaScreen();

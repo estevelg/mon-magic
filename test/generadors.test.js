@@ -62,7 +62,7 @@ function carregaJoc() {
   if (!script.includes(ancora)) throw new Error('index.html ha canviat: no trobo l\'àncora de l\'init');
   const codi = script.replace(
     ancora,
-    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound};\n' + ancora
+    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound, MOTS, RIMES, FRASES, soInicial, primeraLletra,\n    genRobotF, genIgualtatF, genBalancaBlocsF, genCoordenadesF, genCompletaCompasF, genValorXifraF, genCanviF, genSectorsF, genAtzarF, genFraccioF, genArrodonirF, genRestaVisualF, genDivF, genMitjanaF, genCalendariF, genSoInicialF, genComptaMotsF, genModaF, genOrdinalF, genOpTeclatF, QUE_ES_TREBALLA, queEsTreballaHTML,\n    startGame, triaArea, showProfileScreen, resetProgress};\n' + ancora
   );
 
   const elements = new Map();
@@ -87,6 +87,7 @@ function carregaJoc() {
       removeItem(k) { delete magatzem[k]; },
     },
     navigator: { userAgent: 'node' },
+    confirm: () => true,
     setTimeout, clearTimeout, setInterval, clearInterval,
     requestAnimationFrame: (f) => setTimeout(f, 0),
     Math, Date, JSON,
@@ -293,5 +294,228 @@ describe('els formats de resposta nous es poden respondre', () => {
     const feedback = joc.elements.get('feedback');
     expect(feedback.className).toContain('bad');
     expect(feedback.textContent).toContain(String(ronda.answer));
+  });
+});
+
+// ---------- Correcció del contingut ----------
+// No n'hi ha prou que la resposta sigui a les opcions: aquí es torna a calcular
+// a partir del que veu la nena (enunciat i dibuix) i es comprova que sigui l'única bona.
+describe('la resposta és correcta i única', () => {
+  function cadaNivell(gen, fes, quantes = 300) {
+    for (let nivell = 1; nivell <= 3; nivell++) for (const r of rondes(gen, nivell, quantes)) fes(r, nivell);
+  }
+  const nombres = (t) => (String(t).match(/\d+/g) || []).map(Number);
+  const senseEtiquetes = (html) => html.replace(/<[^>]*>/g, ' ');
+
+  it('la resposta és a les opcions amb el mateix tipus (es compara amb ===)', () => {
+    for (const mapa of Object.values(AREES)) for (const curs of CURSOS) for (const gen of mapa[curs]) {
+      cadaNivell(gen, (r) => {
+        if (!r.format) expect(r.options.includes(r.answer), `${r.label}: ${r.question} → ${r.answer}`).toBe(true);
+      }, 40);
+    }
+  });
+
+  it('robot: seguint el programa s\'arriba a la resposta i a cap altra', () => {
+    const PAS = { '➡️': [1, 0], '⬅️': [-1, 0], '⬆️': [0, 1], '⬇️': [0, -1] };
+    const fletxes = (t) => t.match(/➡️|⬅️|⬆️|⬇️/g);
+    const camina = (inici, fl) => fl.map((f) => (inici = [inici[0] + PAS[f][0], inici[1] + PAS[f][1]]).join(','));
+    const llegeix = (r) => ({
+      inici: r.visualHTML.match(/data-robot="(\d),(\d)"/).slice(1).map(Number),
+      marques: Object.fromEntries([...r.visualHTML.matchAll(/data-marca="([\d,]+)">([^<]+)</g)].map((m) => [m[2], m[1]])),
+    });
+    cadaNivell(joc.genRobotF(['tria', 'tria', 'tria'], [3, 4, 5], 4), (r) => {
+      const { inici, marques } = llegeix(r);
+      const arriben = r.options.filter((o) => camina(inici, fletxes(o)).includes(marques['⭐']));
+      expect(arriben, r.visualHTML).toEqual([r.answer]);
+    });
+    for (const mode of ['segueix', 'bucle', 'condicio']) {
+      cadaNivell(joc.genRobotF([mode, mode, mode], mode === 'bucle' ? [2, 3, 4] : [3, 4, 5], 4), (r) => {
+        const { inici, marques } = llegeix(r);
+        const programa = senseEtiquetes(r.visualHTML.split('num-card')[1]);
+        const voltes = mode === 'segueix' ? 1 : Number(programa.match(/Repeteix (\d)/)[1]);
+        let on = inici.slice();
+        const grogues = [...r.visualHTML.matchAll(/data-groga="([\d,]+)"/g)].map((m) => m[1]);
+        for (let i = 0; i < voltes; i++) {
+          if (mode === 'condicio') { on[0]++; if (grogues.includes(on.join(','))) on[1]++; }
+          else for (const f of fletxes(programa)) { on[0] += PAS[f][0]; on[1] += PAS[f][1]; }
+        }
+        expect(marques[r.answer], r.visualHTML).toBe(on.join(','));
+        expect(new Set(Object.values(marques)).size).toBe(r.options.length);
+      });
+    }
+  });
+
+  it('igualtats, balança, coordenades, compàs i valor de les xifres', () => {
+    cadaNivell(joc.genIgualtatF('certa', [10, 15, 18]), (r) => {
+      const [a, b, c, d] = nombres(senseEtiquetes(r.visualHTML));
+      expect(Math.max(a + b, c + d), 'passa del sostre de 1r').toBeLessThanOrEqual(20);
+      expect(r.answer.startsWith('Sí')).toBe(a + b === c + d);
+    });
+    cadaNivell(joc.genIgualtatF('falta', [20, 50, 100]), (r) => {
+      const [a, b, c] = nombres(senseEtiquetes(r.visualHTML));
+      expect(c + r.answer).toBe(a + b);
+    });
+    cadaNivell(joc.genBalancaBlocsF([8, 12, 16]), (r) => {
+      const blocs = (r.visualHTML.match(/🟦/gu) || []).length; // els de l'objecte i els de l'altre plat
+      const costat = nombres(r.question)[0] || 0;
+      expect(r.answer).toBe(blocs - 2 * costat);
+    });
+    cadaNivell(joc.genCoordenadesF(), (r) => {
+      const punts = [...r.visualHTML.matchAll(/data-punt="(\d),(\d)">([^<]+)</g)];
+      if (/Què hi ha/.test(r.question)) {
+        const [x, y] = nombres(r.question);
+        expect(punts.find((p) => +p[1] === x && +p[2] === y)[3]).toBe(r.answer);
+      } else if (/arriba/.test(r.question)) {
+        const [x, y, dx, dy] = nombres(r.question);
+        expect(r.answer).toBe(`(${x + dx}, ${y + dy})`);
+      } else expect(r.answer).toBe(`(${punts[0][1]}, ${punts[0][2]})`);
+    });
+    cadaNivell(joc.genCompletaCompasF(), (r) => {
+      const valor = { 'la rodona': 4, 'la blanca': 2, 'la negra': 1, 'la corxera': 0.5 };
+      const figures = r.visualHTML.match(/<svg[\s\S]*?<\/svg>/g).map((f) =>
+        !f.includes('<line') ? 4 : f.includes('fill="white" stroke') ? 2 : f.includes('<path') ? 0.5 : 1);
+      expect(figures.reduce((s, v) => s + v, 0) + valor[r.answer]).toBe(nombres(r.question)[0]);
+    });
+    cadaNivell(joc.genValorXifraF([2, 3, 5]), (r) => {
+      if (/quant val/.test(r.question)) {
+        const [n, x] = nombres(r.question);
+        expect(r.answer).toBe(x * 10 ** (String(n).length - 1 - String(n).indexOf(String(x))));
+      } else expect(nombres(senseEtiquetes(r.visualHTML)).reduce((s, v) => s + v, 0)).toBe(r.answer);
+    });
+  });
+
+  it('canvi, sectors, moda i atzar', () => {
+    const cent = (t) => { const [e, c = 0] = nombres(t); return e * 100 + c; };
+    for (const gen of [joc.genCanviF([[10], [20], [20, 50]], false), joc.genCanviF([[5], [10, 20], [20, 50]], true)]) {
+      cadaNivell(gen, (r) => {
+        const [, preu, bitllet] = r.question.match(/coste?n?t?a? (.*) i paguem amb un bitllet de (\d+) €/);
+        expect(cent(preu) + cent(r.answer), r.question).toBe(bitllet * 100);
+      });
+    }
+    cadaNivell(joc.genSectorsF(), (r) => {
+      const suma = [...r.visualHTML.matchAll(/data-pct="(\d+)"/g)].reduce((s, m) => s + +m[1], 0);
+      expect(suma).toBe(100);
+    });
+    cadaNivell(joc.genModaF(), (r) => {
+      const vots = senseEtiquetes(r.visualHTML).replace(/^[^a-zà-ú]*/, '').trim().split(', ');
+      const quants = (v) => vots.filter((x) => x === v).length;
+      r.options.filter((o) => o !== r.answer).forEach((o) => expect(quants(o)).toBeLessThan(quants(r.answer)));
+    });
+    cadaNivell(joc.genAtzarF(), (r) => {
+      if (!/Serà vermella/.test(r.question)) return;
+      const v = r.visualHTML.includes('🔴'), b = r.visualHTML.includes('🔵');
+      expect(r.answer).toBe(!v ? 'És impossible' : b ? 'Potser sí, potser no' : 'Segur que sí');
+    });
+  });
+
+  it('cap opció de fracció no val el mateix que la bona', () => {
+    const valor = (t) => { const [a, b] = nombres(t); return a / b; };
+    for (const mode of ['identificar', 'equivalent', 'suma', 'sumaDif']) {
+      cadaNivell(joc.genFraccioF([mode, mode, mode]), (r) => {
+        expect(r.options.filter((o) => Math.abs(valor(o) - valor(r.answer)) < 1e-9), r.question).toHaveLength(1);
+      });
+    }
+  });
+
+  it('arrodonir no pregunta mai pel punt mig, i les notes no passen de 10', () => {
+    for (const mode of ['desena', 'centena', 'decimal']) {
+      cadaNivell(joc.genArrodonirF([mode, mode, mode]), (r) => {
+        expect(r.question).not.toMatch(mode === 'centena' ? /\b\d50\b/ : mode === 'desena' ? /\b\d5\b/ : /,5/);
+      });
+    }
+    cadaNivell(joc.genMitjanaF([3, 4, 4]), (r) => expect(Math.max(...nombres(r.question))).toBeLessThanOrEqual(10));
+  });
+});
+
+describe('el català de les preguntes', () => {
+  it('concorda i apostrofa', () => {
+    for (let nivell = 1; nivell <= 3; nivell++) {
+      for (const r of rondes(joc.genRestaVisualF([5, 8, 10], 3), nivell)) {
+        expect(r.question).not.toMatch(/En marxen 1\b|En marxa ([2-9]|10)\b/);
+        expect(r.question).not.toMatch(/(pomes|flors|galetes|abelles|pilotes).*Quants/);
+      }
+      for (const r of rondes(joc.genDivF([true, true, true]), nivell)) expect(r.question).not.toMatch(/(pomes|flors|galetes|abelles|pilotes).*Quants/);
+      for (const r of rondes(joc.genCalendariF(), nivell)) expect(r.question).not.toMatch(/ de [aeiou]/);
+    }
+  });
+
+  it('les parelles que comencen igual comparteixen lletra i so', () => {
+    for (const r of rondes(joc.genSoInicialF(3), 1, 400)) {
+      if (!/comença igual/.test(r.question)) continue;
+      const model = r.question.match(/que (.*)\?/)[1].toLowerCase();
+      const igual = r.options.filter((o) => joc.soInicial(o) === joc.soInicial(model) || joc.primeraLletra(o) === joc.primeraLletra(model));
+      expect(igual, `${model}: ${r.options}`).toEqual([r.answer]);
+    }
+  });
+
+  it('comptar paraules no fa servir frases amb apòstrof', () => {
+    for (let nivell = 1; nivell <= 3; nivell++) {
+      for (const r of rondes(joc.genComptaMotsF(['curtes', 'mitjanes', 'llargues']), nivell)) expect(r.visualHTML).not.toContain("'");
+    }
+  });
+});
+
+// ---------- Zona de pares: què es treballa a cada curs ----------
+describe('el desglossament per als pares', () => {
+  const MAPES = { mates: joc.GENS, lletres: joc.GENS_LLETRES, musica: joc.GENS_MUSICA };
+  for (const curs of CURSOS) {
+    it(`${curs}: descriu tots els tipus de repte que surten, i cap que no surti`, () => {
+      for (const [area, mapa] of Object.entries(MAPES)) {
+        const linies = joc.QUE_ES_TREBALLA[curs]?.[area];
+        expect(linies, `${curs}/${area} no té desglossament`).toBeTruthy();
+        const surten = new Set();
+        for (const gen of mapa[curs]) for (let nivell = 1; nivell <= 3; nivell++) for (const r of rondes(gen, nivell, 60)) surten.add(r.type);
+        const descrits = linies.flatMap((l) => l[0]);
+        expect([...new Set(descrits)].sort(), `${curs}/${area}`).toEqual([...surten].sort());
+        for (const [, que, com] of linies) {
+          expect(que.length, que).toBeGreaterThan(5);
+          expect(que.length, `massa llarg per llegir-ho d'un cop d'ull: ${que}`).toBeLessThanOrEqual(115);
+          expect(com.length, que).toBeGreaterThan(5);
+          expect(joc.queEsTreballaHTML(curs)).toContain(que);
+        }
+      }
+    });
+  }
+
+  it('2n: al nivell 1 les sumes amb teclat no en porten', () => {
+    for (const r of rondes(joc.genOpTeclatF(['suma', 'resta', 'suma'], [50, 99, 200], [false, true, true]), 1)) {
+      const [a, b] = r.question.match(/\d+/g).map(Number);
+      expect((a % 10) + (b % 10)).toBeLessThan(10);
+    }
+  });
+});
+
+// ---------- El progrés de cada perfil ----------
+// Sortir del perfil sense triar cap àrea desava l'estat de l'última partida:
+// posava les estrelles a zero o hi copiava les de l'altra jugadora.
+describe('el progrés no es perd ni es barreja entre perfils', () => {
+  const perfil = (name, stars) => ({ name, avatar: '🦊', curs: 'p2', stars, level: 2, bestLevel: 3,
+    nivells: { mates: { level: 2, bestLevel: 3 }, lletres: { level: 1, bestLevel: 1 }, musica: { level: 1, bestLevel: 1 } },
+    history: [{ level: 2, correct: true, elapsedMs: 3000, type: 'suma', area: 'mates' }] });
+  const foto = (p) => JSON.parse(JSON.stringify([p.stars, p.nivells, p.history]));
+
+  it('entrar i sortir sense jugar no canvia res', () => {
+    const j = carregaJoc();
+    const a = perfil('A', 73), abans = foto(a);
+    j.startGame(a);
+    expect(j.state.stars).toBe(73);
+    j.showProfileScreen();
+    expect(foto(a)).toEqual(abans);
+  });
+
+  it('una jugadora no es queda amb les dades de l\'anterior', () => {
+    const j = carregaJoc();
+    const a = perfil('A', 73), b = perfil('B', 48), abans = foto(b);
+    j.startGame(a); j.triaArea('mates'); j.state.stars = 90; j.showProfileScreen();
+    expect(a.stars).toBe(90);
+    j.startGame(b); j.showProfileScreen();
+    expect(foto(b)).toEqual(abans);
+  });
+
+  it('reiniciar el progrés es manté en sortir', () => {
+    const j = carregaJoc();
+    const a = perfil('A', 73);
+    j.startGame(a); j.triaArea('mates'); j.resetProgress(); j.showProfileScreen();
+    expect([a.stars, a.history.length, a.nivells.mates.bestLevel]).toEqual([0, 0, 1]);
   });
 });
