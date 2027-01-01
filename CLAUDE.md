@@ -53,29 +53,29 @@ El joc ja té implementat:
      ordenar 4 nombres tocant-los, toca'ls tots i els dos daus.
      +2027-01-01: ordinals, mesurar amb blocs, ordenar una història i el robot
      que segueix fletxes.
-   - **1r (`p1`)**: el conjunt "grans" original, **INTACTE** (especificació exacta
-     a `docs/prompt-original.md`): sumes/restes ≤20 sense portar, incògnita,
-     dobles/meitats, comparar ≤99, seqüències, geometria, rellotge en punt,
+   - **1r (`p1`)**: el conjunt "grans" original (especificació exacta a
+     `docs/prompt-original.md`, amb dos canvis demanats per l'usuari el 2027-01-01:
+     nombres fins a 199 al nivell 3 en lloc de 99, i "Quantes en queden?" amb els
+     femenins): sumes/restes ≤20 sense portar, incògnita, dobles/meitats, comparar ≤199, seqüències, geometria, rellotge en punt,
      ordenar, problemes d'un pas, monedes senceres. El 2026-07-26 s'hi van
      **afegir** (sense tocar cap dels anteriors) quatre reptes que ja eren al
      temari de 1r: descomposició en desenes i unitats d'11 a 20 (hi faltava),
-     abans i després fins a 99, ordenar nombres tocant-los i sumes/restes amb
+     abans i després (ara fins a 199), ordenar nombres tocant-los i sumes/restes amb
      teclat numèric, amb els mateixos rangs per nivell que `genAddition`.
      El 2027-01-01 s'hi van afegir (també sense tocar els originals) igualtats
      certes o falses, pesar amb blocs i el robot.
    - **2n**: sumes/restes fins a 200 (sense portar al nivell 1, portant després),
-     taules del 2/5/10, dobles/meitats ≤50, parells i senars, comparar/ordenar
+     dobles/meitats ≤50, parells i senars, comparar/ordenar
      ≤999, seqüències de 2/5/10 en 10, rellotge en punt i la mitja en notació
      catalana de quarts ("Dos quarts de deu" per a les 9:30, mai "les nou i
      mitja"), diners amb bitllets i moneda de 50 cèntims. Les hores en punt es
      construeixen amb `enPunt(h)`, que posa l'article en singular a la una
      ("La 1 en punt"); les mitges, amb `dosQuartsDe(h)`, que apostrofa davant
      de vocal ("Dos quarts d'una", "Dos quarts d'onze"). Des del 2026-07-26:
-     gràfics de pictogrames, toca els múltiples de 2/5/10, operacions amb teclat
-     i el calendari (dies de la setmana i mesos).
+     gràfics de pictogrames, operacions amb teclat i el calendari (dies de la setmana i mesos).
      +2027-01-01: valor de les xifres, polígons, cossos geomètrics, atzar
      (segur/potser/impossible), equilibrar una igualtat i el robot (triar el
-     camí). Al nivell 3 també surt la taula del 3.
+     camí). El mateix dia se'n van **treure les taules i els múltiples**: són de 3r.
    - **3r**: sumes/restes ≤999 portant, totes les taules, divisió exacta,
      fraccions (identificar i fracció de quantitat), rellotge digital (quarts i de
      5 en 5 minuts), mesures (m/cm/km/mm), perímetre, problemes de dos passos.
@@ -83,15 +83,15 @@ El joc ja té implementat:
      passa, gràfics amb diferències i operacions amb teclat.
      +2027-01-01: valor de les xifres, el canvi d'una compra i el robot amb
      bucles.
-   - **4t**: nombres ≤99.999, multiplicació per una xifra amb factors de 2 xifres,
-     divisió amb residu, fraccions (comparar i equivalents), decimals amb dècims,
+   - **4t**: nombres ≤9.999, multiplicació per una xifra amb factors de 2 xifres,
+     divisió amb residu, fraccions (comparar i equivalents),
      angles (recte/agut/obtús), àrea del rectangle, mesures (kg/g, l/ml, h/min).
      Des del 2026-07-26: cossos geomètrics (cub, esfera, cilindre, con,
      piràmide), arrodonir a la desena i a la centena, divisions amb teclat i
      toca els múltiples.
      +2027-01-01: valor de les xifres, el canvi amb cèntims, la moda, rectes
      paral·leles i perpendiculars, atzar i el robot amb bucles.
-   - **5è**: decimals amb centèsims (comparar/sumar/restar), fraccions (suma amb
+   - **5è**: decimals amb dècims (des del 2027-01-01; abans, a 4t) i centèsims (comparar/sumar/restar), fraccions (suma amb
      el mateix denominador, de quantitats), múltiples i divisors, percentatges
      (50/25/10/20), operacions combinades (prioritat), mitjana, àrea del rectangle
      i del triangle. Des del 2026-07-26: atzar i probabilitat (segur / possible /
@@ -208,8 +208,8 @@ El joc ja té implementat:
     - **Nivell adaptatiu per àrea**: `p.nivells = {mates, lletres}` amb migració
       automàtica dels perfils antics; l'historial guarda `area` a cada resposta
       i la zona de pares mostra els nivells i un gràfic d'evolució per àrea.
-    - **Desviació documentada del prompt original**: a les àrees de Lletres i
-      Música amb cursos d'infantil, la pregunta es llegeix sola en veu alta en
+    - **Desviació documentada del prompt original**: als cursos d'infantil (a Lletres i
+      Música, i des del 2027-01-01 també a Números), la pregunta es llegeix sola en veu alta en
       aparèixer (un nen que no llegeix no hi podria jugar); a Primària la veu
       segueix sent només manual (botó 🔊).
 13. **Àrea de Música** (2026-07-14): itinerari d'Educació Artística - música
@@ -303,7 +303,8 @@ El joc ja té implementat:
     les dades del perfil amb `carregaProgres(p)`. Abans, entrar a un perfil i sortir
     sense jugar li esborrava les estrelles o hi copiava les de l'altra jugadora.
 18. **Esbós de redisseny, pendent d'aprovació** (2027-01-01): `docs/disseny/esbos.html`
-    (prototip) i `docs/disseny/proposta.md`. No està aplicat a `index.html`.
+    (prototip) i `docs/disseny/proposta.md`. No està aplicat a `index.html`. Ja decidit:
+    atles des de 5è; lletra de pal a Infantil, lligada de 1r a 3r i impremta de 4t a 6è.
 
 ## Restriccions pedagògiques (NO trencar)
 
@@ -311,9 +312,9 @@ El joc ja té implementat:
   d'`index.html` és la font de veritat, i el temari exacte de 1r és a
   `docs/prompt-original.md` (el conjunt de 1r no es toca sense demanar-ho). La
   relació amb el currículum oficial és a `docs/curriculum.md`.
-- No avançar contingut de cursos posteriors: res de multiplicar abans de 2n, res
+- No avançar contingut de cursos posteriors: res de multiplicar abans de 3r, res
   de portar-se abans de 2n, res de fraccions abans de 3r, res de decimals abans
-  de 4t, i els nombres negatius només a 6è i en context de temperatura.
+  de 5è (a 3r i 4t, només euros i cèntims), res de nombres de més de 9.999 abans de 5è, i els nombres negatius només a 6è i en context de temperatura.
 - Tots els textos, sempre en **català**. To alegre, molt visual.
 - Qualsevol missatge negatiu o punitiu en fallar segueix estrictament prohibit.
 

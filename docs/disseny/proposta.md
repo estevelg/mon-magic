@@ -60,6 +60,10 @@ Cada nena el pot canviar als seus ajustos.
 - **Mochiy Pop One** per als títols.
 - **Playwrite ES** per a la lletra lligada d'escola.
 
+Per defecte, lletra de pal a Infantil, lligada de 1r a 3r i impremta de 4t a 6è. Així es veu la partida a 2n (les altres captures són d'abans d'aquesta decisió):
+
+![La partida amb lletra lligada](captures/6-lletra-lligada.png)
+
 Totes tenen els accents, la ç i la l·l. Juntes pesen 50 KB. Els textos de les llicències són a `docs/disseny/fonts/`. Andika hi surt com a «Mon Text» perquè la seva llicència demana canviar el nom si es retalla la font.
 
 **A la partida:**
@@ -141,8 +145,8 @@ En confirmar amb «Ja està» en els exercicis d'ordenar, caldrà adaptar la pro
 ## 6. Què has de decidir
 
 1. **T'agrada la direcció** del paisatge amb tres mirades? És la decisió que condiciona la resta.
-2. **Atles des de 5è, o des de 4t?** Proposo 5è.
-3. **Lletra per defecte:** pal a Infantil i impremta a Primària. O lligada des de 1r, si és la que fan a l'escola?
+2. ~~Atles des de 5è, o des de 4t?~~ **Decidit: des de 5è.**
+3. ~~Lletra per defecte~~ **Decidit:** pal a Infantil, lligada de 1r a 3r i impremta de 4t a 6è. Es pot canviar a cada perfil.
 4. **Esborrar i reiniciar només a la zona de pares?** Ho recomano. Ara són a les pantalles de les nenes.
 5. **«Un 80 % en 10 preguntes» per dir «ja ho domina»**, et sembla bé?
 6. **Vols el límit de temps?** És l'única funció que limita el joc.

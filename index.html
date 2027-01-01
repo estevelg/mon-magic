@@ -1199,10 +1199,11 @@
     visual = `<div class="visual-row"><div class="group">${objs}</div></div>`;
     const answer = a-b;
     const options = uniqueOptions(answer, 0, answer+5, 4);
+    const quants = FEMENINS_PLURAL.includes(emojiName(emoji)) ? 'Quantes' : 'Quants';
     return {
       type:'resta',
       label:'Restes ➖',
-      question:`Hi havia ${a} ${emojiName(emoji)}. En traiem ${b}. Quants en queden?`,
+      question:`Hi havia ${a} ${emojiName(emoji)}. En traiem ${b}. ${quants} en queden?`,
       visualHTML: visual,
       options,
       answer
@@ -1265,7 +1266,7 @@
   }
 
   function genCompare(){
-    let maxN = state.level===1?20: state.level===2?60:99;
+    let maxN = state.level===1?20: state.level===2?60:199;
     let a = rand(1,maxN);
     let b = rand(1,maxN);
     while(b===a){ b = rand(1,maxN); }
@@ -1583,7 +1584,7 @@
   // ---------- REPTES NOUS (compartits o per grup) ----------
 
   function genOrder(){
-    const maxN = state.level===1 ? 20 : (state.level===2 ? 60 : 99);
+    const maxN = state.level===1 ? 20 : (state.level===2 ? 60 : 199);
     const nums = new Set();
     while(nums.size<3){ nums.add(rand(1,maxN)); }
     const ordenats = Array.from(nums).sort((x,y)=>x-y);
@@ -5959,14 +5960,16 @@
       genOrdenaHistoriaF([3,4,4]),
       genRobotF(['segueix','segueix','segueix'], [2,3,4], 3),
     ],
-    // 1r: el conjunt "grans" original, sense tocar-lo (espec. a docs/prompt-original.md).
+    // 1r: el conjunt "grans" original (espec. a docs/prompt-original.md), amb dos canvis
+    // demanats per l'usuari el 2027-01-01: nombres fins a 199 al nivell 3 (abans 99)
+    // i "Quantes en queden?" amb els femenins.
     // Els reptes de sota només s'hi AFEGEIXEN, i tots són temari de 1r: nombres
-    // fins a 99, descomposició en desena i unitats d'11 a 20, i sumes i restes
+    // fins a 199, descomposició en desena i unitats d'11 a 20, i sumes i restes
     // fins a 20 amb els mateixos rangs per nivell que genAddition.
     p1: [genAddition, genSubtraction, genMissingNumber, genDoubleHalf, genCompare, genSequence, genGeometry, genClock, genOrder, genWordProblem, genMoney,
       genDescomposicioF([15,20,20]),
-      genAbansDespresF([20,50,99]),
-      genOrdenaNumF([20,50,99], 4),
+      genAbansDespresF([20,50,199]),
+      genOrdenaNumF([20,50,199], 4),
       genOpTeclatF(['suma','suma','resta'], [10,15,20]),
       genIgualtatF('certa', [10,15,18]),
       genBalancaBlocsF([8,12,16]),
@@ -5975,7 +5978,6 @@
     p2: [
       genSumaGranF([50,99,200],[false,true,true]),
       genRestaGranF([50,99,200],[false,true,true]),
-      genMultF([{taules:[2]},{taules:[2,5,10]},{taules:[2,3,5,10]}]),
       genDobleMeitatF([20,30,50]),
       genComparaNumF([99,500,999]),
       genOrdenaF([99,500,999],4),
@@ -5985,7 +5987,6 @@
       genDinersF(),
       genProblemaF([20,50,100],4),
       genGraficBarresF(['mes','mes','total']),
-      genTocaMultiplesF([2,5,10]),
       genOpTeclatF(['suma','resta','suma'], [50,99,200], [false,true,true]),
       genCalendariF(),
       genValorXifraF([2,3,3]),
@@ -6022,18 +6023,17 @@
       genMultF([{taules:[3,4,6,7,8,9]},{dosXifres:30},{dosXifres:99}]),
       genDivF([false,true,true]),
       genFraccioF(['comparar','equivalent','quantitat']),
-      genDecimalsF(['comparar','comparar','sumar'],1),
       genAngleF(),
       genPerimetreAreaF(['perimetre','area','area']),
       genRellotgeF(['quarts','min5','min5']),
       genMesuraF([[0,2],[0,2,3],[1,2,3,4]]),
-      genComparaNumF([9999,50000,99999]),
+      genComparaNumF([2000,5000,9999]),
       genProblema2F([30,45,45]),
       genCosGeometricF(),
       genArrodonirF(['desena','desena','centena']),
       genOpTeclatF(['multiplicacio','divisio','divisio'], [999,5000,9999]),
       genTocaMultiplesF([3,4,6]),
-      genValorXifraF([4,5,5]),
+      genValorXifraF([4,4,4]),
       genCanviF([[5],[10,20],[20,50]], true),
       genModaF(),
       genRectesF(),
@@ -6041,6 +6041,7 @@
       genRobotF(['bucle','bucle',['bucle','condicio']], [2,3,4], 4),
     ],
     p5: [
+      genDecimalsF(['comparar','comparar','sumar'],1),
       genDecimalsF(['comparar','sumar','restar'],2),
       genFraccioF(['suma','quantitat','comparar']),
       genMultiplesDivisorsF(),
@@ -6451,7 +6452,7 @@
     p1: {
       mates: [
         [['suma','resta','incognita','dobles'], 'Sumes i restes fins a 20, el número que falta, i dobles i meitats', 'triant entre 4 opcions o escrivint el resultat amb el teclat'],
-        [['compara','ordenar','sequencia','descomposicio'], 'Comparar i ordenar nombres fins a 99, sèries, i desenes i unitats fins a 20', 'triant o tocant els nombres en ordre'],
+        [['compara','ordenar','sequencia','descomposicio'], 'Comparar i ordenar nombres fins a 199, sèries, i desenes i unitats fins a 20', 'triant o tocant els nombres en ordre'],
         [['problema','monedes'], 'Problemes d\'una sola operació i comptar euros', 'llegint i triant el resultat'],
         [['rellotge','geometria','mesura'], 'Les hores en punt, les formes i els seus costats, i pesar amb blocs', 'mirant el dibuix i triant'],
         [['igualtat','robot'], 'Si dues sumes valen el mateix, i seguir instruccions pas a pas', 'dient sí o no, i movent un robot amb fletxes'],
@@ -6472,8 +6473,7 @@
     p2: {
       mates: [
         [['suma','resta','dobles','igualtat'], 'Sumes i restes fins a 200, portant a partir del nivell 2, i dobles i meitats fins a 50', 'triant entre 4 opcions o escrivint el resultat amb el teclat'],
-        [['multiplicacio','multiples'], 'Les taules del 2, el 5 i el 10 (i la del 3 al nivell més alt)', 'triant el resultat o tocant tots els nombres de la taula'],
-        [['compara','ordenar','sequencia','parell','descomposicio'], 'Nombres fins a 999: comparar, ordenar, parells i senars, i quant val cada xifra', 'triant entre diverses opcions'],
+        [['compara','ordenar','sequencia','parell','descomposicio'], 'Nombres fins a 999: comparar, ordenar, comptar de 2 en 2, de 5 en 5 i de 10 en 10, parells i quant val cada xifra', 'triant entre diverses opcions'],
         [['problema','monedes'], 'Problemes d\'una operació i comptar diners amb bitllets i monedes', 'llegint i triant el resultat'],
         [['rellotge','calendari'], 'Les hores en punt i els dos quarts, els dies i els mesos', 'mirant el rellotge i triant'],
         [['geometria','cossos'], 'Polígons i cossos com el cub, l\'esfera o el con', 'mirant el dibuix i triant'],
@@ -6523,8 +6523,8 @@
       mates: [
         [['suma','resta'], 'Sumes i restes fins a 9.999', 'triant entre 4 opcions'],
         [['multiplicacio','divisio','multiples'], 'Multiplicar per una xifra, dividir amb residu i múltiples', 'triant, escrivint el resultat o tocant tots els múltiples'],
-        [['compara','descomposicio','arrodonir'], 'Comparar nombres fins a 99.999, saber quant val cada xifra i arrodonir', 'triant entre diverses opcions'],
-        [['fraccions','decimals'], 'Comparar fraccions, fraccions equivalents i els primers decimals', 'triant entre diverses opcions'],
+        [['compara','descomposicio','arrodonir'], 'Comparar nombres fins a 9.999, saber quant val cada xifra i arrodonir', 'triant entre diverses opcions'],
+        [['fraccions'], 'Comparar fraccions, fraccions equivalents i fracció d\'una quantitat', 'triant entre diverses opcions'],
         [['problema','monedes'], 'Problemes de dues operacions i calcular el canvi amb cèntims', 'llegint i triant el resultat'],
         [['angles','geometria','cossos','perimetre'], 'Angles, rectes, cossos geomètrics, perímetre i àrea del rectangle', 'mirant el dibuix i triant'],
         [['rellotge','mesura'], 'El rellotge fins als 5 minuts, i mesures de longitud, pes, capacitat i temps', 'triant entre 4 opcions'],
@@ -6808,9 +6808,9 @@
       document.getElementById('visualArea').appendChild(btn);
     }
 
-    // A Lletres i Música, els d'infantil encara no llegeixen: la pregunta es
+    // Els d'infantil encara no llegeixen, sigui quina sigui l'àrea: la pregunta es
     // llegeix sola (el botó 🔊 serveix per repetir-la). A Primària, veu manual.
-    const llegeixPregunta = state.area!=='mates' && etapaActiva()==='infantil';
+    const llegeixPregunta = etapaActiva()==='infantil';
     if(llegeixPregunta){
       speak(r.question);
     }

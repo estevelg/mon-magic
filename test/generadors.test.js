@@ -226,8 +226,8 @@ describe('els formats de resposta nous es poden respondre', () => {
     mapa[curs].find((g) => { joc.state.level = 2; return g().format === format; });
 
   it('tria múltiple: tocar les fitxes bones i confirmar', () => {
-    const gen = buscaGen(joc.GENS, 'p2', 'multi');
-    expect(gen, 'cap generador de 2n fa servir el format multi').toBeTruthy();
+    const gen = buscaGen(joc.GENS, 'p4', 'multi');
+    expect(gen, 'cap generador de 4t fa servir el format multi').toBeTruthy();
     joc.state.level = 2;
     const ronda = gen();
     const grid = pinta(ronda);
@@ -481,6 +481,39 @@ describe('el desglossament per als pares', () => {
     for (const r of rondes(joc.genOpTeclatF(['suma', 'resta', 'suma'], [50, 99, 200], [false, true, true]), 1)) {
       const [a, b] = r.question.match(/\d+/g).map(Number);
       expect((a % 10) + (b % 10)).toBeLessThan(10);
+    }
+  });
+});
+
+// ---------- Sostres de cada curs ----------
+describe('els sostres decidits amb el currículum', () => {
+  const totes = (curs) => [1, 2, 3].flatMap((n) => joc.GENS[curs].flatMap((g) => rondes(g, n, 80)));
+
+  it('1r: compara i ordena fins a 199, i en fa servir de més de 99', () => {
+    const r = [1, 2, 3].flatMap((n) => joc.GENS.p1.flatMap((g) => rondes(g, n, 300))).filter((x) => x.type === 'ordenar');
+    const grans = r.map((x) => Math.max(...x.answer.match(/\d+/g).map(Number)));
+    expect(Math.max(...grans)).toBeLessThanOrEqual(199);
+    expect(Math.max(...grans)).toBeGreaterThan(99);
+  });
+
+  it('1r: «Quantes en queden?» amb els femenins', () => {
+    for (const r of joc.GENS.p1.flatMap((g) => rondes(g, 2, 300)).filter((x) => x.type === 'resta' && /queden/.test(x.question))) {
+      expect(r.question).not.toMatch(/(pomes|flors|galetes|abelles|pilotes).*Quants/);
+    }
+  });
+
+  it('2n: ni taules ni múltiples', () => {
+    for (const r of totes('p2')) expect(['multiplicacio', 'multiples', 'divisio']).not.toContain(r.type);
+  });
+
+  it('4t: ni decimals ni nombres de més de 9.999 per comparar o descompondre', () => {
+    for (const r of totes('p4')) {
+      expect(r.type).not.toBe('decimals');
+      if (r.type === 'compara') {
+        const xifres = [...r.visualHTML.matchAll(/digit-row">(.*?)<\/div><\/div>/g)].map((m) => m[1].replace(/<[^>]*>/g, '').length);
+        expect(Math.max(...xifres)).toBeLessThanOrEqual(4);
+      }
+      if (r.type === 'descomposicio' && /nombre/.test(r.question)) expect(Number(String(r.question.match(/\d+/) || 0))).toBeLessThanOrEqual(9999);
     }
   });
 });

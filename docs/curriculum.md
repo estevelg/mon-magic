@@ -108,18 +108,22 @@ la secció de desajustos; que siguin en un curs i no en l'altre del mateix cicle
 | 6è | Lletres | Polisèmia, pronoms, connectors | Conjugació, registre, comprensió llarga | `genConnectorF('logics')`, `genPronomF`, `genFormacioMotsF`, `genPolisemiaF` |
 | 6è | Música | Textura, harmonia, notació | Acords, intervals, pentagrama | `genCompletaCompasF`, `genTexturaF` |
 
-## Desajustos amb el text oficial (pendents de decisió)
+## Desajustos amb el text oficial
 
-No s'han canviat: toquen el conjunt original de 1r o els sostres de `CLAUDE.md`. Tots
-són (a), i s'han comprovat al RD 157/2022 i a les orientacions del Departament.
+**Resolts l'1-1-2027, per decisió de l'usuari:**
+
+- 2n: fora les taules de multiplicar i els múltiples (són de 3r-4t i de 5è-6è). Comptar
+  de 2 en 2, de 5 en 5 i de 10 en 10 s'hi queda.
+- 4t: fora els decimals (els dècims passen a 5è) i els nombres de més de 9.999. El canvi
+  amb euros i cèntims s'hi queda.
+- 1r: comparar, ordenar, i abans i després arriben a 199 al nivell 3.
+
+**Pendents de decisió.** Tots són (a), i s'han comprovat al RD 157/2022 i a les orientacions del Departament.
 
 **El joc va més avançat que el currículum**
 
 | Curs | Què fa el joc | Què diu el text oficial |
 |---|---|---|
-| 2n | Taules del 2, el 5 i el 10, i la del 3 al nivell 3 | Les taules es construeixen a 3r-4t. A 1r-2n només es compta de 2 en 2, de 5 en 5 i de 10 en 10 |
-| 4t | Comparar i sumar decimals amb dècims | Els decimals són de 5è-6è. A 3r-4t només surten com a euros i cèntims |
-| 4t | Nombres fins a 99.999 | A 3r-4t, fins a 9.999 |
 | 4t | Àrea del rectangle | A 3r-4t, mesurar superfícies amb quadrícules; calcular-les és de 5è-6è |
 | 3r | El pentagrama i el valor de les figures | A 3r-4t es parla de «diferents grafies»; la «grafia convencional», a 5è-6è |
 | 3r | Apostrofar el i la (l') | A 3r-4t, d', m', t' i s'; la l', a 5è-6è |
@@ -130,7 +134,6 @@ són (a), i s'han comprovat al RD 157/2022 i a les orientacions del Departament.
 
 | Curs | Què fa el joc | Què diu el text oficial |
 |---|---|---|
-| 1r | Nombres fins a 99 | Per a 1r-2n: fins a 199 segons les orientacions, fins a 999 segons el RD |
 | 1r | Sense cossos geomètrics | Són de 1r-2n; aquí s'han posat a 2n |
 
 **Dubtes que han quedat resolts**
