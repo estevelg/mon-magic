@@ -135,7 +135,7 @@ El joc ja té implementat:
 10. **Sons** (2026-07-13): efectes generats amb Web Audio (cap fitxer d'àudio):
     arpegi alegre en encertar, dues notes suaus i gens estridents en fallar,
     escaleta en pujar de nivell i fanfara al final del bloc (amb ≥7 encerts).
-    Botó de l'altaveu al mapa i a la partida per silenciar-los; la preferència es desa a
+    Botó de la campana al mapa i a la partida per silenciar-los; la preferència es desa a
     localStorage (clau `mates-so`). Tot amb try/catch: si Web Audio no hi és,
     el joc continua en silenci.
 11. **Blocs de 10 preguntes** (2026-07-13): les partides van per rondes de 10, amb
@@ -262,7 +262,7 @@ El joc ja té implementat:
     una ronda pot demanar un altre gest amb la clau `format`. Contracte:
     | Clau | Ús |
     |---|---|
-    | `format` | `'opcions'` (per defecte, i el que fan totes les rondes antigues) · `'multi'` · `'ordena'` · `'teclat'` |
+    | `format` | `'opcions'` (per defecte, i el que fan totes les rondes antigues) · `'multi'` · `'ordena'` · `'teclat'` · `'dibuix'` |
     | `items` | les peces amb què es juga (`multi` i `ordena`) |
     | `answerText` | com es diu la resposta a la línia de feedback quan la clau interna no és llegible (p. ex. `"12\|24\|28"` → `"12, 24, 28"`) |
     - `renderRound` despatxa amb `RENDER_FORMAT[r.format]`, i cada
@@ -275,7 +275,11 @@ El joc ja té implementat:
       **cap item pot contenir espais**.
     - `teclat`: el valor que s'envia és **text** (`'15'`), no un número: el
       generador ha de posar `answer` com a string.
-    - Aquests formats **no compten per a la velocitat** que fa pujar o baixar de
+    - `dibuix` (2027-01-01, només a Infantil, demanat per l'usuari): es toca el dibuix mateix, no
+      una lletra A o B. `options` són claus internes, `dibuixos` els botons (amb `enFila`, un sota
+      l'altre) i `tauler` la quadrícula del robot d'I5; `answerText` és obligatori. Compta per a la
+      velocitat, com triar una opció. De 1r a 6è, les comparacions continuen amb A i B.
+    - Els altres formats nous **no compten per a la velocitat** que fa pujar o baixar de
       nivell (`contaVelocitat` a `handleAnswer`): s'hi triga més per naturalesa i
       falsejarien l'adaptació.
 15. **Tests** (2026-07-26): `test/generadors.test.js` amb vitest (`npm test`).
@@ -343,6 +347,11 @@ El joc ja té implementat:
       el que es toca és dins d'una columna de 1120 px (`--vora`); les mides de la partida són més
       petites a partir de 900 px. Cap barca ha de quedar sota un rètol ni tallada per la barra.
       `cenyeix()` dona al títol l'amplada real del text perquè el dibuix hi quedi centrat.
+    - **Dividir s'escriu amb «:»** (demanat per l'usuari), també on `docs/prompt-original.md` posa «÷».
+      La veu diu «dividit entre».
+    - **Icones de so**: l'altaveu llegeix la pregunta; la campana activa o silencia els efectes.
+    - **Mascotes**: 16 (`AVATARS`). Cada emoji ha de ser a `MASCOTA_DE` i tenir el dibuix a `MASCOTES`.
+    - **Perímetre i àrea**: `figuraMides()` dibuixa la figura a escala amb les mides al costat.
     - A «ordenar» ara es confirma amb «Ja està!» i una peça posada es pot treure.
     - **Dibuixos dels exercicis**: text a 4,5:1 i traços que s'han de llegir a 3:1 (les figures de
       color, amb contorn de tinta). On la resposta és A o B, el dibuix porta la mateixa marca que el

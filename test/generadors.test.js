@@ -62,7 +62,7 @@ function carregaJoc() {
   if (!script.includes(ancora)) throw new Error('index.html ha canviat: no trobo l\'àncora de l\'init');
   const codi = script.replace(
     ancora,
-    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound, MOTS, RIMES, FRASES, soInicial, primeraLletra,\n    genRobotF, genIgualtatF, genBalancaBlocsF, genCoordenadesF, genCompletaCompasF, genValorXifraF, genCanviF, genSectorsF, genAtzarF, genFraccioF, genArrodonirF, genRestaVisualF, genDivF, genMitjanaF, genCalendariF, genSoInicialF, genComptaMotsF, genModaF, genOrdinalF, genOpTeclatF, QUE_ES_TREBALLA, queEsTreballaHTML,\n    startGame, triaArea, showProfileScreen, resetProgress, lletraDe, esLiteral, openBlockEnd, handleAnswer, newRound, comencaRepas, temesDe, comVa, practicaDe, repasDe, rondaDe, clauSetmana, llegeixCopia, TROBALLES,\n    BANCS:{SINONIMS, ANTONIMS, CATEGORIES, FAMILIES, COMPRENSIO, DEFINICIONS, CONNECTORS, ACCENTS, FRASES_FETES, FORMACIO_MOTS, VERBS_TEMPS, VERBS_PERSONES, TIPUS_TEXT}, NO_JUNTS};\n' + ancora
+    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound, MOTS, RIMES, FRASES, soInicial, primeraLletra,\n    genRobotF, genIgualtatF, genBalancaBlocsF, genCoordenadesF, genCompletaCompasF, genValorXifraF, genCanviF, genSectorsF, genAtzarF, genFraccioF, genArrodonirF, genRestaVisualF, genDivF, genMitjanaF, genCalendariF, genSoInicialF, genComptaMotsF, genModaF, genOrdinalF, genOpTeclatF, QUE_ES_TREBALLA, queEsTreballaHTML,\n    startGame, triaArea, showProfileScreen, resetProgress, lletraDe, esLiteral, AVATARS, MASCOTA_DE, openBlockEnd, handleAnswer, newRound, comencaRepas, temesDe, comVa, practicaDe, repasDe, rondaDe, clauSetmana, llegeixCopia, TROBALLES,\n    BANCS:{SINONIMS, ANTONIMS, CATEGORIES, FAMILIES, COMPRENSIO, DEFINICIONS, CONNECTORS, ACCENTS, FRASES_FETES, FORMACIO_MOTS, VERBS_TEMPS, VERBS_PERSONES, TIPUS_TEXT}, NO_JUNTS};\n' + ancora
   );
 
   const elements = new Map();
@@ -160,6 +160,10 @@ describe('cada generador dona rondes jugables', () => {
               } else if (r.format === 'teclat') {
                 expect(typeof r.answer, `${on}: amb teclat la resposta ha de ser text`).toBe('string');
                 expect(r.answer, `${on}: amb teclat la resposta ha de ser un número escrit`).toMatch(/^\d+$/);
+              } else if (r.format === 'dibuix') {
+                expect(r.options, on).toContain(r.answer);
+                expect(r.answerText, `${on}: no es pot dir «la resposta és A»`).toMatch(/^(el|la) /);
+                expect(new Set((r.dibuixos || r.tauler.caselles).map(String)).size, on).toBe(r.options.length);
               } else {
                 expect(r.format, `${on}: format desconegut «${r.format}»`).toBeUndefined();
                 expect(Array.isArray(r.options) && r.options.length >= 2, `${on}: options invàlides`).toBe(true);
@@ -196,7 +200,7 @@ describe('hi ha prou varietat de rondes', () => {
           joc.state.level = (i % 3) + 1;
           const gen = mapa[curs][i % mapa[curs].length];
           const r = gen();
-          vistes.add(`${r.question}|${(r.options || r.items || []).join(',')}|${r.visualHTML || ''}`);
+          vistes.add(`${r.question}|${(r.options || r.items || []).join(',')}|${r.visualHTML || ''}|${r.dibuixos || ''}|${r.tauler ? r.tauler.caselles.join(';') : ''}`);
         }
         const minim = LLINDARS[area][curs[0] === 'i' ? 'infantil' : 'primaria'];
         expect(vistes.size, `${area}/${curs}: només ${vistes.size} rondes diferents de 1.000`).toBeGreaterThanOrEqual(minim);
@@ -244,6 +248,50 @@ describe('els formats de resposta nous es poden respondre', () => {
     expect(confirma.disabled).toBe(false);
     confirma.click();
     expect(joc.elements.get('feedback').className, `feedback: ${joc.elements.get('feedback').textContent}`).toContain('good');
+  });
+
+  it('tocar el dibuix: a infantil no surt cap lletra A o B a les comparacions, i el dibuix bo és el que toca', () => {
+    const mides = { '🚂': /🚃/gu };
+    for (const curs of ['i3', 'i4', 'i5']) {
+      const vistos = new Set();
+      for (const nivell of [1, 2, 3]) for (const gen of joc.GENS[curs]) for (let k = 0; k < 40; k++) {
+        joc.state.level = nivell;
+        const r = gen();
+        if (r.format !== 'dibuix') { expect((r.options || []).includes('A'), `${curs}: ${r.question}`).toBe(false); continue; }
+        vistos.add(r.type);
+        expect(r.visualHTML).not.toContain('etiq');
+        if (r.tauler) {
+          const PAS = { '➡️': [1, 0], '⬅️': [-1, 0], '⬆️': [0, 1], '⬇️': [0, -1] };
+          const on = r.tauler.html.match(/data-robot="(\d),(\d)"/).slice(1).map(Number);
+          for (const f of r.visualHTML.match(/➡️|⬅️|⬆️|⬇️/g)) { on[0] += PAS[f][0]; on[1] += PAS[f][1]; }
+          expect(r.tauler.caselles.map(String).indexOf(on.join(','))).toBe(r.options.indexOf(r.answer));
+        } else {
+          const quant = r.dibuixos.map((d) => (r.type === 'mida' ? parseFloat(d.match(/font-size:([\d.]+)/)[1]) : (d.match(mides[[...d][0]] || /\p{Extended_Pictographic}/gu) || []).length));
+          expect(quant[0]).not.toBe(quant[1]);
+          const gros = /MÉS (?!PETIT|CURT)/i.test(r.question);
+          expect(r.options[quant.indexOf(gros ? Math.max(...quant) : Math.min(...quant))], r.question + quant).toBe(r.answer);
+        }
+        const grid = pinta(r);
+        const botons = r.tauler ? grid.children[0].children : grid.children;
+        expect(botons).toHaveLength(r.options.length);
+        if (k === 0) {
+          botons[r.options.indexOf(r.answer)].click();
+          expect(joc.elements.get('feedback').className).toContain('good');
+        }
+      }
+      expect([...vistos].sort(), curs).toEqual({ i3: ['compara', 'llargada', 'mida'], i4: ['compara', 'llargada', 'mida'], i5: ['compara', 'llargada', 'robot'] }[curs]);
+    }
+  });
+
+  it('les figures de perímetre i àrea porten les mides de l\'enunciat, i dividir s\'escriu amb dos punts', () => {
+    for (const curs of CURSOS) for (const nivell of [1, 2, 3]) for (const gen of joc.GENS[curs]) for (let k = 0; k < 15; k++) {
+      joc.state.level = nivell;
+      const r = gen();
+      expect(`${r.question}${r.visualHTML}${r.options}`).not.toContain('÷');
+      if (r.type !== 'perimetre' || !/ cm /.test(r.question)) continue;
+      const dites = r.question.match(/\d+(?= cm)/g).map(Number).sort();
+      expect([...r.visualHTML.matchAll(/>(\d+) cm</g)].map((m) => +m[1]).sort()).toEqual(dites);
+    }
   });
 
   it('ordenar: tocar les peces en ordre', () => {
@@ -848,5 +896,15 @@ describe('els bancs de llengua són diferents a cada curs', () => {
     for (const c of ['p4', 'p5', 'p6']) for (const r of joc.GENS_LLETRES[c].flatMap((g) => rondes(g, 1, 100)).filter((x) => /subratllada/.test(x.question))) {
       expect((r.visualHTML.match(/<u /g) || []).length).toBe(1); expect(r.visualHTML.replace(/<[^>]*>/g, '')).not.toMatch(/\//);
     }
+  });
+});
+
+describe('les mascotes', () => {
+  it('cada emoji d\'avatar té el seu dibuix i el seu nom, sense repetir-ne cap', () => {
+    const noms = joc.AVATARS.map((a) => joc.MASCOTA_DE[a]);
+    expect(noms.every(Boolean)).toBe(true);
+    expect(new Set(noms).size).toBe(joc.AVATARS.length);
+    const html = readFileSync(join(arrel, 'index.html'), 'utf8');
+    for (const n of noms) expect(html, n).toContain(`      ${n}:{nom:'`);
   });
 });
