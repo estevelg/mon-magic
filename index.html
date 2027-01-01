@@ -7222,7 +7222,7 @@ button:disabled{cursor:default}
     return `<div class="tem-cap"><h2><label for="paresMira">Què es treballa a</label></h2><select id="paresMira">${opcioCurs(curs)}</select></div>
       <p class="petit">${!p ? 'Tria qualsevol curs per veure què s\'hi pregunta.' : curs===p.curs ? `És el curs de ${esc(p.name)}. Pots mirar-ne d'altres sense canviar-l'hi.` : `Només ho estàs mirant: ${esc(p.name)} continua a ${nomCurs(p.curs)}.`}</p>
       ${queEsTreballaHTML(curs, p)}
-      <p class="petit">Aquest joc serveix per practicar aquests continguts: no és cap avaluació oficial. Cada curs té tres nivells, que pugen i baixen sols. ${p ? '«Ja ho domina» vol dir deu preguntes o més i, a les últimes, un 80% d\'encerts.' : ''}</p>`;
+      <p class="petit">Els continguts es basen en el currículum oficial i en les orientacions del Departament d'Educació. El currículum va per cicles, i el repartiment per cursos és propi del joc. A cada curs hi ha tres nivells, i el joc puja o baixa de nivell segons com va la partida. ${p ? '«Ja ho domina» vol dir deu preguntes o més i, a les últimes, un 80% d\'encerts.' : ''}</p>`;
   }
 
   function openParentZone(){
