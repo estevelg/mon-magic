@@ -306,7 +306,8 @@ El joc ja té implementat:
     (prototip) i `docs/disseny/proposta.md`. No està aplicat a `index.html`. Ja decidit:
     atles des de 5è; lletra de pal a Infantil, lligada de 1r a 3r i impremta de 4t a 6è.
     `docs/disseny/alternatives.html` compara tres direccions (A paisatge, B lletres amb
-    ulls, C festa major); falta que l'usuari en triï una.
+    ulls, C festa major). Li van agradar A i C: `docs/disseny/barreja.html` les ajunta
+    (paisatge + castell com a progrés + pobles en festes) i està pendent d'aprovació.
 
 ## Restriccions pedagògiques (NO trencar)
 

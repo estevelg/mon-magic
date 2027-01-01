@@ -144,7 +144,14 @@ En confirmar amb «Ja està» en els exercicis d'ordenar, caldrà adaptar la pro
 
 ## 6. Què has de decidir
 
-1. **T'agrada la direcció** del paisatge amb tres mirades? És la decisió que condiciona la resta. L'1-1-2027 s'hi han afegit dues alternatives per comparar, a `alternatives.html`: **B, lletres amb ulls** i **C, la festa major** (cada pregunta suma un casteller).
+1. **La direcció.** L'1-1-2027 es van comparar tres camins (`alternatives.html`) i van agradar el paisatge i la festa major. `barreja.html` és el prototip sencer que els ajunta, **pendent d'aprovació**:
+
+   ![El país en festes](captures/7-pais-en-festes.png)
+
+   - El món continua sent el paisatge, amb les tres mirades per edats.
+   - El progrés d'una ronda és un castell: cada pregunta contestada hi suma algú, encertada o no, i no cau mai. La mascota fa d'enxaneta. Amb menys de deu preguntes, el castell té una altra forma.
+   - Cada lloc té la seva colla (camisa pròpia) i, al final de la ronda, el seu poble en festes.
+   - Els llocs on s'ha fet una ronda durant la setmana queden amb banderoles. Amb els tres, tot el país fa festa.
 2. ~~Atles des de 5è, o des de 4t?~~ **Decidit: des de 5è.**
 3. ~~Lletra per defecte~~ **Decidit:** pal a Infantil, lligada de 1r a 3r i impremta de 4t a 6è. Es pot canviar a cada perfil.
 4. **Esborrar i reiniciar només a la zona de pares?** Ho recomano. Ara són a les pantalles de les nenes.
