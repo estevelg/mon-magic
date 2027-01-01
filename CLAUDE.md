@@ -291,8 +291,8 @@ El joc ja té implementat:
     comprova la concordança del català i el desglossament per als pares.
 16. **Revisió amb el currículum oficial** (2027-01-01): `docs/curriculum.md` recull
     la normativa vigent, el contrast per curs i àrea, els desajustos pendents de
-    decisió i **què no s'ha pogut verificar** (cap text oficial es va poder obrir
-    directament). S'hi van corregir errors de reptes existents: concordances,
+    decisió i **què no s'ha pogut verificar** (els annexos dels decrets catalans; el
+    RD 157/2022, el RD 95/2022 i les orientacions del Departament sí que s'han llegit). S'hi van corregir errors de reptes existents: concordances,
     distractors que també eren correctes, arrodoniments amb empat, angles obtusos
     retallats, frases amb més d'un ordre vàlid i síl·labes mal comptades.
     El **robot** (`genRobotF`) té quatre modes: `segueix`, `tria`, `bucle` i
