@@ -189,6 +189,14 @@ El joc ja té implementat:
       registre formal/informal.
       +2027-01-01: connectors lògics, pronoms en/hi/ho, formació de paraules i
       paraules amb dos significats.
+    - **Bancs per curs, de 3r a 6è** (2027-01-01, demanat per l'usuari): `SINONIMS`, `ANTONIMS`,
+      `CATEGORIES`, `FAMILIES`, `COMPRENSIO`, `DEFINICIONS`, `CONNECTORS`, `ACCENTS`,
+      `FRASES_FETES`, `FORMACIO_MOTS`, `VERBS_TEMPS`, `VERBS_PERSONES` i `TIPUS_TEXT` són
+      objectes `{p3, p4, p5, p6}` (només els cursos que els fan servir), i cap entrada no es pot
+      repetir entre cursos: ho comprova el test. Les opcions dolentes de sinònims i contraris
+      surten del mateix banc; si dues paraules es podrien confondre, s'apunten a `NO_JUNTS`.
+      A `CATEGORIES`, de 4t a 6è són frases amb marques (`gos/N`: N nom, V verb, A adjectiu,
+      D determinant, B adverbi, P pronom). Les xifres de la línia següent són d'abans.
     - **Bancs de paraules curats a mà** (`MOTS` 99 mots, `RIMES` 32 grups,
       `SINONIMS` 30, `ANTONIMS` 30, `CAMPS` 13, `FRASES` 42, `ORTOGRAFIA` ~110
       parells en 6 regles, `ACCENTS` 45, `FRASES_FETES` 25, `VERBS_TEMPS` 24,

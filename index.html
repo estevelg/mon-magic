@@ -427,6 +427,7 @@ button:disabled{cursor:default}
 /* El text que cal llegir és l'exercici: no pot ser més petit que les respostes */
 .per-llegir{background:#fff;border:3px solid var(--linia);border-radius:18px;padding:16px 20px;font-size:1.3rem;line-height:1.55;text-align:left;max-width:520px}
 [data-lletra=lligada] .lectura .per-llegir{font-size:1.45rem;line-height:1.9}
+.marcada{text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--a)}
 .junts{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
 /* Respostes que són només un dibuix: el dibuix ha d'omplir el botó */
 .emo{font-size:calc(var(--t-opcio)*1.6);line-height:1.1}
@@ -3850,31 +3851,93 @@ button:disabled{cursor:default}
     ['ovella','abella','parella'],
   ];
 
-  const SINONIMS = [
-    ['content','feliç'], ['bonic','maco'], ['ràpid','veloç'], ['casa','llar'],
-    ['nen','infant'], ['por','temor'], ['petit','menut'], ['enfadat','empipat'],
-    ['començar','iniciar'], ['acabar','finalitzar'], ['mestre','professor'],
-    ['contestar','respondre'],
-    ['aixecar','alçar'], ['mirar','observar'], ['parlar','xerrar'],
-    ['agafar','prendre'], ['saltar','botar'], ['cansat','fatigat'],
-    ['brut','tacat'], ['fosc','obscur'], ['antic','vell'],
-    ['difícil','complicat'], ['fàcil','senzill'], ['amable','simpàtic'],
-    ['valent','coratjós'], ['tranquil','calmat'], ['dolent','malvat'],
-    ['camí','sender'], ['barreja','mescla'], ['gran','enorme'],
-  ];
+  // ---------- Bancs de llengua per curs (3r a 6è) ----------
+  // Cada curs té les seves paraules i cap es repeteix en un altre. El que entra a cada cicle
+  // surt de les orientacions del Departament (docs/curriculum.md); el repartiment entre els
+  // dos cursos d'un cicle és criteri nostre: de paraules de cada dia a paraules menys usuals.
+  // Les parelles van per classe de mot, perquè les opcions dolentes siguin de la mateixa.
+  const SINONIMS = {
+    p3: {
+      nom: [['casa','llar'], ['nen','infant'], ['por','temor'], ['mestre','professor'], ['camí','sender'], ['barreja','mescla'], ['cotxe','automòbil'], ['metge','doctor']],
+      adj: [['content','feliç'], ['bonic','maco'], ['ràpid','veloç'], ['petit','menut'], ['enfadat','empipat'], ['cansat','fatigat'], ['fosc','obscur'], ['antic','vell'], ['difícil','complicat'], ['fàcil','senzill'], ['gran','enorme']],
+      verb: [['començar','iniciar'], ['acabar','finalitzar'], ['contestar','respondre'], ['aixecar','alçar'], ['mirar','observar'], ['parlar','xerrar'], ['agafar','prendre'], ['saltar','botar']],
+    },
+    p4: {
+      nom: [['alegria','joia'], ['error','equivocació'], ['soroll','brogit'], ['regal','obsequi'], ['vaixell','nau'], ['ajuda','auxili'], ['idioma','llengua'], ['feina','treball'], ['inici','començament']],
+      adj: [['valent','coratjós'], ['tranquil','calmat'], ['dolent','malvat'], ['famós','conegut'], ['estrany','rar'], ['prim','magre'], ['graciós','divertit'], ['mandrós','gandul'], ['espantat','esporuguit'], ['molest','empipador']],
+      verb: [['trobar','localitzar'], ['ensenyar','mostrar'], ['amagar','ocultar'], ['trencar','rompre'], ['triar','escollir'], ['netejar','rentar'], ['ajuntar','unir'], ['llançar','tirar']],
+    },
+    p5: {
+      nom: [['mandra','peresa'], ['dubte','incertesa'], ['disputa','baralla'], ['neguit','angoixa'], ['habilitat','destresa'], ['avantatge','benefici'], ['obstacle','entrebanc'], ['relat','narració'], ['efecte','conseqüència']],
+      adj: [['trist','afligit'], ['savi','erudit'], ['astut','murri'], ['avar','garrepa'], ['generós','esplèndid'], ['humil','modest'], ['sincer','franc'], ['tossut','obstinat'], ['silenciós','callat'], ['fràgil','trencadís'], ['immens','gegantí']],
+      verb: [['demanar','sol·licitar'], ['permetre','autoritzar'], ['augmentar','incrementar'], ['disminuir','reduir'], ['aconseguir','assolir'], ['ajudar','auxiliar'], ['espatllar','avariar'], ['rebutjar','refusar'], ['prohibir','vedar']],
+    },
+    p6: {
+      nom: [['enyorança','nostàlgia'], ['audàcia','gosadia'], ['ira','còlera'], ['abundància','profusió'], ['escassetat','mancança'], ['indici','senyal'], ['adversari','rival'], ['controvèrsia','polèmica'], ['astúcia','murrieria']],
+      adj: [['imprescindible','indispensable'], ['efímer','passatger'], ['meticulós','minuciós'], ['escèptic','incrèdul'], ['perseverant','constant'], ['evident','obvi'], ['insòlit','inusual'], ['audaç','intrèpid'], ['arrogant','altiu'], ['nociu','perjudicial']],
+      verb: [['esbrinar','descobrir'], ['anhelar','desitjar'], ['elogiar','lloar'], ['corroborar','confirmar'], ['atorgar','concedir'], ['ajornar','diferir'], ['modificar','alterar'], ['romandre','restar'], ['divulgar','difondre'], ['exigir','reclamar']],
+    },
+  };
+  const ANTONIMS = {
+    p3: {
+      adj: [['gran','petit'], ['obert','tancat'], ['fred','calent'], ['net','brut'], ['ple','buit'], ['alt','baix'], ['ràpid','lent'], ['clar','fosc'], ['dur','tou'], ['llarg','curt'], ['content','trist'], ['jove','vell'], ['ample','estret'], ['gruixut','prim'], ['pesat','lleuger'], ['dolç','salat'], ['mullat','sec']],
+      adv: [['amunt','avall'], ['dins','fora'], ['davant','darrere'], ['abans','després'], ['sempre','mai'], ['molt','poc'], ['a prop','lluny']],
+      verb: [['pujar','baixar'], ['riure','plorar'], ['entrar','sortir'], ['guanyar','perdre'], ['començar','acabar'], ['obrir','tancar']],
+    },
+    p4: {
+      nom: [['alegria','tristesa'], ['principi','final'], ['pau','guerra'], ['amic','enemic'], ['veritat','mentida'], ['entrada','sortida'], ['calor','fred'], ['victòria','derrota'], ['salut','malaltia']],
+      adj: [['valent','covard'], ['fàcil','difícil'], ['sorollós','silenciós'], ['malalt','sa'], ['ric','pobre'], ['cert','fals'], ['simpàtic','antipàtic'], ['despert','adormit'], ['fort','feble'], ['bo','dolent'], ['cru','cuit'], ['igual','diferent'], ['tranquil','nerviós']],
+      verb: [['comprar','vendre'], ['recordar','oblidar'], ['encendre','apagar'], ['estimar','odiar'], ['construir','destruir'], ['avançar','retrocedir'], ['aprovar','suspendre'], ['omplir','buidar'], ['unir','separar'], ['preguntar','respondre']],
+    },
+    p5: {
+      nom: [['riquesa','pobresa'], ['èxit','fracàs'], ['avantatge','inconvenient'], ['coratge','covardia'], ['bellesa','lletjor'], ['soroll','silenci'], ['ordre','desordre'], ['amistat','enemistat'], ['joventut','vellesa'], ['llibertat','esclavitud']],
+      adj: [['generós','avar'], ['humil','orgullós'], ['sincer','mentider'], ['pacífic','violent'], ['optimista','pessimista'], ['abundant','escàs'], ['culpable','innocent'], ['interior','exterior'], ['profund','superficial'], ['llis','rugós'], ['treballador','gandul'], ['savi','ignorant']],
+      verb: [['augmentar','disminuir'], ['permetre','prohibir'], ['atacar','defensar'], ['aparèixer','desaparèixer'], ['accelerar','frenar'], ['elogiar','criticar'], ['estalviar','malgastar'], ['congelar','descongelar'], ['afirmar','negar']],
+    },
+    p6: {
+      nom: [['escassetat','abundància'], ['optimisme','pessimisme'], ['avarícia','generositat'], ['ascens','descens'], ['inici','desenllaç'], ['causa','efecte'], ['humilitat','arrogància'], ['concòrdia','discòrdia'], ['oferta','demanda'], ['teoria','pràctica']],
+      adj: [['efímer','durador'], ['vulnerable','resistent'], ['escèptic','crèdul'], ['artificial','natural'], ['flexible','rígid'], ['concret','abstracte'], ['explícit','implícit'], ['obligatori','voluntari'], ['egoista','altruista'], ['transparent','opac'], ['diürn','nocturn'], ['hostil','amistós'], ['majoritari','minoritari']],
+      verb: [['acceptar','rebutjar'], ['absoldre','condemnar'], ['incloure','excloure'], ['expandir','contraure'], ['convergir','divergir'], ['simplificar','complicar'], ['enriquir','empobrir'], ['confirmar','desmentir'], ['animar','desanimar']],
+    },
+  };
+  // Si es demana la primera, la segona no pot sortir d'opció: també s'hi podria defensar.
+  const NO_JUNTS = [['gran','vell'], ['gran','antic'], ['vell','gran'], ['antic','gran'], ['jove','gran'], ['vell','petit'], ['alt','petit'], ['petit','alt'], ['curt','alt'], ['curt','gran'], ['baix','gran'], ['baix','llarg'], ['lent','lleuger'], ['prim','ample'], ['prim','gran'], ['estret','gruixut'], ['estret','gran'],
+    ['darrere','abans'], ['davant','després'], ['sorollós','tranquil'], ['nerviós','silenciós'], ['malalt','fort'], ['feble','sa'], ['covard','fort'], ['valent','feble'], ['antipàtic','bo'], ['dolent','simpàtic'],
+    ['permetre','negar'], ['excloure','acceptar'], ['incloure','rebutjar'], ['rebutjar','incloure'], ['acceptar','excloure'], ['avarícia','abundància'], ['enfadat','content']];
 
-  const ANTONIMS = [
-    ['gran','petit'], ['obert','tancat'], ['fred','calent'], ['net','brut'],
-    ['ple','buit'], ['alt','baix'], ['dia','nit'], ['ràpid','lent'],
-    ['clar','fosc'], ['dur','tou'], ['llarg','curt'], ['pujar','baixar'],
-    ['riure','plorar'], ['a prop','lluny'],
-    ['content','trist'], ['amunt','avall'], ['dins','fora'],
-    ['davant','darrere'], ['abans','després'], ['sempre','mai'],
-    ['molt','poc'], ['jove','vell'], ['ample','estret'],
-    ['gruixut','prim'], ['pesat','lleuger'], ['dolç','salat'],
-    ['mullat','sec'], ['entrar','sortir'], ['guanyar','perdre'],
-    ['començar','acabar'],
-  ];
+  // Paraules dins d'una frase. N nom, V verb, A adjectiu, D determinant, B adverbi, P pronom.
+  // Les que no porten marca no es pregunten (possessius, numerals, perífrasis...).
+  const CLASSES_MOT = { N:'Un nom', V:'Un verb', A:'Un adjectiu', D:'Un determinant', B:'Un adverbi', P:'Un pronom' };
+  const CATEGORIES = {
+    p3: [
+      ['córrer','Un verb'], ['saltar','Un verb'], ['menjar','Un verb'], ['dormir','Un verb'], ['cantar','Un verb'],
+      ['beure','Un verb'], ['escriure','Un verb'], ['pensar','Un verb'], ['obrir','Un verb'], ['nedar','Un verb'],
+      ['taula','Un nom'], ['escola','Un nom'], ['germana','Un nom'], ['muntanya','Un nom'], ['ciutat','Un nom'],
+      ['ocell','Un nom'], ['pluja','Un nom'], ['amistat','Un nom'], ['bicicleta','Un nom'], ['finestra','Un nom'],
+      ['vermell','Un adjectiu'], ['petit','Un adjectiu'], ['divertida','Un adjectiu'], ['valenta','Un adjectiu'], ['alta','Un adjectiu'],
+      ['ràpid','Un adjectiu'], ['tou','Un adjectiu'], ['fosca','Un adjectiu'], ['amable','Un adjectiu'], ['groga','Un adjectiu'],
+    ],
+    p4: [
+      'El/D gos/N petit/A corre/V pel parc/N.', 'L\'àvia fa/V una/D coca/N boníssima/A.', 'Aquest/D vent/N fred/A mou/V els/D arbres/N.',
+      'Uns/D ànecs/N blancs/A neden/V al llac/N.', 'La/D Berta llegeix/V un/D llibre/N divertit/A.', 'Els/D núvols/N grisos/A tapen/V el/D sol/N.',
+      'Aquella/D casa/N antiga/A té/V una/D torre/N.', 'Una/D nena/N valenta/A puja/V la/D muntanya/N.', 'Les/D noies/N porten/V sabates/N noves/A.',
+      'El/D forner/N ven/V pa/N calent/A.', 'Aquests/D ocells/N menuts/A busquen/V cucs/N.', 'La/D gata/N negra/A dorm/V al sofà/N.',
+    ],
+    p5: [
+      'Ahir/B vam anar a la/D platja/N.', 'El/D cavall/N corre/V ràpidament/B.', 'La/D mestra/N parla/V clarament/B.',
+      'Aquest/D problema/N és molt/B difícil/A.', 'Demà/B arribarà/V un/D circ/N famós/A.', 'Els/D gats/N sempre/B dormen/V tranquils/A.',
+      'La/D tortuga/N camina/V lentament/B.', 'Avui/B la/D boira/N tapa/V el/D poble/N.', 'Aquella/D noia/N canta/V bé/B.',
+      'Els/D avis/N viuen/V lluny/B.', 'El/D jardí/N secret/A amaga/V una/D font/N antiga/A.', 'La/D pluja/N fina/A mulla/V els/D carrers/N buits/A.',
+    ],
+    p6: [
+      'Ella/P sempre/B diu/V la/D veritat/N.', 'Nosaltres/P viurem/V aquí/B.', 'Algú/P ha trucat insistentment/B a la/D porta/N.',
+      'Això/P em/P sembla/V estrany/A.', 'La/D decisió/N definitiva/A depèn/V de vosaltres/P.', 'El/D científic/N ho/P va explicar detalladament/B.',
+      'Ningú/P no esperava/V aquella/D resposta/N tan/B sincera/A.', 'Els/D veïns/N es/P reuneixen/V sovint/B.', 'Gairebé/B tothom/P coneix/V aquesta/D llegenda/N.',
+      'Potser/B trobarem/V una/D solució/N senzilla/A.', 'El/D silenci/N profund/A ens/P tranquil·litza/V.', 'Ells/P caminen/V lentament/B per un/D bosc/N ombrívol/A.',
+      'Allò/P no semblava/V gens/B fàcil/A.',
+    ],
+  };
+
 
   const CAMPS = [
     {nom:'dels animals', mots:['gat','gos','vaca','peix','ànec','tortuga']},
@@ -4002,84 +4065,146 @@ button:disabled{cursor:default}
   };
 
   const ACCENTS = {
-    'Aguda': ['camió','cançó','pastís','ratolí','cartró','ocell','dofí',
-              'avió','germà','cafè','menjar','dinar','carrer','ciutat','feliç'],
-    'Plana': ['taula','arbre','llapis','fàcil','poma','finestra','cotxe',
-              'llibre','pilota','cadira','sabata','estrella','núvol','marbre','tortuga'],
-    'Esdrúixola': ['música','màquina','pàgina','llàgrima','fórmula','brúixola','península',
-                   'química','època','ràpida','clàssica','llàstima','ànima','síl·laba','àvia'],
+    p4: {
+      'Aguda': ['camió','cançó','pastís','ratolí','cartró','ocell','dofí',
+                'avió','germà','cafè','menjar','dinar','carrer','ciutat','feliç'],
+      'Plana': ['taula','arbre','llapis','fàcil','poma','finestra','cotxe',
+                'llibre','pilota','cadira','sabata','estrella','núvol','marbre','tortuga'],
+      'Esdrúixola': ['música','màquina','pàgina','llàgrima','fórmula','brúixola','península',
+                     'química','època','ràpida','clàssica','llàstima','ànima','síl·laba','àvia'],
+    },
+    p5: {
+      'Aguda': ['cargol','mocador','paper','camisó','diamant','hospital','company','professor','actor','animal','violí','gegant','vermell','calaix'],
+      'Plana': ['examen','origen','telèfon','dissabte','petroli','tempesta','butxaca','préssec','caràcter','túnel','diccionari','edifici','biblioteca','vacances'],
+      'Esdrúixola': ['història','física','fàbrica','número','tècnica','gràcia','víctima','bústia','família','òpera','càmera','elèctrica','ciència','bàscula'],
+    },
+    p6: {
+      'Aguda': ['perill','interès','rebost','subtil','hotel','xofer','futbol','metall','consell','parasol','rellotger','català','aeroport','exigent'],
+      'Plana': ['ingenu','íntim','dèbil','èxit','exèrcit','avantatge','missatge','càncer','líder','oasi','crèdit','mòbil','petxina','atmosfera'],
+      'Esdrúixola': ['acròbata','hipòtesi','dinàmica','síndrome','perímetre','circumferència','estàtua','ànsia','memòria','tragèdia','metàl·lica','anècdota','catàstrofe','paràbola'],
+    },
   };
 
-  const FRASES_FETES = [
-    ['Ser un tros de pa','Ser molt bona persona'],
-    ['Estar a la lluna','Estar despistat'],
-    ['Fer el cor fort','Aguantar amb valentia'],
-    ['Haver-hi quatre gats','Haver-hi molt poca gent'],
-    ['Anar amb peus de plom','Anar amb molt de compte'],
-    ['Tenir la mà trencada','Tenir-hi molta traça'],
-    ['Buscar tres peus al gat','Complicar les coses'],
-    ['Ploure a bots i barrals','Ploure moltíssim'],
-    ['Somiar truites','Fer-se il·lusions impossibles'],
-    ['No tenir pèls a la llengua','Dir les coses molt clarament'],
-    ['Tocar el dos','Marxar de pressa'],
-    ['Fer-ne un gra massa','Exagerar'],
-    ['Costar un ull de la cara','Ser caríssim'],
-    ['Fer campana','No anar a classe'],
-    ['Anar de bòlit','Anar molt atrafegat'],
-    ['Dormir com un soc','Dormir profundament'],
-    ['Fer un cop de mà','Ajudar algú'],
-    ['Ser bufar i fer ampolles','Ser facilíssim'],
-    ['Treure de polleguera','Fer enfadar molt'],
-    ['Tenir els ulls més grans que la panxa','Voler menjar més del que es pot'],
-    ['Fer-se un tip de riure','Riure molt'],
-    ['Arribar i moldre','Aconseguir-ho de seguida'],
-    ['Posar fil a l\'agulla','Començar a treballar de valent'],
-    ['Estar amb l\'aigua al coll','Estar en un gran destret'],
-    ['Deixar plantat','Faltar a una cita'],
-  ];
+  const FRASES_FETES = {
+    p5: [
+      ['Ser un tros de pa','Ser molt bona persona'],
+      ['Estar a la lluna','Estar despistat'],
+      ['Fer el cor fort','Aguantar amb valentia'],
+      ['Haver-hi quatre gats','Haver-hi molt poca gent'],
+      ['Anar amb peus de plom','Anar amb molt de compte'],
+      ['Ploure a bots i barrals','Ploure moltíssim'],
+      ['Tocar el dos','Marxar de pressa'],
+      ['Costar un ull de la cara','Ser caríssim'],
+      ['Fer campana','No anar a classe'],
+      ['Dormir com un soc','Dormir profundament'],
+      ['Fer un cop de mà','Ajudar algú'],
+      ['Tenir els ulls més grans que la panxa','Voler menjar més del que es pot'],
+      ['Fer-se un tip de riure','Riure molt'],
+      ['Xerrar pels descosits','Parlar molt'],
+      ['Anar a pas de tortuga','Anar molt a poc a poc'],
+      ['Ser un cap de pardals','Tenir poc seny'],
+      ['Tenir molta barra','Ser molt desvergonyit'],
+    ],
+    p6: [
+      ['Tenir la mà trencada','Tenir-hi molta traça'],
+      ['Buscar tres peus al gat','Complicar les coses'],
+      ['Somiar truites','Fer-se il·lusions impossibles'],
+      ['No tenir pèls a la llengua','Dir les coses molt clarament'],
+      ['Fer-ne un gra massa','Exagerar'],
+      ['Anar de bòlit','Anar molt atrafegat'],
+      ['Ser bufar i fer ampolles','Ser facilíssim'],
+      ['Treure de polleguera','Fer enfadar molt'],
+      ['Arribar i moldre','Aconseguir-ho de seguida'],
+      ['Posar fil a l\'agulla','Començar a treballar de valent'],
+      ['Estar amb l\'aigua al coll','Estar en un gran destret'],
+      ['Deixar plantat','Faltar a una cita'],
+      ['Fer cara de pomes agres','Fer mala cara'],
+      ['Agafar el rave per les fulles','Entendre una cosa al revés'],
+      ['Fer l\'orni','Fer veure que no t\'adones de res'],
+      ['Estirar més el braç que la màniga','Gastar més del que es té'],
+      ['Tallar el bacallà','Ser qui mana'],
+      ['Picar ferro fred','Esforçar-se per no res'],
+    ],
+  };
 
-  const VERBS_TEMPS = [
-    ['Ahir vam anar a la platja','Passat'],
-    ['Ara llegeixo un conte','Present'],
-    ['Demà jugarem al parc','Futur'],
-    ['La setmana passada va ploure molt','Passat'],
-    ['Avui esmorzo llet i galetes','Present'],
-    ['L\'estiu que ve viatjarem amb tren','Futur'],
-    ['Abans vivíem en un poble','Passat'],
-    ['Ara mateix plou molt','Present'],
-    ['Aviat arribarà l\'hivern','Futur'],
-    ['Ahir vaig menjar macarrons','Passat'],
-    ['El cap de setmana vam anar al cinema','Passat'],
-    ['L\'any passat vaig aprendre a nedar','Passat'],
-    ['Fa dos dies va nevar molt','Passat'],
-    ['Dissabte va venir la meva cosina','Passat'],
-    ['Ara escric una carta','Present'],
-    ['Avui fa molt de sol','Present'],
-    ['En aquest moment estudio català','Present'],
-    ['Cada dia esmorzo a les vuit','Present'],
-    ['Ara mateix escolto música','Present'],
-    ['Demà passat visitarem l\'àvia','Futur'],
-    ['La setmana vinent començarem un llibre nou','Futur'],
-    ['Aquest estiu aprendré a tocar la guitarra','Futur'],
-    ['D\'aquí a una hora soparem','Futur'],
-    ['L\'any que ve canviaré d\'escola','Futur'],
-  ];
+  // A 4t hi ha una paraula que ho diu (ahir, demà...); a 5è només el verb; a 6è, temps
+  // compostos i frases amb més d'un verb.
+  const VERBS_TEMPS = {
+    p4: [
+      ['Ahir vam anar a la platja','Passat'],
+      ['Ara llegeixo un conte','Present'],
+      ['Demà jugarem al parc','Futur'],
+      ['La setmana passada va ploure molt','Passat'],
+      ['Avui esmorzo llet i galetes','Present'],
+      ['L\'estiu que ve viatjarem amb tren','Futur'],
+      ['Abans vivíem en un poble','Passat'],
+      ['Ara mateix plou molt','Present'],
+      ['Aviat arribarà l\'hivern','Futur'],
+      ['Ahir vaig menjar macarrons','Passat'],
+      ['El cap de setmana vam anar al cinema','Passat'],
+      ['L\'any passat vaig aprendre a nedar','Passat'],
+      ['Fa dos dies va nevar molt','Passat'],
+      ['Dissabte va venir la meva cosina','Passat'],
+      ['Ara escric una carta','Present'],
+      ['Avui fa molt de sol','Present'],
+      ['En aquest moment estudio català','Present'],
+      ['Cada dia esmorzo a les vuit','Present'],
+      ['Ara mateix escolto música','Present'],
+      ['Demà passat visitarem l\'àvia','Futur'],
+      ['La setmana vinent començarem un llibre nou','Futur'],
+      ['Aquest estiu aprendré a tocar la guitarra','Futur'],
+      ['D\'aquí a una hora soparem','Futur'],
+      ['L\'any que ve canviaré d\'escola','Futur'],
+    ],
+    p5: [
+      ['Els veïns van plantar un arbre','Passat'],
+      ['La nena reia sense parar','Passat'],
+      ['Vam trobar una petxina','Passat'],
+      ['El gos dormia al sofà','Passat'],
+      ['Vaig perdre les claus','Passat'],
+      ['Plovia a bots i barrals','Passat'],
+      ['El riu baixa ple','Present'],
+      ['Els nens juguen al pati','Present'],
+      ['Fem un pastís de poma','Present'],
+      ['La botiga obre a les nou','Present'],
+      ['Tinc molta set','Present'],
+      ['Vivim al tercer pis','Present'],
+      ['Plantarem tomàquets','Futur'],
+      ['El tren sortirà puntual','Futur'],
+      ['Tindreu una sorpresa','Futur'],
+      ['La festa acabarà tard','Futur'],
+      ['Aniré a veure els avis','Futur'],
+      ['Faran un concert','Futur'],
+    ],
+    p6: [
+      ['Encara no havia sortit el sol','Passat'],
+      ['Ja he acabat els deures','Passat'],
+      ['Quan era petita, tenia por de la foscor','Passat'],
+      ['Ens havíem perdut al bosc','Passat'],
+      ['Has trobat les ulleres','Passat'],
+      ['Si mirava per la finestra, veia el mar','Passat'],
+      ['L\'aigua bull a cent graus','Present'],
+      ['Les balenes respiren amb els pulmons','Present'],
+      ['Estan assajant l\'obra de teatre','Present'],
+      ['Estem acabant el mural','Present'],
+      ['La Terra gira al voltant del Sol','Present'],
+      ['Sé tocar la flauta','Present'],
+      ['Quan arribis, et trucarem','Futur'],
+      ['Si fa bon temps, sortirem a la mar','Futur'],
+      ['Et diré un secret quan siguem sols','Futur'],
+      ['Haurem de matinar','Futur'],
+      ['Els resultats es publicaran al web','Futur'],
+      ['No sabrem res fins que obrin la porta','Futur'],
+    ],
+  };
 
-  const CATEGORIES = [
-    ['córrer','Un verb'], ['saltar','Un verb'], ['menjar','Un verb'], ['dormir','Un verb'],
-    ['taula','Un nom'], ['escola','Un nom'], ['germana','Un nom'], ['muntanya','Un nom'],
-    ['vermell','Un adjectiu'], ['petit','Un adjectiu'], ['divertida','Un adjectiu'], ['valenta','Un adjectiu'],
-    ['cantar','Un verb'], ['beure','Un verb'], ['escriure','Un verb'],
-    ['pensar','Un verb'], ['obrir','Un verb'], ['nedar','Un verb'],
-    ['ciutat','Un nom'], ['ocell','Un nom'], ['pluja','Un nom'],
-    ['amistat','Un nom'], ['bicicleta','Un nom'], ['finestra','Un nom'],
-    ['alta','Un adjectiu'], ['ràpid','Un adjectiu'], ['tou','Un adjectiu'],
-    ['fosca','Un adjectiu'], ['amable','Un adjectiu'], ['groga','Un adjectiu'],
-  ];
 
   // Comprensió lectora (cicle mitjà i superior): un text curt i una pregunta que
   // només es pot respondre havent-lo llegit. `llarg` marca els de 5è-6è.
-  const COMPRENSIO = [
+  // 3r, el que diu el text; 4t, també alguna deducció fàcil; 5è, textos més llargs; 6è, cal
+  // deduir una cosa que el text no diu amb totes les lletres, o trobar-ne la idea principal.
+  const COMPRENSIO = {
+    p3: [
     {text:'La Mar té un gat que es diu Fum. Cada matí, en Fum s\'asseu a la finestra a mirar els ocells.',
      pregunta:'On s\'asseu en Fum cada matí?', resposta:'A la finestra',
      dolentes:['Al sofà','Damunt del llit','A la porta']},
@@ -4104,66 +4229,151 @@ button:disabled{cursor:default}
     {text:'La classe de 3r ha fet una excursió al mar. Han vist dofins de lluny i han recollit petxines.',
      pregunta:'Què han vist de lluny?', resposta:'Dofins',
      dolentes:['Balenes','Vaixells','Gavines']},
+    {text:'En Biel té dos gossos. La Taca és blanca i negra, i en Xoc és marró. Tots dos dormen al pati.',
+     pregunta:'De quin color és en Xoc?', resposta:'Marró',
+     dolentes:['Blanc i negre','Gris','Tot negre']},
+    {text:'Dissabte farem una festa. La Júlia portarà sucs, l\'Oriol farà un pastís i jo inflaré els globus.',
+     pregunta:'Què farà l\'Oriol?', resposta:'Un pastís',
+     dolentes:['Els sucs','Inflar globus','La música']},
+    {text:'El tren de les nou no ha arribat. Hem esperat mitja hora i, al final, hem agafat l\'autobús.',
+     pregunta:'Com hem viatjat?', resposta:'Amb autobús',
+     dolentes:['Amb tren','Amb cotxe','A peu']},
+    ],
+    p4: [
+    {text:'La Jana va recollir bolets amb el seu padrí. Ell els mirava un per un i deixava a terra els que no coneixia. A casa en van fer una truita.',
+     pregunta:'Què feia el padrí amb els bolets que no coneixia?', resposta:'Els deixava a terra',
+     dolentes:['Els posava a la truita','Se\'ls menjava crus','Els regalava']},
+    {text:'A l\'escola hi ha una capsa d\'objectes perduts. Cada divendres, la conserge la posa a l\'entrada. El que ningú no reclama en un mes es dona a una associació.',
+     pregunta:'Què passa amb el que ningú no reclama?', resposta:'Es dona a una associació',
+     dolentes:['Es llença','Se\'l queda la conserge','Es ven al mercat']},
+    {text:'El pop té vuit braços plens de ventoses. Si un animal l\'ataca, deixa anar tinta fosca i s\'escapa mentre l\'altre no hi veu.',
+     pregunta:'Per a què li serveix la tinta, al pop?', resposta:'Per escapar-se',
+     dolentes:['Per escriure','Per caçar dofins','Per fer-se el niu']},
+    {text:'En Roc volia comprar un joc de 20 euros. Només en tenia 15. La seva germana li va deixar els que li faltaven, i ell els hi va tornar al cap d\'una setmana.',
+     pregunta:'Quants diners li va deixar la germana?', resposta:'5 euros',
+     dolentes:['15 euros','20 euros','35 euros']},
+    {text:'El pare va treure el pastís del forn. Era negre per sobre i feia molt de fum. Vam obrir totes les finestres i vam menjar fruita de postres.',
+     pregunta:'Què li havia passat al pastís?', resposta:'S\'havia cremat',
+     dolentes:['S\'havia quedat cru','Era de xocolata','Se l\'havia menjat algú']},
+    {text:'Els eriçons dormen tot l\'hivern. A la tardor mengen molt per engreixar-se, i amb aquest greix passen els mesos de fred sense menjar.',
+     pregunta:'Per què mengen tant a la tardor?', resposta:'Per passar l\'hivern sense menjar',
+     dolentes:['Perquè estan malalts','Per córrer més','Perquè fan festa']},
+    {text:'La Mei va arribar a la classe al gener. Els primers dies no parlava amb ningú. Un dia, en Pau la va convidar a jugar a bàsquet, i ara són inseparables.',
+     pregunta:'Com són ara la Mei i en Pau?', resposta:'Molt amics',
+     dolentes:['Germans','Enemics','Veïns']},
+    {text:'Per arribar al refugi cal seguir les marques grogues. A la bassa, el camí es divideix: el de la dreta puja al cim i el de l\'esquerra va al refugi.',
+     pregunta:'Quin camí cal agafar a la bassa per anar al refugi?', resposta:'El de l\'esquerra',
+     dolentes:['El de la dreta','El del mig','Cal tornar enrere']},
+    {text:'Aquest matí la plaça era plena de parades. Hi havia formatge, mel i verdures de pagès. A les dues, els venedors ja ho havien recollit tot.',
+     pregunta:'Què hi havia a la plaça?', resposta:'Un mercat',
+     dolentes:['Un concert','Una cursa','Un circ']},
+    {text:'L\'Arnau es va posar el casc i els guants. Va mirar si els frens anaven bé i va sortir cap al camí del riu, pedalant a poc a poc.',
+     pregunta:'Amb què va sortir l\'Arnau?', resposta:'Amb bicicleta',
+     dolentes:['Amb moto','A cavall','Amb patins']},
+    ],
+    p5: [
     {text:'Les orenetes marxen a la tardor cap a llocs més calents i tornen a la primavera. Fan el niu sempre al mateix lloc, sota els balcons.',
-     pregunta:'Quan tornen les orenetes?', resposta:'A la primavera', llarg:true,
+     pregunta:'Quan tornen les orenetes?', resposta:'A la primavera',
      dolentes:['A l\'estiu','A l\'hivern','A la tardor']},
     {text:'Pau Casals va néixer al Vendrell i va ser un violoncel·lista famós arreu del món. Sempre deia que la seva música era una manera de demanar la pau.',
-     pregunta:'Quin instrument tocava Pau Casals?', resposta:'El violoncel', llarg:true,
+     pregunta:'Quin instrument tocava Pau Casals?', resposta:'El violoncel',
      dolentes:['El piano','La guitarra','El violí']},
     {text:'Els castellers construeixen torres humanes. A sota hi ha la pinya, que aguanta el pes, i a dalt de tot hi puja l\'enxaneta, que aixeca la mà quan arriba al capdamunt.',
-     pregunta:'Qui puja a dalt de tot del castell?', resposta:'L\'enxaneta', llarg:true,
+     pregunta:'Qui puja a dalt de tot del castell?', resposta:'L\'enxaneta',
      dolentes:['La pinya','El cap de colla','Els músics']},
     {text:'A l\'hort de l\'escola hi han sembrat enciam, pastanagues i cebes. Els de sisè s\'encarreguen de regar-lo els dilluns i els de tercer, els divendres.',
-     pregunta:'Qui rega l\'hort els divendres?', resposta:'Els de tercer', llarg:true,
+     pregunta:'Qui rega l\'hort els divendres?', resposta:'Els de tercer',
      dolentes:['Els de sisè','Els mestres','Ningú']},
     {text:'La tramuntana és un vent fred i molt fort que bufa a l\'Empordà. Diuen que quan bufa uns quants dies seguits, la gent s\'engresca i s\'enfada més fàcilment.',
-     pregunta:'Com és el vent de tramuntana?', resposta:'Fred i molt fort', llarg:true,
+     pregunta:'Com és el vent de tramuntana?', resposta:'Fred i molt fort',
      dolentes:['Calent i suau','Humit i plujós','Fluix i càlid']},
     {text:'Els llibres de la biblioteca estan ordenats per temes i, dins de cada tema, per ordre alfabètic del cognom de qui els ha escrit.',
-     pregunta:'Com s\'ordenen els llibres dins de cada tema?', resposta:'Per ordre alfabètic del cognom', llarg:true,
+     pregunta:'Com s\'ordenen els llibres dins de cada tema?', resposta:'Per ordre alfabètic del cognom',
      dolentes:['Per mida','Per data','Pel color de la tapa']},
-    // Les que venen ara demanen deduir una cosa que el text no diu amb totes les lletres
+    {text:'El suro és l\'escorça de l\'alzina surera. Es treu a l\'estiu, amb una destral i molta cura, perquè si es fa malbé l\'arbre ja no en torna a fer. Cal esperar més de deu anys per tornar-ne a treure.',
+     pregunta:'Per què cal tanta cura en treure el suro?', resposta:'Perquè l\'arbre en pugui tornar a fer',
+     dolentes:['Perquè el suro crema','Perquè l\'arbre punxa','Perquè no faci soroll']},
+    {text:'La Carla va agafar el bus equivocat. Quan se\'n va adonar, va baixar a la primera parada, va mirar el mapa i va veure que, caminant deu minuts, arribava igualment al museu.',
+     pregunta:'Com va arribar la Carla al museu?', resposta:'Caminant',
+     dolentes:['Amb el mateix bus','Amb taxi','No hi va arribar']},
+    {text:'Abans de tenir nevera, la gent guardava la neu de l\'hivern en pous molt fondos, coberta de palla. A l\'estiu la tallaven a blocs i la baixaven a les ciutats de nit, quan feia menys calor.',
+     pregunta:'Per què transportaven el gel de nit?', resposta:'Perquè no es fongués tant',
+     dolentes:['Perquè no els veiessin','Perquè hi havia menys cotxes','Perquè de dia nevava']},
+    {text:'La reunió de veïns va durar dues hores. Uns volien arreglar el parc; els altres, comprar fanals. Al final van decidir arreglar el parc aquest any i deixar els fanals per a l\'any que ve.',
+     pregunta:'Què faran primer?', resposta:'Arreglar el parc',
+     dolentes:['Comprar els fanals','Totes dues coses','Una altra reunió']},
+    ],
+    p6: [
     {text:'Quan l\'Ona va obrir la porta, tenia els cabells xops i les botes plenes de fang. Va deixar el paraigua al racó i va córrer cap a l\'estufa.',
-     pregunta:'Quin temps feia al carrer?', resposta:'Plovia', llarg:true,
+     pregunta:'Quin temps feia al carrer?', resposta:'Plovia',
      dolentes:['Feia molta calor','Feia sol','Era un dia sec i ventós']},
     {text:'En Nil va mirar el rellotge, va agafar l\'entrepà amb una mà i la motxilla amb l\'altra, i va sortir corrents sense ni cordar-se les sabates.',
-     pregunta:'Què li passava, a en Nil?', resposta:'Que feia tard', llarg:true,
+     pregunta:'Què li passava, a en Nil?', resposta:'Que feia tard',
      dolentes:['Que tenia son','Que estava avorrit','Que tenia fred']},
     {text:'Les abelles pol·linitzen les flors quan van de l\'una a l\'altra. Sense elles, moltes plantes no farien fruit i tindríem menys aliments. Per això és tan important protegir-les.',
-     pregunta:'Quina és la idea principal del text?', resposta:'Cal protegir les abelles perquè són molt útils', llarg:true,
+     pregunta:'Quina és la idea principal del text?', resposta:'Cal protegir les abelles perquè són molt útils',
      dolentes:['Les abelles són perilloses','Les flors fan bona olor','La mel és molt dolça']},
     {text:'La Martina va desar el violí a la funda i va respirar fondo. El públic encara aplaudia. Feia mesos que assajava per a aquell dia.',
-     pregunta:'Què acabava de fer la Martina?', resposta:'Un concert', llarg:true,
+     pregunta:'Què acabava de fer la Martina?', resposta:'Un concert',
      dolentes:['Un examen de mates','Una cursa','Una obra de teatre']},
     {text:'Al poble ja no hi quedava cap botiga. Els veïns es van organitzar i en van obrir una entre tots: cadascú hi treballa unes hores i els guanys serveixen per arreglar la plaça.',
-     pregunta:'De qui és la botiga?', resposta:'De tots els veïns', llarg:true,
+     pregunta:'De qui és la botiga?', resposta:'De tots els veïns',
      dolentes:['De l\'alcalde','D\'una empresa de fora','De ningú']},
     {text:'El ratpenat no és cap ocell, encara que voli. És un mamífer: té pèl i alimenta les cries amb llet. De nit s\'orienta amb l\'eco dels seus crits.',
-     pregunta:'Per què el ratpenat no és un ocell?', resposta:'Perquè té pèl i dona llet a les cries', llarg:true,
+     pregunta:'Per què el ratpenat no és un ocell?', resposta:'Perquè té pèl i dona llet a les cries',
      dolentes:['Perquè no sap volar','Perquè només surt de dia','Perquè pon ous']},
-  ];
+    {text:'L\'àvia no deia mai que tingués pressa. Però aquell dia va mirar tres vegades per la finestra, va tornar a planxar les estovalles i va preguntar l\'hora dos cops seguits.',
+     pregunta:'Com estava l\'àvia?', resposta:'Impacient, esperava algú',
+     dolentes:['Molt avorrida','Enfadada amb els veïns','A punt d\'anar a dormir']},
+    {text:'Moltes ciutats han tret cotxes del centre. Els carrers són més tranquils i l\'aire és més net, però algunes botigues diuen que hi van menys clients.',
+     pregunta:'Quin inconvenient explica el text?', resposta:'Que algunes botigues tenen menys clients',
+     dolentes:['Que hi ha més soroll','Que l\'aire és més brut','Que no s\'hi pot caminar']},
+    {text:'Un estudi amb cent persones diu que qui dorm vuit hores recorda millor el que ha après. L\'autor afegeix que, a parer seu, l\'escola hauria de començar més tard.',
+     pregunta:'Quina d\'aquestes coses és una opinió?', resposta:'Que l\'escola hauria de començar més tard',
+     dolentes:['Que hi van participar cent persones','Que l\'estudi parla de dormir','Que qui dorm recorda millor']},
+    {text:'En Genís va aixecar la tapa, va ficar-hi la mà fins al colze i va sospirar. «Una altra vegada», va dir. Al terra hi havia un rastre de molles que anava fins a l\'habitació de la seva germana.',
+     pregunta:'Què sospita en Genís?', resposta:'Que la germana s\'ha menjat les galetes',
+     dolentes:['Que han entrat lladres','Que s\'ha fet mal al colze','Que la germana ha perdut un joc']},
+    {text:'Les tortugues marines neixen a la platja de nit i corren cap a la llum del mar. Ara, els llums dels hotels les confonen i moltes van cap a la carretera.',
+     pregunta:'Quina solució ajudaria més les tortugues?', resposta:'Apagar els llums de la platja a la nit',
+     dolentes:['Posar més fanals a la platja','Fer hotels més alts','Regar la sorra']},
+    ],
+  };
 
   // Definicions senzilles: la definició porta al mot (cicle mitjà i superior)
-  const DEFINICIONS = [
-    ['Lloc on es guarden i es deixen llibres en préstec','biblioteca'],
-    ['Persona que apaga incendis','bomber'],
-    ['Aparell que serveix per veure les coses molt petites','microscopi'],
-    ['Menjar que es fa amb farina i que es cou al forn','pa'],
-    ['Animal que fa la mel','abella'],
-    ['Camí llarg entre muntanyes','sender'],
-    ['Persona que cuida els malalts a l\'hospital','infermera'],
-    ['Estació de l\'any en què cauen les fulles','tardor'],
-    ['Aparell que serveix per mesurar la temperatura','termòmetre'],
-    ['Casa petita feta de fusta al bosc','cabana'],
-    ['Persona que escriu llibres','escriptor'],
-    ['Terreny on es conreen verdures','hort'],
-    ['Instrument que assenyala el nord','brúixola'],
-    ['Conjunt de músics que toquen sardanes','cobla'],
-    ['Muntanya que pot expulsar foc i cendra','volcà'],
-    ['Persona que talla i pentina els cabells','perruquer'],
-    ['Dibuix d\'un territori vist des de dalt','mapa'],
-    ['Ocell nocturn que caça de nit','mussol'],
-  ];
+  const DEFINICIONS = {
+    p4: [
+      ['Lloc on es guarden i es deixen llibres en préstec','biblioteca'],
+      ['Persona que apaga incendis','bomber'],
+      ['Aparell que serveix per veure les coses molt petites','microscopi'],
+      ['Menjar que es fa amb farina i que es cou al forn','pa'],
+      ['Animal que fa la mel','abella'],
+      ['Camí llarg entre muntanyes','sender'],
+      ['Persona que cuida els malalts a l\'hospital','infermera'],
+      ['Estació de l\'any en què cauen les fulles','tardor'],
+      ['Aparell que serveix per mesurar la temperatura','termòmetre'],
+      ['Casa petita feta de fusta al bosc','cabana'],
+      ['Persona que escriu llibres','escriptor'],
+      ['Terreny on es conreen verdures','hort'],
+      ['Instrument que assenyala el nord','brúixola'],
+      ['Conjunt de músics que toquen sardanes','cobla'],
+      ['Muntanya que pot expulsar foc i cendra','volcà'],
+      ['Persona que talla i pentina els cabells','perruquer'],
+      ['Dibuix d\'un territori vist des de dalt','mapa'],
+      ['Ocell nocturn que caça de nit','mussol'],
+    ],
+    p5: [
+      ['Persona que estudia els astres i l\'univers','astrònoma'], ['Terreny molt sec on gairebé no plou','desert'],
+      ['Porció de terra envoltada d\'aigua per tot arreu','illa'], ['Animal que només menja plantes','herbívor'],
+      ['Llibre que explica el significat de les paraules','diccionari'], ['Moviment brusc de l\'escorça de la Terra','terratrèmol'],
+      ['Lloc on neix l\'aigua d\'un riu','font'], ['Lloc on un riu arriba al mar','desembocadura'],
+      ['Persona que dirigeix una orquestra amb una batuta','directora'], ['Edifici on s\'exposen obres d\'art','museu'],
+      ['Cent anys seguits','segle'], ['Persona que viatja per l\'espai','astronauta'],
+      ['Conjunt d\'estrelles com la Via Làctia','galàxia'], ['Aparell que serveix per veure astres llunyans','telescopi'],
+      ['Persona que és al costat d\'una altra i hi comparteix el treball','companya'], ['Massa de gel que baixa a poc a poc per una muntanya','glacera'],
+      ['Persona que escriu poemes','poeta'], ['Torre amb un llum que guia els vaixells','far'],
+    ],
+  };
 
   // Quin signe falta al final de la frase
   const PUNTUACIO = [
@@ -4186,23 +4396,52 @@ button:disabled{cursor:default}
   ];
 
   // Famílies de paraules (mots que vénen d'una mateixa arrel)
-  const FAMILIES = [
-    ['flor', ['florista','floreta','florir']],
-    ['pa', ['panet','panera']],
-    ['mar', ['marí','mariner','submarí']],
-    ['llibre', ['llibreria','llibreta','llibreter']],
-    ['sabata', ['sabater','sabateria']],
-    ['fusta', ['fuster','fusteria']],
-    ['peix', ['peixater','peixateria','peixet']],
-    ['dent', ['dentista','dentadura']],
-    ['jardí', ['jardiner','jardineria']],
-    ['llet', ['lleteria','lleter']],
-    ['carn', ['carnisser','carnisseria']],
-    ['pastís', ['pastisser','pastisseria']],
-    ['casa', ['caseta','casolà']],
-    ['cuina', ['cuiner','cuinera']],
-    ['fruita', ['fruiter','fruiteria']],
-  ];
+  // [arrel, derivats, opcions dolentes]. A 3r i 4t les dolentes surten de MOTS; a 5è i 6è són
+  // paraules que s'hi assemblen però que no en són parentes.
+  const FAMILIES = {
+    p3: [
+      ['flor', ['florista','floreta','florir']],
+      ['pa', ['panet','panera']],
+      ['mar', ['marí','mariner','submarí']],
+      ['llibre', ['llibreria','llibreta','llibreter']],
+      ['sabata', ['sabater','sabateria']],
+      ['fusta', ['fuster','fusteria']],
+      ['peix', ['peixater','peixateria','peixet']],
+      ['dent', ['dentista','dentadura']],
+      ['jardí', ['jardiner','jardineria']],
+      ['llet', ['lleteria','lleter']],
+      ['carn', ['carnisser','carnisseria']],
+      ['pastís', ['pastisser','pastisseria']],
+      ['casa', ['caseta','casolà']],
+      ['cuina', ['cuiner','cuinera']],
+      ['fruita', ['fruiter','fruiteria']],
+    ],
+    p4: [
+      ['cavall', ['cavaller','cavalcar','cavalleria']], ['neu', ['nevada','nevar']], ['pluja', ['plujós','plugim']], ['foc', ['foguera','fogó']],
+      ['terra', ['terreny','enterrar']], ['ull', ['ulleres','ullada']], ['color', ['acolorir','colorit','descolorir']], ['vent', ['ventada','ventilador','ventós']],
+      ['hivern', ['hivernal','hivernar']], ['gel', ['gelada','congelar']], ['arbre', ['arbreda','arbust']], ['escriure', ['escriptor','escriptura']],
+      ['camp', ['camperol','acampar','campament']], ['ferro', ['ferrer','ferreteria']], ['muntanya', ['muntanyenc','muntanyós']], ['riu', ['riera','riuada']],
+      ['fred', ['refredar','fredor']], ['sal', ['saler','salar']],
+    ],
+    p5: [
+      ['aigua', ['aiguat','aigüera'], ['agulla','àguila','agut']], ['porta', ['portal','porter'], ['transportar','importar','esport']],
+      ['pedra', ['pedrera','pedregós','empedrat'], ['pedal','perdiu','perdre']], ['sol', ['solell','assolellat','solar'], ['soldat','solució','consol']],
+      ['cor', ['cordial','coratge','descoratjar'], ['corda','corba','cornisa']], ['nau', ['naufragi','nàutica'], ['nan','nata','natural']],
+      ['lluna', ['lunar','llunàtic'], ['lluny','llúdria','llum']], ['pes', ['pesar','contrapès'], ['pescar','pessic','pesta']],
+      ['ona', ['onada','onejar'], ['onze','oncle','honor']], ['cap', ['capçal','cabota','capbussar'], ['capsa','captar','capella']],
+      ['braç', ['abraçada','braçalet','avantbraç'], ['brasa','bressol','brusa']], ['boca', ['bocada','embocadura'], ['bosc','bota','boc']],
+      ['ploma', ['plomatge','plomall'], ['plom','aplom','plorar']], ['verd', ['verdura','verdós','enverdir'], ['veritat','vers','verdader']],
+    ],
+    p6: [
+      ['aigua', ['aquàtic','aqüeducte'], ['aguait','aguant','agulla']], ['terra', ['terrestre','territori','subterrani'], ['terror','tèrmic','terrible']],
+      ['nit', ['nocturn','pernoctar'], ['nítid','notori','nociu']], ['fill', ['filial','afillar'], ['filferro','filòsof','filtre']],
+      ['ull', ['ocular','oculista'], ['ocult','ocupar','ocasió']], ['orella', ['auricular','orellut'], ['aurora','oral','orenga']],
+      ['vida', ['vital','revitalitzar'], ['vidre','vitrall','evitar']], ['mà', ['manual','manipular','manuscrit'], ['mandra','mania','manta']],
+      ['peu', ['pedal','bípede'], ['pedagog','pedant','pedra']], ['llengua', ['lingüístic','bilingüe'], ['llençol','línia','lliga']],
+      ['poble', ['popular','població','despoblar'], ['pobre','pòlvora','poda']], ['llet', ['làctic','lactant'], ['lacònic','laca','laberint']],
+      ['flor', ['floral','floració'], ['flota','fluor','flotar']], ['temps', ['temporal','contemporani'], ['temple','temptar','témer']],
+    ],
+  };
 
   // Un mateix verb en passat, present i futur (sempre en primera persona)
   const VERBS_CONJUGATS = [
@@ -4219,6 +4458,15 @@ button:disabled{cursor:default}
     {inf:'saltar',   Passat:'vaig saltar',   Present:'salto',   Futur:'saltaré'},
     {inf:'perdre',   Passat:'vaig perdre',   Present:'perdo',   Futur:'perdré'},
   ];
+  // 5è i 6è: [infinitiu, ells en present, nosaltres en present, arrel del futur]. A 5è, regulars.
+  const VERBS_PERSONES = {
+    p5: [['ajudar','ajuden','ajudem','ajudar'], ['pensar','pensen','pensem','pensar'], ['trobar','troben','trobem','trobar'], ['escoltar','escolten','escoltem','escoltar'],
+      ['dormir','dormen','dormim','dormir'], ['llegir','llegeixen','llegim','llegir'], ['perdre','perden','perdem','perdr'], ['córrer','corren','correm','correr'],
+      ['obrir','obren','obrim','obrir'], ['patir','pateixen','patim','patir'], ['sentir','senten','sentim','sentir'], ['treballar','treballen','treballem','treballar']],
+    p6: [['anar','van','anem','anir'], ['fer','fan','fem','far'], ['tenir','tenen','tenim','tindr'], ['poder','poden','podem','podr'], ['voler','volen','volem','voldr'],
+      ['saber','saben','sabem','sabr'], ['dir','diuen','diem','dir'], ['viure','viuen','vivim','viur'], ['beure','beuen','bevem','beur'], ['escriure','escriuen','escrivim','escriur'],
+      ['creure','creuen','creiem','creur'], ['riure','riuen','riem','riur'], ['treure','treuen','traiem','traur'], ['aprendre','aprenen','aprenem','aprendr'], ['conèixer','coneixen','coneixem','coneixer']],
+  };
 
   // Com parlem segons amb qui: registre formal o informal
   const REGISTRE = [
@@ -4281,7 +4529,7 @@ button:disabled{cursor:default}
   // Connectors: [frase, connector, distractors]. Cap distractor no pot donar una
   // frase amb sentit: s'han de llegir totes quatre abans d'afegir-ne cap.
   const CONNECTORS = {
-    basics: [
+    p3: [
       ['Primer ens rentem les mans i ___ seiem a taula.','després',['abans','ahir','però']],
       ['Vam anar a dormir ___ estàvem molt cansats.','perquè',['o','abans','fins que']],
       ['M\'agrada molt nedar, ___ avui l\'aigua és massa freda.','però',['o','abans','fins que']],
@@ -4295,7 +4543,21 @@ button:disabled{cursor:default}
       ['He agafat l\'abric ___ fa molt de fred.','perquè',['o','abans','fins que']],
       ['Això no és un gat, ___ un gos petit.','sinó',['abans','quan','fins que']],
     ],
-    logics: [
+    p4: [
+      ['La Neus llegia ___ el seu germà dibuixava.','mentre',['sinó','o bé','en primer lloc']],
+      ['___, rentem la fruita. Després, la tallem a trossos.','En primer lloc',['Finalment','Per això','En canvi']],
+      ['Vam plantar les llavors i, ___, van sortir les primeres fulles.','al cap d\'uns dies',['en primer lloc','perquè','sinó']],
+      ['Tot estava en silenci. ___, es va sentir un gran tro.','De sobte',['Perquè','Sinó','O bé']],
+      ['Ens vam perdre ___ no portàvem cap mapa.','perquè',['fins que','o bé','sinó']],
+      ['Es va fer fosc, ___ vam encendre els llums.','així que',['sinó','o bé','fins que']],
+      ['Vull anar a la piscina, ___ avui és tancada.','però',['així que','mentre','perquè']],
+      ['No és un peix, ___ un mamífer.','sinó',['mentre','perquè','així que']],
+      ['Vam remar i remar ___ vam arribar a la platja.','fins que',['sinó','mentre','o bé']],
+      ['Podem fer la maqueta amb cartró ___ amb fang.','o bé',['perquè','mentre','fins que']],
+      ['Porta l\'abric ___ no passis fred.','perquè',['però','sinó','mentre']],
+      ['Vam pujar al cim, vam dinar i, ___, vam baixar cap a casa.','finalment',['en primer lloc','perquè','sinó']],
+    ],
+    p5: [
       ['Ha plogut tota la nit; ___, el camí és ple de fang.','per tant',['en canvi','tanmateix','per exemple']],
       ['Al nord hi fa molt de fred; ___, al sud hi fa calor.','en canvi',['per tant','per exemple','és a dir']],
       ['M\'agraden molts esports; ___, el bàsquet i la natació.','per exemple',['per tant','en canvi','tanmateix']],
@@ -4309,25 +4571,55 @@ button:disabled{cursor:default}
       ['Té al·lèrgia als gats; ___, no en pot tenir cap a casa.','per això',['en canvi','per exemple','tanmateix']],
       ['Podem anar-hi a peu o, ___, agafar l\'autobús.','si ho prefereixes',['per tant','és a dir','ja que']],
     ],
+    p6: [
+      ['___ la pluja, el partit es va jugar.','Malgrat',['Gràcies a','A causa de','Segons']],
+      ['Van tallar la carretera ___ la neu.','a causa de',['malgrat','en lloc de','segons']],
+      ['El camí era llarg; ___, ningú no es va queixar.','no obstant això',['per consegüent','és a dir','per exemple']],
+      ['L\'equip no va entrenar gens; ___, va perdre tots els partits.','en conseqüència',['no obstant això','en canvi','per exemple']],
+      ['Cal estalviar aigua. ___, les reserves són molt baixes.','De fet',['En canvi','No obstant això','Si no']],
+      ['___, la ciutat té més serveis; per l\'altra, el poble és més tranquil.','Per una banda',['En conclusió','Tot seguit','Per tant']],
+      ['El museu és gratuït i, ___, obre cada dia.','a més',['no obstant això','en conclusió','en canvi']],
+      ['Hem vist els avantatges i els inconvenients. ___, la proposta ens sembla bona.','En conclusió',['Per exemple','En primer lloc','Si no']],
+      ['T\'ho explicaré ___ no ho diguis a ningú.','sempre que',['tot seguit','ja que','per tant']],
+      ['___ els científics, l\'estiu serà molt sec.','Segons',['Malgrat','En lloc de','Gràcies a']],
+      ['Van canviar la ruta ___ evitar la tempesta.','per tal d\'',['a causa d\'','malgrat','en lloc d\'']],
+      ['___ agafar el cotxe, hi podríem anar amb bicicleta.','En lloc d\'',['A causa d\'','Gràcies a','Segons']],
+    ],
   };
 
   // Tipus de text: [text, tipus]
-  const TIPUS_TEXT = [
-    ['Hi havia una vegada una princesa que vivia en un castell de vidre. Un dia, un drac va trucar a la porta.','Un conte'],
-    ['Fa molts i molts anys, en un bosc encantat, hi vivia un follet que no sabia riure.','Un conte'],
-    ['Vet aquí que una vegada un llop i una guineu es van fer amics. I conte contat, ja s\'ha acabat.','Un conte'],
-    ['Ahir al matí un grup de veïns va rescatar una balena a la platja de Roses. L\'alcaldessa els ha felicitat.','Una notícia'],
-    ['L\'equip del poble guanya el torneig comarcal. El partit, jugat dissabte, va acabar 3 a 2.','Una notícia'],
-    ['La biblioteca municipal va reobrir ahir després de dos anys d\'obres. Hi van assistir més de cent persones.','Una notícia'],
-    ['Ingredients: 3 ous, 200 g de farina i un iogurt. Barregeu-ho tot i enforneu-ho 40 minuts.','Una recepta'],
-    ['Talleu els tomàquets a daus, afegiu-hi oli i sal, i serviu-ho ben fred.','Una recepta'],
-    ['Estimada àvia: Com estàs? Nosaltres tornarem diumenge. Una abraçada molt forta, Laia.','Una carta'],
-    ['Hola, Marc! T\'escric des de Menorca. Aquí fa molt de sol. Records a tothom! Ona','Una carta'],
-    ['La lluna, la pruna, / vestida de dol, / son pare la crida, / sa mare la vol.','Un poema'],
-    ['Plou i fa sol, / canta el rossinyol / dalt de la teulada / tot esperant l\'albada.','Un poema'],
-    ['Els mamífers són animals que alimenten les cries amb llet. La majoria tenen el cos cobert de pèl.','Un text informatiu'],
-    ['Els volcans són obertures de l\'escorça terrestre per on surten lava, cendra i gasos.','Un text informatiu'],
-  ];
+  const TIPUS_TEXT = {
+    p4: [
+      ['Hi havia una vegada una princesa que vivia en un castell de vidre. Un dia, un drac va trucar a la porta.','Un conte'],
+      ['Fa molts i molts anys, en un bosc encantat, hi vivia un follet que no sabia riure.','Un conte'],
+      ['Vet aquí que una vegada un llop i una guineu es van fer amics. I conte contat, ja s\'ha acabat.','Un conte'],
+      ['Ahir al matí un grup de veïns va rescatar una balena a la platja de Roses. L\'alcaldessa els ha felicitat.','Una notícia'],
+      ['L\'equip del poble guanya el torneig comarcal. El partit, jugat dissabte, va acabar 3 a 2.','Una notícia'],
+      ['La biblioteca municipal va reobrir ahir després de dos anys d\'obres. Hi van assistir més de cent persones.','Una notícia'],
+      ['Ingredients: 3 ous, 200 g de farina i un iogurt. Barregeu-ho tot i enforneu-ho 40 minuts.','Una recepta'],
+      ['Talleu els tomàquets a daus, afegiu-hi oli i sal, i serviu-ho ben fred.','Una recepta'],
+      ['Estimada àvia: Com estàs? Nosaltres tornarem diumenge. Una abraçada molt forta, Laia.','Una carta'],
+      ['Hola, Marc! T\'escric des de Menorca. Aquí fa molt de sol. Records a tothom! Ona','Una carta'],
+      ['La lluna, la pruna, / vestida de dol, / son pare la crida, / sa mare la vol.','Un poema'],
+      ['Plou i fa sol, / canta el rossinyol / dalt de la teulada / tot esperant l\'albada.','Un poema'],
+      ['Els mamífers són animals que alimenten les cries amb llet. La majoria tenen el cos cobert de pèl.','Un text informatiu'],
+      ['Els volcans són obertures de l\'escorça terrestre per on surten lava, cendra i gasos.','Un text informatiu'],
+    ],
+    p5: [
+      ['Ahir al matí un tren va quedar aturat dues hores a Manresa per la neu. Cap passatger no va prendre mal.','Una notícia'],
+      ['Neix un linx al Pirineu després de cent anys. Els guardes en van trobar les petjades dimarts.','Una notícia'],
+      ['—Quan vas començar a escalar?<br>—Als set anys, amb la meva mare.<br>—I no et fa por caure?','Una entrevista'],
+      ['—Com se li va acudir la novel·la?<br>—Viatjant amb tren. Sempre escric quan viatjo.','Una entrevista'],
+      ['Connecteu el cable a la pantalla. Premeu el botó vermell durant tres segons i espereu que s\'encengui el llum.','Unes instruccions'],
+      ['Cada jugador agafa set cartes. Comença qui té la més alta. Guanya qui es queda primer sense cartes.','Unes instruccions'],
+      ['El fetge és un òrgan situat a la part dreta de l\'abdomen. Ajuda a netejar la sang i a fer la digestió.','Un text informatiu'],
+      ['L\'Ebre neix a Cantàbria i desemboca a la Mediterrània. És el riu més llarg de la conca mediterrània de la península.','Un text informatiu'],
+      ['Crec que al pati hi hauria d\'haver més arbres. Primer, perquè fan ombra; segon, perquè hi vindrien més ocells.','Un text d\'opinió'],
+      ['Els deures del cap de setmana són massa. Tothom necessita temps per jugar, i per això penso que caldria treure\'ls.','Un text d\'opinió'],
+      ['Dins la fosca, / un grill insistent / cus amb fil d\'argent / la nit tranquil·la.','Un poema'],
+      ['La pluja pica als vidres / i em porta, gota a gota, / el so del mar.','Un poema'],
+    ],
+  };
 
   // Pronoms febles: [frase sencera, frase amb el forat, pronom]. Els verbs comencen
   // amb consonant a posta: així el pronom no s'ha d'apostrofar.
@@ -4351,26 +4643,45 @@ button:disabled{cursor:default}
   };
 
   // Formació de paraules amb prefixos, sufixos i composició
-  const FORMACIO_MOTS = [
-    ['tornar a fer una cosa','refer',['desfer','satisfer','fer']],
-    ['tornar a llegir un text','rellegir',['llegir','llegible','lectura']],
-    ['que no és possible','impossible',['possible','possiblement','possibilitat']],
-    ['que no és legal','il·legal',['legal','legalment','legalitat']],
-    ['que no és regular','irregular',['regular','regularment','regularitat']],
-    ['que no és feliç','infeliç',['feliç','feliçment','felicitat']],
-    ['desfer el que s\'havia cosit','descosir',['cosir','cosidor','cosit']],
-    ['el temps anterior a la història escrita','prehistòria',['història','historiador','històric']],
-    ['una casa petita','caseta',['casalot','casament','casolà']],
-    ['un gos petit','gosset',['gossot','gossera','gosses']],
-    ['un home molt gran','homenàs',['homenet','humanitat','humà']],
-    ['una persona que juga a futbol','futbolista',['futbol','futbolí','futbolístic']],
-    ['una persona que toca el piano','pianista',['piano','futbolista','dentista']],
-    ['que es pot menjar','menjable',['menjador','menjada','desmenjat']],
-    ['un estri per trencar nous','trencanous',['obrellaunes','llevataps','gratacel']],
-    ['un estri per obrir llaunes','obrellaunes',['trencanous','llevataps','paraigua']],
-    ['un edifici molt i molt alt','gratacel',['parallamps','paraigua','trencaclosques']],
-    ['allò que fem servir per no mullar-nos quan plou','paraigua',['parallamps','llevaneus','gratacel']],
-  ];
+  const FORMACIO_MOTS = {
+    p5: [
+      ['tornar a fer una cosa','refer',['desfer','satisfer','fer']],
+      ['tornar a llegir un text','rellegir',['llegir','llegible','lectura']],
+      ['que no és possible','impossible',['possible','possiblement','possibilitat']],
+      ['que no és feliç','infeliç',['feliç','feliçment','felicitat']],
+      ['desfer el que s\'havia cosit','descosir',['cosir','cosidor','cosit']],
+      ['una casa petita','caseta',['casalot','casament','casolà']],
+      ['un gos petit','gosset',['gossot','gossera','gosses']],
+      ['un home molt gran','homenàs',['homenet','humanitat','humà']],
+      ['una persona que juga a futbol','futbolista',['futbol','futbolí','futbolístic']],
+      ['una persona que toca el piano','pianista',['piano','futbolista','dentista']],
+      ['que es pot menjar','menjable',['menjador','menjada','desmenjat']],
+      ['un estri per trencar nous','trencanous',['obrellaunes','llevataps','gratacel']],
+      ['un estri per obrir llaunes','obrellaunes',['trencanous','llevataps','paraigua']],
+      ['allò que fem servir per no mullar-nos quan plou','paraigua',['parallamps','llevaneus','gratacel']],
+      ['tornar a omplir','reomplir',['omplir','omplert','buidar']],
+      ['que no es veu','invisible',['visible','visió','visualment']],
+      ['que no s\'acaba mai','infinit',['final','finalment','finalitat']],
+    ],
+    p6: [
+      ['que no és legal','il·legal',['legal','legalment','legalitat']],
+      ['que no és regular','irregular',['regular','regularment','regularitat']],
+      ['el temps anterior a la història escrita','prehistòria',['història','historiador','històric']],
+      ['un edifici molt i molt alt','gratacel',['parallamps','paraigua','trencaclosques']],
+      ['que passa entre dos països o més','internacional',['nacional','nacionalitat','nació']],
+      ['que no es pot creure','increïble',['creïble','creient','creença']],
+      ['que té poca experiència','inexperta',['experta','experiència','experimentada']],
+      ['allò que frena la caiguda quan saltes d\'un avió','paracaigudes',['parallamps','paravent','parasol']],
+      ['tan petit que no es veu a ull nu','microscòpic',['telescòpic','gegantí','periscopi']],
+      ['que és o que va per sota l\'aigua del mar','submarí',['marítim','mariner','marinada']],
+      ['la persona que estudia els éssers vius','biòleg',['geòleg','psicòleg','biografia']],
+      ['la història de la vida d\'una persona','biografia',['biologia','geografia','bibliografia']],
+      ['que parla dues llengües','bilingüe',['trilingüe','lingüista','bípede']],
+      ['un estri per treure taps','llevataps',['obrellaunes','trencanous','tapadora']],
+      ['posar en llibertat','alliberar',['llibertat','lliure','lliurement']],
+      ['una màquina que treu la neu de la carretera','llevaneus',['nevada','nevera','paraigua']],
+    ],
+  };
 
   // Mots amb dos significats
   const POLISEMIA = [
@@ -4565,42 +4876,36 @@ button:disabled{cursor:default}
     };
   }
 
-  function genSinonimsF(nOpts){
+  // Parella d'un banc per curs, i les opcions dolentes: de la mateixa classe de mot, una com a
+  // molt de cada parella, i cap que també es pogués defensar (NO_JUNTS).
+  function triaParella(banc, nDolentes){
+    const classes = Object.values(banc);
+    const classe = pick(classes.flatMap(c=>c.map(()=>c))); // totes les parelles surten igual
+    const parella = pick(classe);
+    const [a,b] = shuffle(parella);
+    const dolentes = shuffle(classe.filter(p=>p!==parella)).map(p=>pick(p))
+      .filter(x=>!NO_JUNTS.some(([q,no])=>q===a && no===x)).slice(0, nDolentes);
+    return { a, b, dolentes };
+  }
+
+  function genSinonimsF(curs){
     return function(){
-      const [a,b] = shuffle(pick(SINONIMS));
-      const distractors = new Set();
-      let guard = 0;
-      while(distractors.size < nOpts-1 && guard<100){
-        const cand = (state.level>=3 && distractors.size===0)
-          ? pick(pick(SINONIMS.filter(p=>!p.includes(a) && !p.includes(b))))
-          : pick(MOTS).mot;
-        // "nena" també valdria com a sinònim d'"infant"
-        const massaSemblant = cand==='nena' && (a==='infant' || b==='infant');
-        if(cand!==a && cand!==b && !massaSemblant) distractors.add(cand);
-        guard++;
-      }
+      const { a, b, dolentes } = triaParella(SINONIMS[curs], 3);
       return { type:'sinonims', label:'Sinònims 🟰',
         question:`Quina paraula vol dir el mateix que ${a.toUpperCase()}?`,
         visualHTML:'',
-        options: shuffle([b, ...distractors]),
+        options: shuffle([b, ...dolentes]),
         answer: b };
     };
   }
 
-  function genAntonimsF(nOpts){
+  function genAntonimsF(curs){
     return function(){
-      const [a,b] = shuffle(pick(ANTONIMS));
-      const distractors = new Set();
-      let guard = 0;
-      while(distractors.size < nOpts-1 && guard<100){
-        const cand = pick(MOTS).mot;
-        if(cand!==a && cand!==b) distractors.add(cand);
-        guard++;
-      }
+      const { a, b, dolentes } = triaParella(ANTONIMS[curs], 3);
       return { type:'antonims', label:'Contraris ↔️',
         question:`Quina paraula és el contrari de ${a.toUpperCase()}?`,
         visualHTML:'',
-        options: shuffle([b, ...distractors]),
+        options: shuffle([b, ...dolentes]),
         answer: b };
     };
   }
@@ -4635,20 +4940,38 @@ button:disabled{cursor:default}
     };
   }
 
-  function genCategoriaF(){
+  // 3r: la paraula sola. De 4t a 6è, subratllada dins d'una frase, i cada curs amb més classes
+  // (3r-4t: nom, verb, adjectiu i determinant; 5è-6è: també adverbi i pronom).
+  function genCategoriaF(curs){
+    const SEP = / /, MARCA = /^(.+)\/([NVADBP])(\W*)$/;
+    const marcades = curs==='p3' ? [] : CATEGORIES[curs].flatMap(frase=>{
+      const trossos = frase.split(SEP).map(t=>{ const m = t.match(MARCA); return m ? { mot:m[1], classe:m[2], cua:m[3] } : { mot:t, cua:'' }; });
+      return trossos.map((t,i)=>({ trossos, i, mot:t.mot, classe:t.classe })).filter(x=>x.classe);
+    });
+    const classes = Array.from(new Set(marcades.map(x=>x.classe)));
     return function(){
-      const [mot, cat] = pick(CATEGORIES);
+      if(curs==='p3'){
+        const [mot, cat] = pick(CATEGORIES.p3);
+        return { type:'gramatica', label:'Quina mena de paraula? 🧩',
+          question:`Què és la paraula ${mot.toUpperCase()}?`,
+          visualHTML:`<div class="visual-row"><span class="num-card">${mot}</span></div>`,
+          options: shuffle(['Un nom','Un verb','Un adjectiu']),
+          answer: cat };
+      }
+      const classe = pick(classes); // primer la classe: si no, gairebé tot serien noms
+      const x = pick(marcades.filter(m=>m.classe===classe));
+      const answer = CLASSES_MOT[classe];
       return { type:'gramatica', label:'Quina mena de paraula? 🧩',
-        question:`Què és la paraula ${mot.toUpperCase()}?`,
-        visualHTML:`<div class="visual-row"><span class="num-card">${mot}</span></div>`,
-        options: shuffle(['Un nom','Un verb','Un adjectiu']),
-        answer: cat };
+        question:'Què és la paraula subratllada?',
+        visualHTML: textHTML(x.trossos.map((t,i)=> (i===x.i ? `<u class="marcada">${t.mot}</u>` : t.mot)+t.cua).join(' ')),
+        options: shuffle([answer, ...shuffle(classes.filter(c=>c!==classe)).slice(0,3).map(c=>CLASSES_MOT[c])]),
+        answer };
     };
   }
 
-  function genTempsVerbalF(){
+  function genTempsVerbalF(curs){
     return function(){
-      const [frase, temps] = pick(VERBS_TEMPS);
+      const [frase, temps] = pick(VERBS_TEMPS[curs]);
       return { type:'verbs', label:'Quan passa? ⏳',
         question:`«${frase}» — quan passa?`,
         visualHTML:'',
@@ -4657,22 +4980,22 @@ button:disabled{cursor:default}
     };
   }
 
-  function genAccentsF(){
+  function genAccentsF(curs){
     return function(){
-      const tipus = pick(Object.keys(ACCENTS));
-      const mot = pick(ACCENTS[tipus]);
+      const tipus = pick(Object.keys(ACCENTS[curs]));
+      const mot = pick(ACCENTS[curs][tipus]);
       return { type:'accents', label:'El cop de veu 🎯',
         question:`Com és la paraula ${mot.toUpperCase()}?`,
         visualHTML:`<div class="visual-row"><span class="num-card">${mot}</span></div>`,
-        options: shuffle(Object.keys(ACCENTS)),
+        options: shuffle(Object.keys(ACCENTS[curs])),
         answer: tipus };
     };
   }
 
-  function genFrasesFetesF(nOpts){
+  function genFrasesFetesF(curs){
     return function(){
-      const [feta, significat] = pick(FRASES_FETES);
-      const altres = shuffle(FRASES_FETES.filter(f=>f[0]!==feta)).slice(0, nOpts-1).map(f=>f[1]);
+      const [feta, significat] = pick(FRASES_FETES[curs]);
+      const altres = shuffle(FRASES_FETES[curs].filter(f=>f[0]!==feta)).slice(0, 3).map(f=>f[1]);
       return { type:'frasesfetes', label:'Frases fetes 💬',
         question:`Què vol dir «${feta}»?`,
         visualHTML:'',
@@ -4876,10 +5199,9 @@ button:disabled{cursor:default}
   }
 
   // Comprensió lectora
-  function genComprensioF(nomesLlargs){
+  function genComprensioF(curs){
     return function(){
-      const pool = COMPRENSIO.filter(c=> nomesLlargs ? c.llarg : true);
-      const c = pick(pool.length ? pool : COMPRENSIO);
+      const c = pick(COMPRENSIO[curs]);
       return { type:'comprensio', label:'Llegim i entenem 📖',
         question: c.pregunta,
         visualHTML:`<div class="visual-row"><div class="per-llegir">${c.text}</div></div>`,
@@ -4889,12 +5211,13 @@ button:disabled{cursor:default}
   }
 
   // Quina paraula és de la família de...
-  function genDerivatsF(){
+  function genDerivatsF(curs){
     return function(){
-      const [arrel, derivats] = pick(FAMILIES);
+      const [arrel, derivats, falsos] = pick(FAMILIES[curs]);
       const answer = pick(derivats);
-      const totsDerivats = new Set(FAMILIES.flatMap(f=>f[1]).concat(FAMILIES.map(f=>f[0])));
-      const dolents = shuffle(MOTS.map(m=>m.mot).filter(x=>!totsDerivats.has(x))).slice(0,3);
+      // de MOTS, res que comenci com l'arrel ni que sigui parent d'alguna altra
+      const parents = new Set(FAMILIES[curs].flatMap(f=>[f[0], ...f[1]]));
+      const dolents = falsos || shuffle(MOTS.map(m=>m.mot).filter(x=>!parents.has(x) && x.slice(0,3)!==arrel.slice(0,3))).slice(0,3);
       return { type:'sinonims', label:'Família de paraules 👨‍👩‍👧',
         question:`Quina paraula és de la família de ${arrel.toUpperCase()}?`,
         visualHTML:'',
@@ -4904,10 +5227,10 @@ button:disabled{cursor:default}
   }
 
   // Endevina el mot per la definició
-  function genDefinicioF(){
+  function genDefinicioF(curs){
     return function(){
-      const [definicio, mot] = pick(DEFINICIONS);
-      const dolents = shuffle(DEFINICIONS.filter(d=>d[1]!==mot)).slice(0,3).map(d=>d[1]);
+      const [definicio, mot] = pick(DEFINICIONS[curs]);
+      const dolents = shuffle(DEFINICIONS[curs].filter(d=>d[1]!==mot)).slice(0,3).map(d=>d[1]);
       return { type:'lectura', label:'Quina paraula és? 🔍',
         question:`${definicio}. Quina paraula és?`,
         visualHTML:'',
@@ -4917,16 +5240,30 @@ button:disabled{cursor:default}
   }
 
   // Posa el verb en passat, present o futur
-  function genConjugacioF(){
+  // 4t: parlant de mi. 5è: ells o nosaltres, amb verbs regulars. 6è: el mateix amb irregulars.
+  function genConjugacioF(curs){
     return function(){
-      const v = pick(VERBS_CONJUGATS);
       const temps = pick(['Passat','Present','Futur']);
-      const answer = v[temps];
-      const dolents = ['Passat','Present','Futur'].filter(t=>t!==temps).map(t=>v[t]);
+      if(curs==='p4'){
+        const v = pick(VERBS_CONJUGATS);
+        const dolents = ['Passat','Present','Futur'].filter(t=>t!==temps).map(t=>v[t]);
+        return { type:'verbs', label:'Conjuguem 🕰️',
+          question:`Com dic el verb ${v.inf.toUpperCase()} en ${temps.toLowerCase()}, parlant de mi?`,
+          visualHTML:`<div class="visual-row"><span class="num-card">jo ___</span></div>`,
+          options: shuffle([v[temps], ...dolents]),
+          answer: v[temps] };
+      }
+      const [inf, ells, nosaltres, futur] = pick(VERBS_PERSONES[curs]);
+      const formes = {
+        ells: { Passat:`van ${inf}`, Present:ells, Futur:`${futur}an` },
+        nosaltres: { Passat:`vam ${inf}`, Present:nosaltres, Futur:`${futur}em` },
+      };
+      const [qui, altra] = shuffle(['ells','nosaltres']);
+      const answer = formes[qui][temps];
       return { type:'verbs', label:'Conjuguem 🕰️',
-        question:`Com dic el verb ${v.inf.toUpperCase()} en ${temps.toLowerCase()}, parlant de mi?`,
-        visualHTML:`<div class="visual-row"><span class="num-card">jo ___</span></div>`,
-        options: shuffle([answer, ...dolents]),
+        question:`Com es diu el verb ${inf.toUpperCase()} en ${temps.toLowerCase()} amb «${qui}»?`,
+        visualHTML:`<div class="visual-row"><span class="num-card">${qui} ___</span></div>`,
+        options: shuffle([...Object.values(formes[qui]), formes[altra][temps]]),
         answer };
     };
   }
@@ -5040,9 +5377,9 @@ button:disabled{cursor:default}
   }
 
   // 3r-6è: el connector que lliga les idees
-  function genConnectorF(grup){
+  function genConnectorF(curs){
     return function(){
-      const [frase, answer, dolents] = pick(CONNECTORS[grup]);
+      const [frase, answer, dolents] = pick(CONNECTORS[curs]);
       return { type:'connectors', label:'Lliguem idees 🔗',
         question:'Què hi falta, per lligar bé la frase?',
         visualHTML: textHTML(frase),
@@ -5052,10 +5389,10 @@ button:disabled{cursor:default}
   }
 
   // 4t-6è: quina mena de text és
-  function genTipusTextF(){
+  function genTipusTextF(curs){
     return function(){
-      const [text, answer] = pick(TIPUS_TEXT);
-      const tipus = Array.from(new Set(TIPUS_TEXT.map(t=>t[1])));
+      const [text, answer] = pick(TIPUS_TEXT[curs]);
+      const tipus = Array.from(new Set(TIPUS_TEXT[curs].map(t=>t[1])));
       return { type:'comprensio', label:'Quina mena de text és? 📰',
         question:'Quina mena de text és aquest?',
         visualHTML: textHTML(text.replace(/ \/ /g,'<br>')),
@@ -5078,9 +5415,9 @@ button:disabled{cursor:default}
   }
 
   // 5è-6è: prefixos, sufixos i mots compostos
-  function genFormacioMotsF(){
+  function genFormacioMotsF(curs){
     return function(){
-      const [significat, answer, dolentes] = pick(FORMACIO_MOTS);
+      const [significat, answer, dolentes] = pick(FORMACIO_MOTS[curs]);
       return { type:'formacio', label:'Fem paraules noves 🧱',
         question:`Quina paraula vol dir «${significat}»?`,
         visualHTML:'',
@@ -6180,72 +6517,73 @@ button:disabled{cursor:default}
       genMajusculesF(true),
     ],
     p3: [
-      genSinonimsF(4),
-      genAntonimsF(4),
+      genSinonimsF('p3'),
+      genAntonimsF('p3'),
       genTocaCampF(),
       genOrtografiaF([['basica'],['digrafs'],['digrafs']]),
       genOrdreAlfF(4),
-      genCategoriaF(),
+      genCategoriaF('p3'),
       genOrdenaFraseF(['curtes','mitjanes','mitjanes']),
-      genComprensioF(false),
+      genComprensioF('p3'),
       genApostrofCurtF(),
-      genDerivatsF(),
+      genDerivatsF('p3'),
       genOrdenaFraseTocantF(['mitjanes','mitjanes','llargues']),
       genPuntuacioF(),
-      genConnectorF('basics'),
+      genConnectorF('p3'),
     ],
     p4: [
-      genTempsVerbalF(),
+      genTempsVerbalF('p4'),
       genOrtografiaF([['basica','digrafs'],['digrafs'],['digrafs']]),
-      genAccentsF(),
-      genSinonimsF(4),
-      genAntonimsF(4),
-      genCategoriaF(),
+      genAccentsF('p4'),
+      genSinonimsF('p4'),
+      genAntonimsF('p4'),
+      genCategoriaF('p4'),
       genOrdenaFraseTocantF(['mitjanes','llargues','llargues']),
       genTocaCampF(),
-      genComprensioF(false),
-      genDefinicioF(),
-      genConjugacioF(),
-      genDerivatsF(),
-      genConnectorF('basics'),
-      genTipusTextF(),
+      genComprensioF('p4'),
+      genDefinicioF('p4'),
+      genConjugacioF('p4'),
+      genDerivatsF('p4'),
+      genConnectorF('p4'),
+      genTipusTextF('p4'),
     ],
     p5: [
       genOrtografiaF([['bv','sc'],['gjx','sc'],['gjx','sc','accents']]),
       genApostrofF(),
-      genAccentsF(),
-      genFrasesFetesF(4),
-      genCategoriaF(),
-      genSinonimsF(4),
-      genAntonimsF(4),
+      genAccentsF('p5'),
+      genFrasesFetesF('p5'),
+      genCategoriaF('p5'),
+      genSinonimsF('p5'),
+      genAntonimsF('p5'),
       genOrdenaFraseTocantF(['mitjanes','llargues','llargues']),
-      genTempsVerbalF(),
-      genConjugacioF(),
-      genComprensioF(true),
-      genDefinicioF(),
-      genDerivatsF(),
+      genTempsVerbalF('p5'),
+      genConjugacioF('p5'),
+      genComprensioF('p5'),
+      genDefinicioF('p5'),
+      genDerivatsF('p5'),
       genTocaOrtografiaF([['gjx'],['gjx','accents'],['gjx','accents','sc']]),
-      genConnectorF('logics'),
-      genTipusTextF(),
+      genConnectorF('p5'),
+      genTipusTextF('p5'),
       genPronomF([['determinats'],['determinats'],['determinats']]),
-      genFormacioMotsF(),
+      genFormacioMotsF('p5'),
     ],
     p6: [
       genOrtografiaF([['hd'],['hd','accents'],['hd','accents','gjx']]),
-      genAccentsF(),
-      genFrasesFetesF(4),
-      genTempsVerbalF(),
+      genAccentsF('p6'),
+      genFrasesFetesF('p6'),
+      genTempsVerbalF('p6'),
       genOrdenaFraseTocantF(['llargues','llargues','llargues']),
-      genSinonimsF(4),
-      genAntonimsF(4),
-      genCategoriaF(),
-      genComprensioF(true),
-      genConjugacioF(),
+      genSinonimsF('p6'),
+      genAntonimsF('p6'),
+      genCategoriaF('p6'),
+      genComprensioF('p6'),
+      genConjugacioF('p6'),
       genTocaOrtografiaF([['hd'],['hd','accents'],['hd','accents','gjx']]),
       genRegistreF(),
-      genConnectorF('logics'),
+      genConnectorF('p6'),
+      genDerivatsF('p6'),
       genPronomF([['determinats','enHiHo'],['enHiHo'],['enHiHo']]),
-      genFormacioMotsF(),
+      genFormacioMotsF('p6'),
       genPolisemiaF(),
     ],
   };
@@ -6553,7 +6891,7 @@ button:disabled{cursor:default}
       lletres: [
         [['comprensio'], 'Entendre un text i dir si és un conte, una notícia, una recepta...', 'llegint i triant la resposta', 'Llegir textos'],
         [['ortografia','accents'], 'Lletres dobles com rr o ss, ix, ig, tg i tj, i paraules agudes, planes i esdrúixoles', 'triant la paraula ben escrita o com és', 'Ortografia i accents'],
-        [['verbs','gramatica'], 'Passat, present i futur, i noms, verbs i adjectius', 'triant entre 3 opcions', 'Verbs i gramàtica'],
+        [['verbs','gramatica'], 'Passat, present i futur, i noms, verbs, adjectius i determinants', 'triant entre 3 o 4 opcions', 'Verbs i gramàtica'],
         [['sinonims','antonims','intrus','lectura'], 'Sinònims, contraris, famílies de paraules, paraules del mateix tema i definicions', 'triant la paraula o tocant totes les que toquen', 'Sinònims i contraris'],
         [['frases','connectors'], 'Ordenar frases i lligar-les amb perquè, però, després...', 'tocant les paraules en ordre o triant la que falta', 'Frases i connectors'],
       ],
@@ -6578,7 +6916,7 @@ button:disabled{cursor:default}
       lletres: [
         [['comprensio'], 'Entendre textos més llargs, deduir el que no diuen i reconèixer quina mena de text són', 'llegint i triant la resposta', 'Llegir textos'],
         [['ortografia','accents'], 'La b i la v, la g i la j, els sons de la essa (s, ss, c, ç, z), la l·l i els accents', 'triant o tocant totes les paraules ben escrites', 'Ortografia i accents'],
-        [['gramatica','verbs'], 'Noms, verbs i adjectius, conjugar verbs, l\'apòstrof (el, la o l\') i pronoms (el, la, els, les)', 'triant la paraula que toca', 'Verbs i pronoms'],
+        [['gramatica','verbs'], 'Noms, verbs, adverbis..., conjugar verbs, l\'apòstrof (el, la o l\') i pronoms (el, la, els, les)', 'triant la paraula que toca', 'Verbs i pronoms'],
         [['sinonims','antonims','formacio','lectura','frasesfetes'], 'Sinònims, contraris, definicions, frases fetes i paraules que en formen d\'altres', 'triant el significat o la paraula', 'El significat'],
         [['frases','connectors'], 'Ordenar frases llargues i lligar idees (per tant, en canvi...)', 'tocant les paraules en ordre o triant les que falten', 'Frases i connectors'],
       ],
@@ -6602,8 +6940,8 @@ button:disabled{cursor:default}
       lletres: [
         [['comprensio'], 'Entendre textos llargs i deduir el que no diuen', 'llegint i triant la resposta', 'Llegir textos'],
         [['ortografia','accents'], 'La h, la dièresi, els accents, i la g i la j', 'triant o tocant totes les paraules ben escrites', 'Ortografia i accents'],
-        [['gramatica','verbs'], 'Noms, verbs i adjectius, conjugar verbs i pronoms (en, hi, ho)', 'triant la paraula que toca', 'Verbs i pronoms'],
-        [['sinonims','antonims','formacio','frasesfetes'], 'Sinònims, contraris, frases fetes i paraules amb dos significats', 'triant el significat o la paraula', 'El significat'],
+        [['gramatica','verbs'], 'Totes les classes de paraules, també els pronoms, conjugar verbs irregulars, i en, hi i ho', 'triant la paraula que toca', 'Verbs i pronoms'],
+        [['sinonims','antonims','formacio','frasesfetes'], 'Sinònims, contraris, famílies de paraules, frases fetes i paraules amb dos significats', 'triant el significat o la paraula', 'El significat'],
         [['frases','connectors','registre'], 'Ordenar frases llargues, lligar idees, i llenguatge formal o informal', 'tocant les paraules en ordre o triant', 'Frases i registre'],
       ],
       musica: [

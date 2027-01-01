@@ -62,7 +62,7 @@ function carregaJoc() {
   if (!script.includes(ancora)) throw new Error('index.html ha canviat: no trobo l\'àncora de l\'init');
   const codi = script.replace(
     ancora,
-    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound, MOTS, RIMES, FRASES, soInicial, primeraLletra,\n    genRobotF, genIgualtatF, genBalancaBlocsF, genCoordenadesF, genCompletaCompasF, genValorXifraF, genCanviF, genSectorsF, genAtzarF, genFraccioF, genArrodonirF, genRestaVisualF, genDivF, genMitjanaF, genCalendariF, genSoInicialF, genComptaMotsF, genModaF, genOrdinalF, genOpTeclatF, QUE_ES_TREBALLA, queEsTreballaHTML,\n    startGame, triaArea, showProfileScreen, resetProgress, lletraDe, esLiteral, openBlockEnd, handleAnswer, newRound, comencaRepas, temesDe, comVa, practicaDe, repasDe, rondaDe, clauSetmana, llegeixCopia, TROBALLES};\n' + ancora
+    '  globalThis.__JOC = {GENS, GENS_LLETRES, GENS_MUSICA, TYPE_LABELS, state, renderRound, MOTS, RIMES, FRASES, soInicial, primeraLletra,\n    genRobotF, genIgualtatF, genBalancaBlocsF, genCoordenadesF, genCompletaCompasF, genValorXifraF, genCanviF, genSectorsF, genAtzarF, genFraccioF, genArrodonirF, genRestaVisualF, genDivF, genMitjanaF, genCalendariF, genSoInicialF, genComptaMotsF, genModaF, genOrdinalF, genOpTeclatF, QUE_ES_TREBALLA, queEsTreballaHTML,\n    startGame, triaArea, showProfileScreen, resetProgress, lletraDe, esLiteral, openBlockEnd, handleAnswer, newRound, comencaRepas, temesDe, comVa, practicaDe, repasDe, rondaDe, clauSetmana, llegeixCopia, TROBALLES,\n    BANCS:{SINONIMS, ANTONIMS, CATEGORIES, FAMILIES, COMPRENSIO, DEFINICIONS, CONNECTORS, ACCENTS, FRASES_FETES, FORMACIO_MOTS, VERBS_TEMPS, VERBS_PERSONES, TIPUS_TEXT}, NO_JUNTS};\n' + ancora
   );
 
   const elements = new Map();
@@ -793,5 +793,60 @@ describe('el quadern, «Tornem-hi» i «Tria un tema»', () => {
     for (const dolent of ['hola', '[]', '{}', copia([]), copia([null]), copia([{ name: 'X', curs: 'p9' }]), copia([{ name: 7, curs: 'p1' }])]) expect(j.llegeixCopia(dolent), dolent).toBe(null);
     const rar = net(j.llegeixCopia(copia([{ name: 'Un nom llarguíssim de debò', curs: 'p1', avatar: '<img>', stars: -3, level: 99, lletra: 'x', history: [{ type: '<b>', area: 'mates' }, { type: 'suma', area: 'x' }, 3], practica: { p1: { mates: { suma: [5, 9, 'a1b0'], constructor: [1, 1, '1'] } } }, repas: [{ curs: 'p1', area: 'mates', tipus: 'no' }], setmanes: { '<i>': 3 } }])))[0];
     expect(rar).toEqual({ name: 'Un nom llarguís', avatar: '🦊', curs: 'p1', stars: 0, level: 3, bestLevel: 1, nivells: {}, history: [], practica: { p1: { mates: { suma: [5, 5, '10'] } } }, setmanes: {}, repas: [] });
+  });
+});
+
+// ---------- Bancs de llengua per curs (3r a 6è) ----------
+describe('els bancs de llengua són diferents a cada curs', () => {
+  const B = joc.BANCS;
+  // què identifica cada entrada: la parella, la pregunta, la frase...
+  const clau = {
+    SINONIMS: (p) => p.slice().sort().join('='), ANTONIMS: (p) => p.slice().sort().join('='), COMPRENSIO: (c) => c.text,
+    DEFINICIONS: (d) => d[1], FORMACIO_MOTS: (f) => f[1],
+  };
+  const entrades = (nom, curs) => {
+    const b = B[nom][curs];
+    const llista = Array.isArray(b) ? b : Object.values(b).flat();
+    return llista.map((e) => (nom === 'FAMILIES' ? e[1] : [(clau[nom] || ((x) => (Array.isArray(x) ? x[0] : x)))(e)])).flat();
+  };
+
+  it('cap entrada no es repeteix, ni dins d\'un curs ni entre cursos, i n\'hi ha prou', () => {
+    for (const nom of Object.keys(B)) {
+      const tot = Object.keys(B[nom]).flatMap((c) => entrades(nom, c));
+      expect(tot.filter((x, i) => tot.indexOf(x) !== i), nom).toEqual([]);
+      for (const c of Object.keys(B[nom])) expect(entrades(nom, c).length, `${nom} ${c}`).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  it('cada curs fa servir només el seu banc', () => {
+    for (const c of ['p3', 'p4', 'p5', 'p6']) {
+      const seves = new Set(Object.values(B.SINONIMS[c]).flat(2).concat(Object.values(B.ANTONIMS[c]).flat(2)));
+      for (const r of [1, 2, 3].flatMap((n) => joc.GENS_LLETRES[c].flatMap((g) => rondes(g, n, 120)))) {
+        if (/^(Sinònims|Contraris)/.test(r.label)) for (const o of r.options) expect(seves.has(o), `${c}: ${o}`).toBe(true);
+        if (r.type === 'sinonims' || r.type === 'antonims') expect(new Set(r.options).size).toBe(4);
+      }
+    }
+  });
+
+  it('a sinònims i contraris, cap opció dolenta no és també bona', () => {
+    for (const [nom, label] of [['SINONIMS', /^Sinònims/], ['ANTONIMS', /^Contraris/]]) for (const c of ['p3', 'p4', 'p5', 'p6']) {
+      const parelles = Object.values(B[nom][c]).flat();
+      for (const r of joc.GENS_LLETRES[c].flatMap((g) => rondes(g, 2, 300)).filter((x) => label.test(x.label))) {
+        const q = r.question.match(/ (?:que|de) ([^?]+)\?$/)[1].toLowerCase();
+        const bones = r.options.filter((o) => parelles.some((p) => p.includes(q) && p.includes(o) && o !== q));
+        expect(bones, r.question).toEqual([r.answer]);
+        for (const [a, no] of joc.NO_JUNTS) if (a === q) expect(r.options, r.question).not.toContain(no);
+      }
+    }
+  });
+
+  it('les classes de paraules van per cicles: adverbi i pronom, només a 5è i 6è', () => {
+    const classes = (c) => new Set(joc.GENS_LLETRES[c].flatMap((g) => rondes(g, 1, 200)).filter((r) => /^Quina mena de paraula/.test(r.label)).flatMap((r) => r.options));
+    expect([...classes('p3')].sort()).toEqual(['Un adjectiu', 'Un nom', 'Un verb']);
+    expect([...classes('p4')].sort()).toEqual(['Un adjectiu', 'Un determinant', 'Un nom', 'Un verb']);
+    expect(classes('p5')).toContain('Un adverbi'); expect(classes('p5')).not.toContain('Un pronom'); expect(classes('p6')).toContain('Un pronom');
+    for (const c of ['p4', 'p5', 'p6']) for (const r of joc.GENS_LLETRES[c].flatMap((g) => rondes(g, 1, 100)).filter((x) => /subratllada/.test(x.question))) {
+      expect((r.visualHTML.match(/<u /g) || []).length).toBe(1); expect(r.visualHTML.replace(/<[^>]*>/g, '')).not.toMatch(/\//);
+    }
   });
 });

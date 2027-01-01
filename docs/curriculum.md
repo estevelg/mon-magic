@@ -178,12 +178,24 @@ Ho comprova `test/generadors.test.js`. El que es va trobar del revés i com ha q
 | Superior, música | Reconèixer el compàs d'oïda era a 5è; 6è només llegia el número de dalt | 6è també el reconeix d'oïda |
 | Salts | I3 demanava l'última lletra, també consonants, i I4 no; 1r no tocava les paraules per síl·labes com I5; 3r i 4t triaven l'intrús quan 2n ja tocava tot el grup; 3r i 4t deien si una melodia puja o baixa, com a I4; 5è comparava fraccions al nivell 3, com 4t al nivell 1, i no conjugava verbs | Corregit |
 
-**Iguals als dos cursos**, perquè fan servir el mateix banc o el mateix so i graduar-los vol
-contingut nou: gènere, plural i rimes (1r-2n); sinònims, contraris, famílies de paraules, noms i
-verbs, comprensió i connectors (3r-4t i 5è-6è); frases fetes, accents i formació de paraules
-(5è-6è); instruments, cançons, ritmes i fort o fluix (1r-2n); cobla, veus, silencis i compassos
-(3r-4t); intervals, escala, textura, compositors i formes (5è-6è); coordenades i problemes de
-dues operacions (5è-6è).
+**Bancs de llengua per curs** (1-1-2027). De 3r a 6è, cada curs té les seves paraules, frases i
+textos. El que entra a cada cicle surt de les orientacions del Departament:
+
+| | 3r-4t | 5è-6è |
+|---|---|---|
+| Classes de paraules | Nom, verb, adjectiu, determinant | També adverbi i pronom |
+| Formació de paraules | Derivades amb prefixos i sufixos | També compostes |
+| Significat | Sinònims i contraris | Sinònims i contraris segons el context, homonímia |
+| Verbs | Formes verbals | Formes verbals: persones i temps |
+| Accents | Inici: aguda, plana, esdrúixola | Accentuació |
+| Textos | Contes, notícies, receptes, cartes | També entrevistes, instruccions i opinió |
+
+Quines paraules van a cada curs és criteri nostre: de les més usuals a les que ho són menys.
+
+**Iguals als dos cursos** encara, perquè graduar-los vol contingut nou: gènere, plural i rimes
+(1r-2n); instruments, cançons, ritmes i fort o fluix (1r-2n); paraules del mateix tema i els
+dígrafs (3r-4t); cobla, veus, silencis i compassos (3r-4t); intervals, escala, textura,
+compositors i formes (5è-6è); coordenades i problemes de dues operacions (5è-6è).
 
 ## Què queda fora
 
