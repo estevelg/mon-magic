@@ -250,6 +250,46 @@ describe('els formats de resposta nous es poden respondre', () => {
     expect(joc.elements.get('feedback').className, `feedback: ${joc.elements.get('feedback').textContent}`).toContain('good');
   });
 
+  // Amb peces repetides (P, P, P), cada toc ha de comptar encara que les peces diguin el mateix
+  it('tria múltiple: a tots els cursos i àrees, tocar totes les bones és un encert', () => {
+    const feedback = joc.elements.get('feedback');
+    let repetides = 0;
+    for (const [area, mapa] of Object.entries(AREES)) for (const curs of CURSOS) for (const nivell of [1, 2, 3]) for (const gen of mapa[curs]) {
+      for (let k = 0; k < 10; k++) {
+        joc.state.level = nivell;
+        const r = gen();
+        if (r.format !== 'multi') break;
+        const on = `${area} ${curs}: ${r.question} [${r.items}]`;
+        const bones = r.answer.split('|');
+        if (new Set(bones).size < bones.length) repetides++;
+        const toca = (quines) => {
+          const [fitxes, confirma] = pinta(r).children;
+          const triades = fitxes.children.filter((f) => bones.includes(f.textContent)).slice(0, quines);
+          triades.forEach((f) => f.click());
+          triades.forEach((f) => expect(f.classList.contains('triada'), on).toBe(true));
+          expect(confirma.disabled, on).toBe(false);
+          confirma.click();
+        };
+        toca(bones.length);
+        expect(feedback.className, on).toContain('good');
+        toca(bones.length - 1);
+        expect(feedback.className, on).toContain('bad');
+        expect(feedback.textContent, on).toContain(`N'has trobat ${bones.length - 1} de ${bones.length}.`);
+      }
+    }
+    expect(repetides, 'cap ronda amb peces repetides').toBeGreaterThan(0);
+  });
+
+  it('tria múltiple: tornar a tocar una peça repetida treu aquella i prou', () => {
+    const [fitxes, confirma] = pinta({ type: 'lletres', label: '', question: '', format: 'multi', items: ['P', 'S', 'P', 'P'], answer: 'P|P|P', answerText: 'les 3 lletres P' }).children;
+    const [p1, s, p2, p3] = fitxes.children;
+    [p1, s, p2, p3, p2, s].forEach((f) => f.click());
+    expect([p1, s, p2, p3].map((f) => f.classList.contains('triada'))).toEqual([true, false, false, true]);
+    p2.click();
+    confirma.click();
+    expect(joc.elements.get('feedback').className).toContain('good');
+  });
+
   it('tocar el dibuix: a infantil no surt cap lletra A o B a les comparacions, i el dibuix bo és el que toca', () => {
     const mides = { '🚂': /🚃/gu };
     for (const curs of ['i3', 'i4', 'i5']) {

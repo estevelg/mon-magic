@@ -7148,15 +7148,15 @@ button:disabled{cursor:default}
   function clauMulti(llista){ return llista.map(String).slice().sort().join('|'); }
 
   function renderMulti(r, grid){
-    const triades = [];
+    const triades = []; // els botons, no el que hi diu: hi pot haver peces repetides (P, P, P)
     const fitxes = document.createElement('div');
     fitxes.className = 'fitxes';
     r.items.forEach(item=>{
       const btn = botoResposta(item, 'fitxa');
       btn.onclick = ()=>{
-        const i = triades.indexOf(item);
+        const i = triades.indexOf(btn);
         if(i>=0){ triades.splice(i,1); btn.classList.remove('triada'); }
-        else { triades.push(item); btn.classList.add('triada'); }
+        else { triades.push(btn); btn.classList.add('triada'); }
         confirma.disabled = triades.length===0;
       };
       fitxes.appendChild(btn);
@@ -7166,7 +7166,7 @@ button:disabled{cursor:default}
     confirma.className = 'boto';
     confirma.textContent = 'Ja està!';
     confirma.disabled = true;
-    confirma.onclick = ()=> handleAnswer(clauMulti(triades), null);
+    confirma.onclick = ()=> handleAnswer(clauMulti(triades.map(b=>b.textContent)), null);
     grid.appendChild(confirma);
     encaixa(grid, ['lliure', 'lliure petit']);
   }
@@ -7328,18 +7328,26 @@ button:disabled{cursor:default}
     c.setAttribute('aria-label', `Pregunta ${Math.min(state.blockAnswered+(nou?0:1), state.total)} de ${state.total}`);
   }
 
-  // En acabar es veu quina era la resposta bona, sigui quin sigui el format
+  // En acabar es veu quina era la resposta bona, sigui quin sigui el format. A la tria múltiple,
+  // la marca ✓ només va a les que s'han tocat: les que faltaven queden en verd, sense marca.
   function ensenyaBona(r, btn, correct){
     if(btn && !correct) btn.classList.add('meva');
     const bones = r.format==='multi' ? String(r.answer).split('|') : [String(r.answer)];
     document.querySelectorAll('#optionsGrid .op-b, #optionsGrid > .fitxes .fitxa').forEach(b=>{
       const triada = b.classList.contains('triada');
       b.classList.remove('triada');
-      if(bones.includes(b.valor===undefined ? b.textContent : b.valor) && r.format!=='ordena') marcaBona(b);
+      if(bones.includes(b.valor===undefined ? b.textContent : b.valor) && r.format!=='ordena'){ if(r.format==='multi' && !triada) b.classList.add('bona'); else marcaBona(b); }
       else if(triada) b.classList.add('meva');
     });
     if(r.format==='ordena') document.querySelectorAll('.safata .fitxa').forEach(b=>b.classList.add(correct ? 'bona' : 'meva'));
     if(r.format==='teclat') document.querySelectorAll('.visor').forEach(b=>b.classList.add(correct ? 'bona' : 'meva'));
+  }
+
+  // Tria múltiple: diu quantes n'ha trobat, perquè es vegi si en faltava alguna o n'hi havia de més
+  function quantesTrobades(opt, answer){
+    const bones = answer.split('|'), triades = opt.split('|');
+    const trobades = triades.filter(t=>bones.includes(t)).length, deMes = triades.length - trobades;
+    return trobades ? `N'has trobat ${trobades} de ${bones.length}${deMes ? `, i ${deMes} de més` : ''}. ` : '';
   }
 
   function handleAnswer(opt, btn){
@@ -7374,7 +7382,7 @@ button:disabled{cursor:default}
       state.fastStreak = 0;
       if(contaVelocitat) state.slowStreak++;
       titol.textContent = 'Gairebé!';
-      fb.textContent = `La resposta correcta és: ${r.answerText || r.answer}. El castell també puja!`;
+      fb.textContent = `${r.format==='multi' ? quantesTrobades(opt, r.answer) : ''}La resposta correcta és: ${r.answerText || r.answer}. El castell també puja!`;
       fb.className = 'feedback bad';
     }
 

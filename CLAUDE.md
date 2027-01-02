@@ -272,7 +272,9 @@ El joc ja té implementat:
       `renderTeclat`) acaba cridant `handleAnswer(valor, botóOCap)`: la
       puntuació, els sons, l'historial i el nivell funcionen igual que sempre.
     - `multi`: la clau de resposta és la llista de triades **ordenada** i unida
-      amb `|` (`clauMulti`), perquè no depengui de l'ordre dels tocs.
+      amb `|` (`clauMulti`), perquè no depengui de l'ordre dels tocs. Hi pot haver peces
+      repetides (P, P, P): es compten els botons, no el text. En acabar, la ✓ només va a les
+      que s'han tocat.
     - `ordena`: la resposta són les peces en ordre unides amb un espai; per això
       **cap item pot contenir espais**.
     - `teclat`: el valor que s'envia és **text** (`'15'`), no un número: el
